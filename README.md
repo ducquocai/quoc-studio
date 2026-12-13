@@ -16,10 +16,10 @@ Pick one way. Two ways together show every skill twice.
 
 It is saved to your account, so Cowork and Claude Code signed in to the same account get it too.
 
-**Claude Code in a terminal** (2.1.275 or later)
+**Claude Code in a terminal**
 
 ```sh
-claude plugin install quoc-studio --marketplace ducquocai/quoc-studio
+claude plugin marketplace add ducquocai/quoc-studio && claude plugin install quoc-studio@quoc-studio
 ```
 
 **Codex and other agents**
