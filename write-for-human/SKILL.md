@@ -1,6 +1,6 @@
 ---
 name: write-for-human
-description: Use when you write text a person reads or copies: report, message, summary, handoff, docs, README, RFC, PR body, commit message, or article, including finding what to write about. Not for UI strings.
+description: "Use when you write text a person reads or copies: report, message, summary, handoff, docs, README, RFC, PR body, commit message, or article, including finding what to write about. Not for UI strings."
 ---
 
 # Write for human

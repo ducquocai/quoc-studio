@@ -1,6 +1,6 @@
 ---
 name: foresee
-description: Surface what the user has not seen yet: edge cases, the rest of the job, settled practice. Use for an idea, plan, or large task, and before reporting it done. Skip for small changes.
+description: "Surface what the user has not seen yet: edge cases, the rest of the job, settled practice. Use for an idea, plan, or large task, and before reporting it done. Skip for small changes."
 ---
 
 # Foresee
