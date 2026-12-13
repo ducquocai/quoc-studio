@@ -54,10 +54,25 @@ const QUIET_MS = 500; // a change after the screen was still this long is a late
 if (!["fail", "note", "off"].includes(values.late)) throw new Error("--late takes fail, note or off");
 mkdirSync(values.out, { recursive: true });
 
+// Any Chromium-based browser works: the screencast is a Chrome DevTools feature, not a Brave one.
+// Order: the path in CHROMIUM_EXECUTABLE_PATH, then Chrome, Edge, then the browser Playwright installs.
 const executablePath = process.env.CHROMIUM_EXECUTABLE_PATH;
-const browser = playwright.launchChromium
-  ? await playwright.launchChromium(executablePath ? { executablePath } : {})
-  : await playwright.chromium.launch(executablePath ? { executablePath } : { channel: "chrome" });
+const launchers = executablePath
+  ? [{ executablePath }]
+  : [{ channel: "chrome" }, { channel: "msedge" }, {}];
+let browser;
+const failures = [];
+for (const options of launchers) {
+  try {
+    browser = playwright.launchChromium ? await playwright.launchChromium(options) : await playwright.chromium.launch(options);
+    break;
+  } catch (error) {
+    failures.push(`${JSON.stringify(options)}: ${String(error.message).split("\n")[0]}`);
+  }
+}
+if (!browser) {
+  throw new Error(`No Chromium browser could start.\n  ${failures.join("\n  ")}\nInstall Chrome or Edge, or run "npx playwright install chromium", or set CHROMIUM_EXECUTABLE_PATH to a Chromium-based browser (Brave works). Safari and Firefox have no screencast.`);
+}
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
 await page.addInitScript(() => {
   window.__shifts = [];
