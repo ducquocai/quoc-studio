@@ -28,6 +28,8 @@ claude plugin install quoc-studio --marketplace ducquocai/quoc-studio
 npx skills@latest add ducquocai/quoc-studio
 ```
 
+For Codex use this command. Its plugin install shows no skills.
+
 Then start a new session and type `/setup-quoc-studio`.
 
 You can also copy or symlink the skill folders into `~/.claude/skills/` or `~/.agents/skills/`, side by side. `core.txt` lists the core set.
