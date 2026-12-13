@@ -6,7 +6,35 @@ Agent skills that take a code change from idea to merged pull request. They work
 
 ## Install
 
-Copy or symlink the skill folders into `~/.claude/skills/` or `~/.agents/skills/`, side by side. `core.txt` lists the core set. Then type `/setup-quoc-studio`.
+Pick one way. Two ways together show every skill twice.
+
+**Claude desktop app or claude.ai, no terminal**
+
+1. Open **Customize > Plugins** (or **Plugins** in the sidebar).
+2. Select **Add > Add marketplace** and enter `ducquocai/quoc-studio`.
+3. Add the `quoc-studio` plugin.
+
+It is saved to your account, so Cowork and Claude Code signed in to the same account get it too.
+
+**Claude Code in a terminal**
+
+```sh
+claude plugin marketplace add ducquocai/quoc-studio && claude plugin install quoc-studio@quoc-studio
+```
+
+**Codex and other agents**
+
+```sh
+npx skills@latest add ducquocai/quoc-studio
+```
+
+For Codex use this command. Its plugin install shows no skills.
+
+Then start a new session and type `/setup-quoc-studio`.
+
+You can also copy or symlink the skill folders into `~/.claude/skills/` or `~/.agents/skills/`, side by side. `core.txt` lists the core set.
+
+**Update:** in the app, select **Check for updates** on the marketplace. In a terminal, run `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio`, or `npx skills@latest update`.
 
 ## Budget
 
@@ -26,7 +54,7 @@ The full list is in `core.txt`.
 
 ## Optional hook
 
-`hooks/install.sh` makes the agent load `quoc-studio` on every prompt, for a few hundred tokens each. Undo it with `hooks/install.sh --remove`.
+`hooks/install.sh` makes the agent load `quoc-studio` on every prompt, for a few hundred tokens each. Undo it with `hooks/install.sh --remove`. Run it from a clone of this repo. It finds skills installed by `npx`, copy or symlink, not by the plugin.
 
 ## Credits
 
