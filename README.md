@@ -14,7 +14,7 @@ Copy or symlink the skill folders into `~/.claude/skills/` or `~/.agents/skills/
 |---|---|---|---|---|
 | `budget` (default) | Most work | Sonnet | Opus | Sonnet |
 | `cheap` | Small edits | Haiku | Opus | Sonnet |
-| `heavy` | Risky work | Opus | Fable | Sonnet |
+| `heavy` | Complex work | Opus | Fable | Sonnet |
 
 Pick one with `/setup-quoc-studio cheap` or `heavy`. Other vendors and `custom`: see `quoc-studio/models.md`.
 
