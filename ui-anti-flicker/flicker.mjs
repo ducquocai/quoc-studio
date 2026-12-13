@@ -4,7 +4,8 @@
 //   node flicker.mjs --url http://localhost:3000/pricing \
 //     --step "click:a[href='/#privacy']" --step "wait:800" [--out ./flicker] [--viewport 1440x900]
 //
-// Steps: click:<selector>, goto:<url>, wait:<ms>, scroll:<y>, press:<key>.
+// Steps: click:<selector>, hover:<selector>, goto:<url>, wait:<ms>, scroll:<y>,
+// scrollslow:<y> (in small steps), press:<key> (press:Tab walks focus).
 // The page load and every step is one transition. Chrome's screencast sends a
 // timestamped frame only when the screen changes, so a flash that lasts one
 // frame is seen. Frames are compared in code, and only a failing transition
@@ -42,6 +43,10 @@ const { values } = parseArgs({
     watch: { type: "string", default: "2500" },
     // What a late change counts as: fail (default), note (printed, exit code stays 0), off.
     late: { type: "string", default: "fail" },
+    // Run the page in this color scheme (light or dark). Run twice to cover both.
+    scheme: { type: "string", default: "light" },
+    // Slow network (1.6 Mbps, 150 ms) and a CPU four times slower, like a mid phone.
+    slow: { type: "boolean", default: false },
   },
 });
 if (!values.url) throw new Error("Pass --url <page to load first>");
@@ -52,6 +57,7 @@ const SHIFT = 0.01; // layout shift score that counts as a jump
 const WATCH_MS = Number(values.watch);
 const QUIET_MS = 500; // a change after the screen was still this long is a late change
 if (!["fail", "note", "off"].includes(values.late)) throw new Error("--late takes fail, note or off");
+if (!["light", "dark"].includes(values.scheme)) throw new Error("--scheme takes light or dark");
 mkdirSync(values.out, { recursive: true });
 
 // Any Chromium-based browser works: the screencast is a Chrome DevTools feature, not a Brave one.
@@ -73,9 +79,17 @@ for (const options of launchers) {
 if (!browser) {
   throw new Error(`No Chromium browser could start.\n  ${failures.join("\n  ")}\nInstall Chrome or Edge, or run "npx playwright install chromium", or set CHROMIUM_EXECUTABLE_PATH to a Chromium-based browser (Brave works). Safari and Firefox have no screencast.`);
 }
-const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, colorScheme: values.scheme });
 await page.addInitScript(() => {
   window.__shifts = [];
+  window.__fonts = [];
+  // A font that finishes loading after the first paint swaps the text that is already on screen.
+  document.fonts?.addEventListener("loadingdone", (event) => {
+    const painted = performance.getEntriesByName("first-contentful-paint")[0];
+    if (!painted || !event.fontfaces.length) return;
+    const at = performance.now();
+    if (at > painted.startTime + 50) window.__fonts.push({ at: Math.round(at), families: [...new Set(event.fontfaces.map((face) => face.family.replaceAll('"', "")))] });
+  });
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
       if (entry.hadRecentInput) continue;
@@ -102,6 +116,11 @@ cdp.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {
   frames.push({ at: metadata.timestamp * 1000, data });
   cdp.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
 });
+if (values.slow) {
+  await cdp.send("Network.enable");
+  await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 });
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+}
 await cdp.send("Page.startScreencast", { format: "jpeg", quality: 60, maxWidth: 800, maxHeight: 600, everyNthFrame: 1 });
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -120,22 +139,22 @@ async function settle() {
 
 async function look(frame) {
   const raw = Buffer.from(frame.data, "base64");
-  const { data, info } = await sharp(raw).resize(160, 100, { fit: "fill" }).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(raw).resize(320, 200, { fit: "fill" }).greyscale().raw().toBuffer({ resolveWithObject: true });
   const mean = data.reduce((sum, value) => sum + value, 0) / data.length;
   const spread = Math.sqrt(data.reduce((sum, value) => sum + (value - mean) ** 2, 0) / data.length);
-  return { ...frame, raw, pixels: data, uniform: spread < 3, size: info };
+  return { ...frame, raw, pixels: data, uniform: spread < 3, bright: mean / 255, size: info };
 }
 
 const gap = (a, b) => a.pixels.reduce((sum, value, index) => sum + Math.abs(value - b.pixels[index]), 0) / a.pixels.length / 255;
 
-const COLS = 32;
-const ROWS = 20;
+const COLS = 64;
+const ROWS = 40;
 const BLOCK_CHANGE = 0.02;
 
-/** The mean pixel value of one block of the 160x100 picture, as a small vector for comparing. */
+/** The pixels of one 5x5 block of the 320x200 picture, as a small vector for comparing. */
 function blockPixels(frame, col, row) {
   const out = [];
-  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) out.push(frame.pixels[(row * 5 + y) * 160 + col * 5 + x]);
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) out.push(frame.pixels[(row * 5 + y) * 320 + col * 5 + x]);
   return out;
 }
 const blockGap = (a, b) => a.reduce((sum, value, index) => sum + Math.abs(value - b[index]), 0) / a.length / 255;
@@ -156,22 +175,30 @@ function findReturns(seen) {
   for (let row = 0; row < ROWS; row++) {
     for (let col = 0; col < COLS; col++) {
       const states = [{ at: seen[0].at, pixels: blockPixels(seen[0], col, row) }];
+      // A change that is followed within 150 ms by more change is one change (an animation): only its last picture counts.
+      // Two quick changes (on, then off) are a flash, not an animation: both pictures count.
       let pending = null;
+      let chain = [];
+      const confirm = () => {
+        const kept = chain.length >= 3 ? [pending] : chain;
+        for (const picture of kept) if (blockGap(states.at(-1).pixels, picture.pixels) > BLOCK_CHANGE) states.push(picture);
+        pending = null;
+        chain = [];
+      };
       for (let index = 1; index < seen.length; index++) {
         const pixels = blockPixels(seen[index], col, row);
-        const changed = blockGap(states.at(-1).pixels, pixels) > BLOCK_CHANGE;
-        if (changed || pending) {
-          // A run of changes less than 150 ms apart is one change: its last picture is the new state.
-          if (changed) pending = { at: seen[index].at, pixels };
-          if (pending && (seen[index].at - pending.at > 150 || index === seen.length - 1 || !changed)) {
-            if (blockGap(states.at(-1).pixels, pending.pixels) > BLOCK_CHANGE) states.push(pending);
-            pending = null;
-          }
+        if (pending && seen[index].at - pending.at > 150) confirm();
+        const reference = pending ? pending.pixels : states.at(-1).pixels;
+        if (blockGap(reference, pixels) > BLOCK_CHANGE) {
+          pending = { at: seen[index].at, pixels };
+          chain.push(pending);
         }
       }
-      if (pending && blockGap(states.at(-1).pixels, pending.pixels) > BLOCK_CHANGE) states.push(pending);
+      confirm();
       for (let k = 2; k < states.length; k++) {
-        if (hasContent(states[k].pixels) && blockGap(states[k].pixels, states[k - 2].pixels) < BLOCK_CHANGE / 2) {
+        const back = blockGap(states[k].pixels, states[k - 2].pixels) < BLOCK_CHANGE / 2;
+        const flash = hasContent(states[k - 1].pixels) && states[k].at - states[k - 1].at < SHORT_MS;
+        if (back && (hasContent(states[k].pixels) || flash)) {
           found.push({ col, row, from: states[k - 1].at, back: states[k].at });
           break;
         }
@@ -184,9 +211,8 @@ function findReturns(seen) {
 /**
  * Finds something that appears or changes after the screen had been still for
  * a while: a button that shows up 1.5 s after load, a banner after a fetch, a
- * label that swaps once the session is known. Frame 0 is the picture before the
- * action and frame 1 is the first reaction to it, so an answer within a second
- * of the action is not late.
+ * label that swaps once the session is known. A change within a second of the
+ * action is its answer, not a late change.
  */
 function findLate(seen, actionAt) {
   const found = [];
@@ -198,8 +224,8 @@ function findLate(seen, actionAt) {
       for (let col = 0; col < COLS; col++) {
         const key = row * COLS + col;
         if (blockGap(blockPixels(seen[index - 1], col, row), blockPixels(seen[index], col, row)) <= BLOCK_CHANGE) continue;
-        // The first frame after an action is its answer, unless it came more than a second later.
-        const answer = index === 1 && seen[index].at - actionAt < 1000;
+        // Whatever changes within a second of the action is its answer (a focus ring, a spinner, the result), not a pop-in.
+        const answer = seen[index].at - actionAt < 1000;
         if (!answer && seen[index].at - last[key] >= QUIET_MS) here.push({ col, row, from: seen[index].at, back: seen[index].at, quiet: seen[index].at - last[key] });
         last[key] = seen[index].at;
       }
@@ -236,7 +262,13 @@ function regions(found) {
   return out;
 }
 
-async function analyse(name, slice, shifts, actionAt) {
+/** A note to add when a flagged region sits on an iframe, video or canvas: those often move on purpose. */
+function mediaHint(region, media) {
+  const hit = media.find((item) => region.x < item.x + item.w && region.x + region.w > item.x && region.y < item.y + item.h && region.y + region.h > item.y);
+  return hit ? ` [on a ${hit.tag}; if it moves on purpose, add --ignore "${hit.tag}"]` : "";
+}
+
+async function analyse(name, slice, shifts, actionAt, extra = { fonts: [], media: [], isLoad: false }) {
   const seen = await Promise.all(slice.map(look));
   if (seen.length < 2) return { name, frames: seen.length, flags: [], sheet: "" };
   // Times count from the first frame after the action, not from the picture before it.
@@ -279,20 +311,33 @@ async function analyse(name, slice, shifts, actionAt) {
     const after = seen.findIndex((frame) => frame.at >= region.back);
     flags.push({
       index: Math.max(1, after - 1),
-      kind: `part of the screen changes and comes back (x ${region.x}%, y ${region.y}%, ${region.w}% by ${region.h}%)`,
+      kind: `part of the screen changes and comes back (x ${region.x}%, y ${region.y}%, ${region.w}% by ${region.h}%)${mediaHint(region, extra.media)}`,
       ms: Math.round(region.back - region.from), after: Math.round(region.from - origin),
     });
   }
   const notes = [];
   if (values.late !== "off") {
+    // The same place changing again and again is one finding with a count.
+    const places = new Map();
     for (const region of findLate(seen, actionAt)) {
+      const key = `${region.x},${region.y},${region.w},${region.h}`;
+      if (places.has(key)) places.get(key).times += 1;
+      else places.set(key, { region, times: 1 });
+    }
+    for (const { region, times } of places.values()) {
       const item = {
         index: region.index,
-        kind: `late change after ${Math.round(region.quiet)} ms of stillness (x ${region.x}%, y ${region.y}%, ${region.w}% by ${region.h}%)`,
+        kind: `late change after ${Math.round(region.quiet)} ms of stillness (x ${region.x}%, y ${region.y}%, ${region.w}% by ${region.h}%)${times > 1 ? `, ${times} times` : ""}${mediaHint(region, extra.media)}`,
         after: Math.round(seen[region.index].at - actionAt),
       };
       (values.late === "fail" ? flags : notes).push(item);
     }
+  }
+  const lonely = [];
+  for (const font of extra.fonts) lonely.push({ kind: `font swap after the first paint (${font.families.join(", ")}) at page time ${font.at} ms` });
+  const lastShown = [...seen].reverse().find((frame) => !frame.uniform);
+  if (extra.isLoad && seen[0].uniform && lastShown && Math.abs(seen[0].bright - lastShown.bright) > 0.3) {
+    flags.push({ index: 1, kind: `first frame is a blank ${seen[0].bright > 0.5 ? "light" : "dark"} page, the page is ${lastShown.bright > 0.5 ? "light" : "dark"} (theme flash)`, after: 0 });
   }
   const score = shifts.reduce((sum, shift) => sum + shift.value, 0);
   const shiftFlag = score >= SHIFT
@@ -310,34 +355,49 @@ async function analyse(name, slice, shifts, actionAt) {
     sheet = join(values.out, `${name.replace(/\W+/g, "-")}.png`);
     await sharp({ create: { width: picks.length * 324, height: base.height, channels: 3, background: "#888" } }).composite(cells).png().toFile(sheet);
   }
-  return { name, frames: seen.length, flags: [...flags, ...(shiftFlag ? [shiftFlag] : [])], notes, sheet };
+  return { name, frames: seen.length, flags: [...flags, ...lonely, ...(shiftFlag ? [shiftFlag] : [])], notes, sheet };
 }
 
-async function transition(name, action) {
+async function transition(name, action, isLoad = false) {
   const start = Math.max(0, frames.length - 1);
-  await page.evaluate(() => { window.__shifts = []; }).catch(() => {});
+  await page.evaluate(() => { window.__shifts = []; window.__fonts = []; }).catch(() => {});
   const actionAt = Date.now();
   await action();
   await settle();
   // Keep looking after the screen is still, so a late pop-in lands inside this transition.
   if (WATCH_MS > 0) { await sleep(WATCH_MS); await settle(); }
   const shifts = await page.evaluate(() => window.__shifts ?? []).catch(() => []);
-  return analyse(name, frames.slice(start), shifts, actionAt);
+  const fonts = await page.evaluate(() => window.__fonts ?? []).catch(() => []);
+  const media = await page.evaluate(() => [...document.querySelectorAll("iframe, video, canvas")].map((node) => {
+    const box = node.getBoundingClientRect();
+    return { tag: node.tagName.toLowerCase(), x: (box.x / innerWidth) * 100, y: (box.y / innerHeight) * 100, w: (box.width / innerWidth) * 100, h: (box.height / innerHeight) * 100 };
+  })).catch(() => []);
+  return analyse(name, frames.slice(start), shifts, actionAt, { fonts, media, isLoad });
 }
 
-const results = [await transition(`load ${values.url}`, () => page.goto(values.url, { waitUntil: "load" }))];
+const results = [await transition(`load ${values.url}`, () => page.goto(values.url, { waitUntil: "load" }), true)];
 for (const step of values.step) {
   const [kind, ...rest] = step.split(":");
   const argument = rest.join(":");
   const actions = {
     click: () => page.locator(argument).first().click(),
+    hover: () => page.locator(argument).first().hover(),
     goto: () => page.goto(argument, { waitUntil: "load" }),
     wait: () => sleep(Number(argument)),
     scroll: () => page.evaluate((y) => window.scrollTo(0, y), Number(argument)),
+    // Scrolls like a finger or a wheel: 80 px every 40 ms, so scroll-linked effects run.
+    scrollslow: async () => {
+      const target = Number(argument);
+      for (let y = await page.evaluate(() => scrollY); y !== target; ) {
+        y = y < target ? Math.min(target, y + 80) : Math.max(target, y - 80);
+        await page.evaluate((to) => window.scrollTo(0, to), y);
+        await sleep(40);
+      }
+    },
     press: () => page.keyboard.press(argument),
   };
   if (!actions[kind]) throw new Error(`Unknown step: ${step}`);
-  results.push(await transition(step, actions[kind]));
+  results.push(await transition(step, actions[kind], kind === "goto"));
 }
 await cdp.send("Page.stopScreencast").catch(() => {});
 await browser.close();

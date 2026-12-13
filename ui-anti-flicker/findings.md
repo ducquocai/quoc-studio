@@ -26,15 +26,24 @@ Side file of `SKILL.md`.
 - A page that runs its own looping motion needs `--ignore`, or its loop reads as flicker.
 - The script judges frames from the headless browser. Confirm a fix by eye on the real device only when the finding was about speed.
 
+## Covered by a flag or a step
+
+| Case | How |
+|---|---|
+| Hover, focus, pressed | Steps `hover:<selector>` and `press:Tab` |
+| Font swap | Reported as `font swap after the first paint` |
+| Dark or light theme flash on load | `--scheme dark` (and the default light). A blank first frame of the other theme is reported as `theme flash` |
+| Slow network or slow device | `--slow`. Parts that paint in pieces show as late changes |
+| Scroll-linked effects | `scrollslow:<y>` |
+| Motion in an iframe, canvas or video | Reported with the hint to add `--ignore` when it moves on purpose |
+
 ## Not covered yet
 
 Add a row to the table above when one of these turns up in a real bug.
 
 | Case | Why the script misses it |
 |---|---|
-| Hover, focus and pressed states | No step triggers them. Add a `click:` or `press:` step that reaches them |
-| Font swap | Seen only as a layout shift or a short state, not named |
-| Dark or light theme flash on load | Runs in one color scheme. Run twice with the other one set |
-| Motion inside an iframe, canvas or video | The screencast sees pixels, not the cause |
-| Slow network or slow device | Runs at local speed. A pop-in that needs 3 s on a phone can pass here |
-| Scroll-linked effects | Only `scroll:<y>` jumps are tried, not a slow scroll |
+| Two colors with the same brightness | Frames are compared in grey. A red to blue change at equal brightness is invisible |
+| A cause inside an iframe, canvas or video | The screencast sees pixels, not the code that moved them |
+| Hover that needs real pointer paths | `hover:` jumps the pointer to the element, it does not move through other elements first |
+| Flicker only on a real phone GPU | The check runs in a desktop browser with throttling, not on the device |
