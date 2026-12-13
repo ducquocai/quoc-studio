@@ -7,6 +7,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - Use one spacing scale for gaps up to 64px: the project's tokens, or multiples of 4px. Larger gaps and the space left by centering are free. The same relationship gets the same gap everywhere.
 - Give each column one alignment edge. Labels, text, inputs, and buttons share left edges, and text in a row shares a baseline.
 - Buttons in one group have equal height and equal width, and the group aligns to the content edge. Buttons with the same role have the same size on every screen.
+- Button sizes come from one small scale, set by the platform's control sizes (on macOS, compact: about 28px tall, 13 to 14px text). A secondary or recovery button (Try again, Cancel, Retry) is never taller or wider than the primary action visible in the same view, including the bar at the top. When a view has two sizes of the same kind of button, the larger one is the bug.
 - The same component keeps the same place and wording on every screen. The primary action sits in the same position everywhere.
 
 **Layout**
