@@ -5,7 +5,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 # Diagnosing bugs
 
-Adapted from Matt Pocock's `diagnosing-bugs` (MIT, see `../THIRD-PARTY-NOTICES.md`). A discipline for hard bugs. Read `GLOSSARY.md` and the ADRs of the area first, if they exist.
+Adapted from Matt Pocock's `diagnosing-bugs` (MIT, see `THIRD-PARTY-NOTICES.md` in the quoc-studio repo). A discipline for hard bugs. Read `GLOSSARY.md` and the ADRs of the area first, if they exist.
 
 **Redact** every secret in commands, outputs, and captured artifacts: write `<REDACTED>`, keep credentials in env vars, and quote only the lines that carry the signal.
 

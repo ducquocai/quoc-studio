@@ -19,6 +19,7 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 
 - Write short declarative sentences, and run `../unslop/SKILL.md` on the reply (it bans the long dash and the colon as a connector).
 - Lead with what changes for the user.
+- A term or file the user has not seen gets one concrete example or a short gloss in the same sentence.
 - A report, message, summary, or handoff the user will read or copy follows `../write-for-human/SKILL.md` before the first draft.
 - Give each claim its evidence or a label: measured, inferred, or guess.
 - Never hand the user a check you could run yourself. Run it and report the result.

@@ -1,0 +1,8 @@
+{
+  "name": "quoc-studio",
+  "description": "Agent skills that take a code change from idea to merged pull request",
+  "author": { "name": "ducquocai" },
+  "license": "MIT",
+  "repository": "https://github.com/ducquocai/quoc-studio",
+  "skills": "./"
+}
