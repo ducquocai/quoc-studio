@@ -46,7 +46,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 **Showcase** (a demo, example, or screenshot that the public sees, such as a site hero, store listing, or docs)
 
-- It must pass for real use. Show the real app and OS windows with content a person would work with: a believable page, file, or command, with believable names. No placeholder or test text, no throwaway paths or setup commands typed on screen, no empty window areas, and no marks of a test harness. Before it ships, look at each frame at its shipped size and ask: would a real user's screen look like this? Disclose anything staged in the PR.
+- It must pass for real use. Show the real app and OS windows with content a person would work with: a believable page, file, or command, with believable names. No placeholder or test text, no throwaway paths or setup commands typed on screen, no empty window areas, and no marks of a test harness. Before it ships, look at each frame at its shipped size and ask: would a real user's screen look like this? In a site with more than one language, each language shows its own interface and everyday wording, not an English screen under a translated caption. Disclose anything staged in the PR.
 
 **Stability**
 
