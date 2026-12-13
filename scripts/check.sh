@@ -12,6 +12,11 @@ for dir in "$root"/*/; do
   grep -q "^name: $name\$" "$file" || { echo "FAIL: $name has no matching name in front matter"; fail=1; }
   desc="$(sed -n 's/^description: //p' "$file" | head -1)"
   [ -n "$desc" ] || { echo "FAIL: $name has no description"; fail=1; }
+  # GitHub and strict loaders reject an unquoted value that holds ": " or " #", or ends with ":".
+  case "$desc" in
+    \"*\" | \'*\') ;;
+    *": "* | *" #"* | *:) echo "FAIL: $name description must be quoted to be valid YAML"; fail=1 ;;
+  esac
   while IFS= read -r md; do
     while IFS= read -r link; do
       target="$(dirname "$md")/$link"
