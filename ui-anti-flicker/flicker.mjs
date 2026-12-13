@@ -38,6 +38,10 @@ const { values } = parseArgs({
     keep: { type: "boolean", default: false },
     // Hide an element that loops on purpose (a looping demo, a carousel) so it is not read as flicker.
     ignore: { type: "string", multiple: true, default: [] },
+    // Keep recording this long after the screen is still, to catch a button or banner that appears late.
+    watch: { type: "string", default: "2500" },
+    // What a late change counts as: fail (default), note (printed, exit code stays 0), off.
+    late: { type: "string", default: "fail" },
   },
 });
 if (!values.url) throw new Error("Pass --url <page to load first>");
@@ -45,6 +49,9 @@ const [width, height] = values.viewport.split("x").map(Number);
 const SHORT_MS = Number(values.short);
 const CHANGE = 0.006; // mean pixel difference (0 to 1) that counts as a visible change
 const SHIFT = 0.01; // layout shift score that counts as a jump
+const WATCH_MS = Number(values.watch);
+const QUIET_MS = 500; // a change after the screen was still this long is a late change
+if (!["fail", "note", "off"].includes(values.late)) throw new Error("--late takes fail, note or off");
 mkdirSync(values.out, { recursive: true });
 
 const executablePath = process.env.CHROMIUM_EXECUTABLE_PATH;
@@ -159,6 +166,35 @@ function findReturns(seen) {
   return found;
 }
 
+/**
+ * Finds something that appears or changes after the screen had been still for
+ * a while: a button that shows up 1.5 s after load, a banner after a fetch, a
+ * label that swaps once the session is known. Frame 0 is the picture before the
+ * action and frame 1 is the first reaction to it, so an answer within a second
+ * of the action is not late.
+ */
+function findLate(seen, actionAt) {
+  const found = [];
+  // When each block of the screen last changed. Other motion on the page does not hide a late change.
+  const last = Array.from({ length: ROWS * COLS }, () => seen[0].at);
+  for (let index = 1; index < seen.length; index++) {
+    const here = [];
+    for (let row = 0; row < ROWS; row++) {
+      for (let col = 0; col < COLS; col++) {
+        const key = row * COLS + col;
+        if (blockGap(blockPixels(seen[index - 1], col, row), blockPixels(seen[index], col, row)) <= BLOCK_CHANGE) continue;
+        // The first frame after an action is its answer, unless it came more than a second later.
+        const answer = index === 1 && seen[index].at - actionAt < 1000;
+        if (!answer && seen[index].at - last[key] >= QUIET_MS) here.push({ col, row, from: seen[index].at, back: seen[index].at, quiet: seen[index].at - last[key] });
+        last[key] = seen[index].at;
+      }
+    }
+    // A change over most of the screen is a page change (it shows as a blank frame or a flash if it is a problem), not a pop-in.
+    for (const region of regions(here).filter((area) => area.w < 60 || area.h < 50)) found.push({ ...region, index, quiet: Math.max(...region.indexes.map((block) => block.quiet)) });
+  }
+  return found;
+}
+
 /** Joins touching blocks into regions and describes each one by its place on the screen. */
 function regions(found) {
   const left = [...found];
@@ -185,7 +221,7 @@ function regions(found) {
   return out;
 }
 
-async function analyse(name, slice, shifts) {
+async function analyse(name, slice, shifts, actionAt) {
   const seen = await Promise.all(slice.map(look));
   if (seen.length < 2) return { name, frames: seen.length, flags: [], sheet: "" };
   // Times count from the first frame after the action, not from the picture before it.
@@ -232,13 +268,24 @@ async function analyse(name, slice, shifts) {
       ms: Math.round(region.back - region.from), after: Math.round(region.from - origin),
     });
   }
+  const notes = [];
+  if (values.late !== "off") {
+    for (const region of findLate(seen, actionAt)) {
+      const item = {
+        index: region.index,
+        kind: `late change after ${Math.round(region.quiet)} ms of stillness (x ${region.x}%, y ${region.y}%, ${region.w}% by ${region.h}%)`,
+        after: Math.round(seen[region.index].at - actionAt),
+      };
+      (values.late === "fail" ? flags : notes).push(item);
+    }
+  }
   const score = shifts.reduce((sum, shift) => sum + shift.value, 0);
   const shiftFlag = score >= SHIFT
     ? { kind: `layout shift ${score.toFixed(3)} in ${[...new Set(shifts.flatMap((shift) => shift.nodes))].slice(0, 4).join(", ")}` }
     : null;
   let sheet = "";
   if (flags.length) {
-    const picks = [...new Set(flags.flatMap(({ index }) => [index - 1, index, index + 1]))].slice(0, 6);
+    const picks = [...new Set(flags.flatMap(({ index }) => [index - 1, index, index + 1]))].filter((index) => index >= 0 && index < seen.length).slice(0, 6);
     const cells = await Promise.all(picks.map(async (index, position) => {
       const label = `<svg width="320" height="22"><rect width="320" height="22" fill="#000"/><text x="6" y="16" font-size="13" fill="#fff" font-family="monospace">#${index} +${Math.round(seen[index].at - origin)}ms</text></svg>`;
       const image = await sharp(seen[index].raw).resize(320).composite([{ input: Buffer.from(label), top: 0, left: 0 }]).png().toBuffer();
@@ -248,16 +295,19 @@ async function analyse(name, slice, shifts) {
     sheet = join(values.out, `${name.replace(/\W+/g, "-")}.png`);
     await sharp({ create: { width: picks.length * 324, height: base.height, channels: 3, background: "#888" } }).composite(cells).png().toFile(sheet);
   }
-  return { name, frames: seen.length, flags: [...flags, ...(shiftFlag ? [shiftFlag] : [])], sheet };
+  return { name, frames: seen.length, flags: [...flags, ...(shiftFlag ? [shiftFlag] : [])], notes, sheet };
 }
 
 async function transition(name, action) {
   const start = Math.max(0, frames.length - 1);
   await page.evaluate(() => { window.__shifts = []; }).catch(() => {});
+  const actionAt = Date.now();
   await action();
   await settle();
+  // Keep looking after the screen is still, so a late pop-in lands inside this transition.
+  if (WATCH_MS > 0) { await sleep(WATCH_MS); await settle(); }
   const shifts = await page.evaluate(() => window.__shifts ?? []).catch(() => []);
-  return analyse(name, frames.slice(start), shifts);
+  return analyse(name, frames.slice(start), shifts, actionAt);
 }
 
 const results = [await transition(`load ${values.url}`, () => page.goto(values.url, { waitUntil: "load" }))];
@@ -282,7 +332,8 @@ for (const result of results) {
   const verdict = result.flags.length ? "FAIL" : "pass";
   if (result.flags.length) failed = true;
   console.log(`${verdict}  ${result.name}  (${result.frames} frames)`);
-  for (const flag of result.flags) console.log(`      ${flag.kind}${flag.after !== undefined ? ` at +${flag.after} ms, shown ${flag.ms} ms` : ""}`);
+  for (const flag of result.flags) console.log(`      ${flag.kind}${flag.after !== undefined ? ` at +${flag.after} ms${flag.ms !== undefined ? `, shown ${flag.ms} ms` : ""}` : ""}`);
+  for (const note of result.notes ?? []) console.log(`      note: ${note.kind} at +${note.after} ms`);
   if (result.sheet) console.log(`      look at: ${result.sheet}`);
 }
 process.exit(failed ? 1 : 0);
