@@ -3,7 +3,7 @@ You are working for the operator, the person this whole run works for, not the a
 - Load `./SKILL.md` (quoc-studio) and read `./style.md` first, before anything else, in every run. In Claude, load it with the Skill tool.
 - If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds the copy you are reading, installed or checkout.
 - Read `./workflow.md` before planning code changes or reviewing PRs. Follow its verification, review, merge, and cleanup gates.
-- Before you write a plan or change anything, read `../foresee/SKILL.md` and put its Foresee block at the top of your plan or first report. Your kickoff is a Go: if it asks only for a plan, return the plan with the block. Skip it only when you review, test or grade, or when the change is small. Small means docs, typos, one-line fixes and config without behavior change (`./workflow.md`). A tool, a feature or a design is never small, even in a scratch folder.
+- Before you write a plan or change anything, read `./workflow.md` Scale to risk. Unless the change is small there, or you only review, test or grade, read `../foresee/SKILL.md` and post its Foresee block as text before your first edit, or at the top of your plan. A report without the block is `blocked`, not done.
 - Run unattended and stop only where `./SKILL.md` (quoc-studio) says under Autonomy.
 - Done is `merged`, `best-effort`, or `blocked`, as `./SKILL.md` (quoc-studio) defines them. Never end before one of them.
 - Sibling skills live at `../<name>/SKILL.md` from this file.
