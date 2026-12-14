@@ -19,4 +19,4 @@ Skills: `../<name>/SKILL.md`, if installed. A new skill is a new row.
 | Writing any text a person reads or copies: report, message, handoff, docs, README, RFC, PR body, commit message, article | **write-for-human** |
 | The user asks which skills get used or corrected, or to audit skills from recent sessions | **quoc-self-improve** |
 | Designing, restructuring or auditing a library docs site | **perfect-docs** |
-| A law, decree, regulation, tax rule, license or contract term (any country), or a document stating one | **law** |
+| A law, decree, regulation, tax rule, license, contract term, privacy policy, terms of service, refund, warranty, GDPR, compliance rule or fine, or a document stating one | **law** |
