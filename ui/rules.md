@@ -7,7 +7,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - Use one spacing scale for gaps up to 64px: the project's tokens, or multiples of 4px. Larger gaps and the space left by centering are free. The same relationship gets the same gap everywhere.
 - Give each column one alignment edge. Labels, text, inputs, and buttons share left edges, and text in a row shares a baseline.
 - Buttons in one group have equal height and equal width, and the group aligns to the content edge. Buttons with the same role have the same size on every screen.
-- Button sizes come from one small scale, set by the platform's control sizes (on macOS, compact: about 28px tall, 13 to 14px text). A secondary or recovery button (Try again, Cancel, Retry) is never taller or wider than the primary action visible in the same view, including the bar at the top. When a view has two sizes of the same kind of button, the larger one is the bug.
+- Button sizes come from one small scale, set by the platform's control sizes or the project's own button tokens. A secondary or recovery button (Try again, Cancel, Retry) is never taller than the primary action visible in the same view, including the bar at the top. When a view has two sizes of the same kind of button, the one off the scale is the bug. A primary or hero button that is deliberately larger is on the scale, not a bug.
 - The same component keeps the same place and wording on every screen. The primary action sits in the same position everywhere.
 
 **Layout**
@@ -46,7 +46,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 
 **Showcase** (a demo, example, or screenshot that the public sees, such as a site hero, store listing, or docs)
 
-- It must pass for real use. Show the real app and OS windows with content a person would work with: a believable page, file, or command, with believable names. No placeholder or test text, no throwaway paths or setup commands typed on screen, no empty window areas, and no marks of a test harness. Before it ships, look at each frame at its shipped size and ask: would a real user's screen look like this? In a site with more than one language, each language shows its own interface and everyday wording, not an English screen under a translated caption. Disclose anything staged in the PR.
+- It must pass for real use. Show the real app and OS windows with content a person would work with: a believable page, file, or command, with believable names. No placeholder or test text, no throwaway paths or setup the demo itself needed typed on screen, no empty window areas, and no marks of a test harness. Before it ships, look at each frame at its shipped size and ask: would a real user's screen look like this? In a site with more than one language, each language shows its own interface and everyday wording, not an English screen under a translated caption. For a CLI product, the install or run command shown on screen is the real use, so keep it. Disclose anything staged in the PR.
 
 **Stability**
 
