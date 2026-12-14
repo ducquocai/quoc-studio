@@ -13,7 +13,7 @@ Skills: `../<name>/SKILL.md`.
 
 Starting any agent (subagent or headless) → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
-- At the start and end of an idea or large task → **foresee** (skip for small changes).
+- Before planning or building anything beyond a small change (`workflow.md`), and before calling it done → **foresee**. Designs and plans are never small.
 - The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
