@@ -9,11 +9,16 @@
 // The page load and every step is one transition. Chrome's screencast sends a
 // timestamped frame only when the screen changes, so a flash that lasts one
 // frame is seen. Frames are compared in code, and only a failing transition
-// writes one contact sheet to look at. Exit code 1 means flicker was found.
+// writes one contact sheet to look at. Exit codes: 0 pass, 1 flicker found,
+// 2 usage or runtime error (bad flag, unknown step, no browser, step failed).
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+
+const fail = (message) => { console.error(`error: ${message}`); process.exit(2); };
+process.on("uncaughtException", (error) => fail(String(error.message ?? error).split("\n")[0]));
+process.on("unhandledRejection", (error) => fail(String(error?.message ?? error).split("\n")[0]));
 
 const require = createRequire(join(process.cwd(), "package.json"));
 const first = (names) => {
@@ -23,7 +28,7 @@ const first = (names) => {
   throw new Error(`Install one of: ${names.join(", ")} (run this from the project folder)`);
 };
 const sharp = first(["sharp"]);
-const playwright = first(["playwright-core", "playwright", "@playwright/test", "@app/test-browser"]);
+const playwright = first(["playwright-core", "playwright", "@playwright/test"]);
 
 const { values } = parseArgs({
   options: {
@@ -50,14 +55,33 @@ const { values } = parseArgs({
   },
 });
 if (!values.url) throw new Error("Pass --url <page to load first>");
+const count = (flag, value) => {
+  if (!/^\d+$/.test(value)) fail(`--${flag} takes a whole number of milliseconds, got "${value}"`);
+  return Number(value);
+};
+if (!/^[1-9]\d*x[1-9]\d*$/.test(values.viewport)) fail(`--viewport takes <width>x<height>, such as 1440x900, got "${values.viewport}"`);
 const [width, height] = values.viewport.split("x").map(Number);
-const SHORT_MS = Number(values.short);
+const SHORT_MS = count("short", values.short);
 const CHANGE = 0.006; // mean pixel difference (0 to 1) that counts as a visible change
 const SHIFT = 0.01; // layout shift score that counts as a jump
-const WATCH_MS = Number(values.watch);
+const WATCH_MS = count("watch", values.watch);
 const QUIET_MS = 500; // a change after the screen was still this long is a late change
 if (!["fail", "note", "off"].includes(values.late)) throw new Error("--late takes fail, note or off");
 if (!["light", "dark"].includes(values.scheme)) throw new Error("--scheme takes light or dark");
+if (values.ignore.some((selector) => /[{}]/.test(selector))) fail("--ignore selectors cannot contain { or }");
+
+// Check every step before the browser starts, so a typo does not cost a page load.
+const STEP_KINDS = {
+  click: "selector", hover: "selector", goto: "url", press: "key",
+  wait: "ms", scroll: "y", scrollslow: "y",
+};
+for (const step of values.step) {
+  const [kind, ...rest] = step.split(":");
+  const argument = rest.join(":");
+  if (!STEP_KINDS[kind]) fail(`unknown step "${step}" (steps: ${Object.keys(STEP_KINDS).join(", ")})`);
+  if (!argument) fail(`step "${step}" needs a ${STEP_KINDS[kind]} after the colon`);
+  if (["ms", "y"].includes(STEP_KINDS[kind]) && !/^\d+$/.test(argument)) fail(`step "${step}" needs a whole number after the colon`);
+}
 mkdirSync(values.out, { recursive: true });
 
 // Any Chromium-based browser works: the screencast is a Chrome DevTools feature, not a Brave one.
@@ -103,11 +127,14 @@ await page.addInitScript(() => {
 
 if (values.ignore.length) {
   await page.addInitScript((selectors) => {
-    document.addEventListener("DOMContentLoaded", () => {
+    // Added at document start, so the element is never painted. Before <html> exists, wait for it.
+    const add = () => {
       const style = document.createElement("style");
       style.textContent = `${selectors.join(",")}{visibility:hidden !important}`;
-      document.head.append(style);
-    });
+      document.documentElement.append(style);
+    };
+    if (document.documentElement) add();
+    else new MutationObserver((_, observer) => { if (document.documentElement) { observer.disconnect(); add(); } }).observe(document, { childList: true });
   }, values.ignore);
 }
 const cdp = await page.context().newCDPSession(page);
@@ -214,7 +241,7 @@ function findReturns(seen) {
  * label that swaps once the session is known. A change within a second of the
  * action is its answer, not a late change.
  */
-function findLate(seen, actionAt) {
+function findLate(seen, answerFrom) {
   const found = [];
   // When each block of the screen last changed. Other motion on the page does not hide a late change.
   const last = Array.from({ length: ROWS * COLS }, () => seen[0].at);
@@ -225,7 +252,7 @@ function findLate(seen, actionAt) {
         const key = row * COLS + col;
         if (blockGap(blockPixels(seen[index - 1], col, row), blockPixels(seen[index], col, row)) <= BLOCK_CHANGE) continue;
         // Whatever changes within a second of the action is its answer (a focus ring, a spinner, the result), not a pop-in.
-        const answer = seen[index].at - actionAt < 1000;
+        const answer = seen[index].at - answerFrom < 1000;
         if (!answer && seen[index].at - last[key] >= QUIET_MS) here.push({ col, row, from: seen[index].at, back: seen[index].at, quiet: seen[index].at - last[key] });
         last[key] = seen[index].at;
       }
@@ -268,7 +295,7 @@ function mediaHint(region, media) {
   return hit ? ` [on a ${hit.tag}; if it moves on purpose, add --ignore "${hit.tag}"]` : "";
 }
 
-async function analyse(name, slice, shifts, actionAt, extra = { fonts: [], media: [], isLoad: false }) {
+async function analyse(name, slice, shifts, actionAt, extra = { fonts: [], media: [], isLoad: false, answerFrom: actionAt }) {
   const seen = await Promise.all(slice.map(look));
   if (seen.length < 2) return { name, frames: seen.length, flags: [], sheet: "" };
   // Times count from the first frame after the action, not from the picture before it.
@@ -319,7 +346,7 @@ async function analyse(name, slice, shifts, actionAt, extra = { fonts: [], media
   if (values.late !== "off") {
     // The same place changing again and again is one finding with a count.
     const places = new Map();
-    for (const region of findLate(seen, actionAt)) {
+    for (const region of findLate(seen, extra.answerFrom)) {
       const key = `${region.x},${region.y},${region.w},${region.h}`;
       if (places.has(key)) places.get(key).times += 1;
       else places.set(key, { region, times: 1 });
@@ -347,13 +374,12 @@ async function analyse(name, slice, shifts, actionAt, extra = { fonts: [], media
   if (flags.length) {
     const picks = [...new Set(flags.flatMap(({ index }) => [index - 1, index, index + 1]))].filter((index) => index >= 0 && index < seen.length).slice(0, 6);
     const cells = await Promise.all(picks.map(async (index, position) => {
-      const label = `<svg width="320" height="22"><rect width="320" height="22" fill="#000"/><text x="6" y="16" font-size="13" fill="#fff" font-family="monospace">#${index} +${Math.round(seen[index].at - origin)}ms</text></svg>`;
+      const label = `<svg width="320" height="22"><rect width="320" height="22" fill="#000"/><text x="6" y="16" font-size="13" fill="#fff" font-family="monospace">#${index} ${Math.round(seen[index].at - origin) >= 0 ? "+" : ""}${Math.round(seen[index].at - origin)}ms</text></svg>`;
       const image = await sharp(seen[index].raw).resize(320).composite([{ input: Buffer.from(label), top: 0, left: 0 }]).png().toBuffer();
       return { input: image, left: position * 324, top: 0 };
     }));
-    const base = await sharp(seen[0].raw).resize(320).metadata();
     sheet = join(values.out, `${name.replace(/\W+/g, "-")}.png`);
-    await sharp({ create: { width: picks.length * 324, height: base.height, channels: 3, background: "#888" } }).composite(cells).png().toFile(sheet);
+    await sharp({ create: { width: picks.length * 324, height: 200, channels: 3, background: "#888" } }).composite(cells).png().toFile(sheet);
   }
   return { name, frames: seen.length, flags: [...flags, ...lonely, ...(shiftFlag ? [shiftFlag] : [])], notes, sheet };
 }
@@ -363,6 +389,8 @@ async function transition(name, action, isLoad = false) {
   await page.evaluate(() => { window.__shifts = []; window.__fonts = []; }).catch(() => {});
   const actionAt = Date.now();
   await action();
+  // A slow click (the browser waits for the element) must not push its own answer past the one-second window.
+  const answerFrom = isLoad ? actionAt : Date.now();
   await settle();
   // Keep looking after the screen is still, so a late pop-in lands inside this transition.
   if (WATCH_MS > 0) { await sleep(WATCH_MS); await settle(); }
@@ -372,7 +400,7 @@ async function transition(name, action, isLoad = false) {
     const box = node.getBoundingClientRect();
     return { tag: node.tagName.toLowerCase(), x: (box.x / innerWidth) * 100, y: (box.y / innerHeight) * 100, w: (box.width / innerWidth) * 100, h: (box.height / innerHeight) * 100 };
   })).catch(() => []);
-  return analyse(name, frames.slice(start), shifts, actionAt, { fonts, media, isLoad });
+  return analyse(name, frames.slice(start), shifts, actionAt, { fonts, media, isLoad, answerFrom });
 }
 
 const results = [await transition(`load ${values.url}`, () => page.goto(values.url, { waitUntil: "load" }), true)];
@@ -396,7 +424,6 @@ for (const step of values.step) {
     },
     press: () => page.keyboard.press(argument),
   };
-  if (!actions[kind]) throw new Error(`Unknown step: ${step}`);
   results.push(await transition(step, actions[kind], kind === "goto"));
 }
 await cdp.send("Page.stopScreencast").catch(() => {});

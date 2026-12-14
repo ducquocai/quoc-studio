@@ -22,7 +22,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Handing work to another agent → **delegate**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
-- After a large UI change, before calling it done, or when someone reports a flash or a jump → **ui-anti-flicker**.
+- After a large UI change, or a reported flash or jump → **ui-anti-flicker**.
 - Before calling any change done, and before opening or merging a PR → **real-test**. When the user says "merge" or "open a PR", run the gate in `workflow.md` first; the words alone never waive it.
 - Before first edit, per new mechanism, before real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
