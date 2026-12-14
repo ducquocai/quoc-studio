@@ -14,7 +14,7 @@ Delegate only independent work, a side task that should not block you, or a read
 ## Brief
 
 1. Start with `Read <absolute path>/worker.md before anything else.` when the skill you run under has a `worker.md`, for example `quoc-studio`. Otherwise start with `Read <absolute path of the skill or doc the agent must follow>`.
-2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it.
+2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it. When the task is not small (`../quoc-studio/workflow.md` Scale to risk), the done state includes the Foresee block from `../foresee/SKILL.md`, posted before the first edit.
 3. Say what you ruled out, which files and docs to read, and the scope limit. Do not hand over your hypothesis as fact.
 4. Tell the agent to message you only at its done state or when blocked, never for progress, because each message wakes you and costs a turn.
 5. When the brief holds a long build, test, or run, tell the agent to read the absolute path of `../long-task/SKILL.md` and follow the Long commands rule in `worker.md`. State your own check interval: no shorter than 25 to 30 minutes, and prefer the agent-completion notification.
