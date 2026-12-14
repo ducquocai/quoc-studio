@@ -14,7 +14,7 @@ Delegate only independent work, a side task that should not block you, or a read
 ## Brief
 
 1. Start with `Read <absolute path>/worker.md before anything else.` when the skill you run under has a `worker.md`, for example `quoc-studio`. Otherwise start with `Read <absolute path of the skill or doc the agent must follow>`.
-2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it. For a plan or build brief, require the Foresee block (`worker.md`) as the report's first section; review, test and grade briefs are exempt.
+2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it. For a plan or build brief that is not small (`../quoc-studio/workflow.md` Scale to risk), require the Foresee block from `../foresee/SKILL.md` as the report's first section; review, test and grade briefs are exempt.
 3. Say what you ruled out, which files and docs to read, and the scope limit. Do not hand over your hypothesis as fact.
 4. Tell the agent to message you only at its done state or when blocked, never for progress, because each message wakes you and costs a turn.
 5. When the brief holds a long build, test, or run, tell the agent to read the absolute path of `../long-task/SKILL.md` and follow the Long commands rule in `worker.md`. State your own check interval: no shorter than 25 to 30 minutes, and prefer the agent-completion notification.
@@ -31,7 +31,7 @@ Run a headless CLI in the worktree: `codex exec`, `claude -p`, `copilot -p`, or 
 ## Check the result
 
 - A report is an input to your next step, not the reply to the user. Read the diff and run the check yourself before you accept it.
-- A plan or build report without the Foresee block goes back to the agent, within the resume limit below.
+- A plan or build report that the brief required to open with the Foresee block, and lacks it, goes back to the agent, within the resume limit below.
 - Never let an agent grade its own work. Use a fresh agent that did not write the change.
 - **Resume limit.** Prefer a fresh narrow agent that gets the previous agent's report file over resuming. Resume the same agent at most twice, and never once its context is large (about 200k tokens). Exception: `../deep-question/SKILL.md` keeps one worker and one advisor per topic and resumes each at most 4 times while context is under 150k tokens and the cache lifetime has not passed. Hand results over through report files, not messages.
 - A subagent that stops, crashes, or leaves uncommitted work: commit its work as WIP, then give a fresh agent the original brief, the branch, and its report path, or finish it yourself.
