@@ -37,10 +37,10 @@ Run the checks in a script and read only its text summary.
 
 ## Evidence
 
-- The PR body carries before and after screenshots of each changed screen and state, plus scroll top and bottom for scrollable screens, and a short frame sequence or GIF for a transition or skeleton swap. In a TUI, a text capture of the screen counts.
+- The PR body carries before and after screenshots of each changed screen and state, plus scroll top and bottom for scrollable screens. In a TUI, a text capture of the screen counts.
 - `gh` cannot upload images. Commit them to the orphan branch `pr-assets`, append-only (never delete or force-push it, never commit them to the task branch or `main`). In a bare repo, add them through a separate worktree or git plumbing, never by switching branches in the control directory. Link `https://github.com/<owner>/<repo>/blob/<sha>/<path>?raw=true`.
-- In a private repo the blob link needs a signed-in browser. The grader reads the same files with `gh api -H "Accept: application/vnd.github.raw" "repos/<owner>/<repo>/contents/<path>?ref=<sha>" > <file>`. A grader screenshot in a verdict is linked from `pr-assets` the same way.
-- For flicker, a jump, or any transition, the PR carries the `ui-anti-flicker` contact sheet as the finding, plus a short clip for people: a GIF (it shows inline in the PR body) or, if the GIF is over about 5 MB, a clip of at most 10 seconds as webm or mp4 linked from `pr-assets` (it shows as a link, not inline). On the web, record with Playwright `recordVideo` and convert with `ffmpeg` to GIF. The clip is for the human; the script finds the flicker.
+- In a private repo the blob link needs a signed-in browser. The grader reads the same files with `gh api -H "Accept: application/vnd.github.raw" "repos/<owner>/<repo>/contents/<path>?ref=<sha>" > <file>`. Without network access, `git fetch origin pr-assets`, then `git show <sha>:<path>` from a local clone. A grader screenshot in a verdict is linked from `pr-assets` the same way.
+- For flicker, a jump, or any transition, the PR carries the `ui-anti-flicker` contact sheet as the finding, plus a short clip for people: a GIF (it shows inline in the PR body) or, if the GIF is over about 5 MB, a clip of at most 10 seconds as webm or mp4 linked from `pr-assets` (it shows as a link, not inline). Record it on the web with Playwright `recordVideo` and `ffmpeg` to GIF, elsewhere with the Flicker recorders above. The clip is for the human; the script finds the flicker.
 - Give the grader the links before the real test, so it checks the images exist and match the claims.
 
 ## Cost

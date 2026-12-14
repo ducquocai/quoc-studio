@@ -40,7 +40,7 @@ New agents and idle gaps start cold:
 ## Lenses
 
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
-- UI: kickoffs for visible changes say to read `ui/SKILL.md` first. Copy: UI text and reports follow `ui/copy.md` and its Check.
+- Copy: UI text and reports follow `ui/copy.md` and its Check.
 - New skill: adding or changing one: quoc-skill-creator.
 
 ## Terms
@@ -50,7 +50,7 @@ New agents and idle gaps start cold:
 
 ## Autonomy
 
-Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
+Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools and fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
 
 ## Workflow
 
@@ -58,4 +58,4 @@ Before planning a change or reviewing a PR, follow `workflow.md`.
 
 ## Report
 
-State `merged`, `best-effort`, or `blocked`. For `merged`, include the PR, current-head review, test result, and any unfinished installation step. End with a `Caveats` line for anything unmeasured or unoptimized.
+State `merged`, `best-effort`, or `blocked`. For `merged`, include the PR, current-head review, test result, and any unfinished installation step. End with a `Caveats` line for anything not measured or not optimized.
