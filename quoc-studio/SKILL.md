@@ -40,7 +40,7 @@ New agents and idle gaps start cold:
 ## Lenses
 
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
-- Copy: UI text and reports follow `ui/copy.md` and its Check.
+- UI: a kickoff for work on something a user sees says to read `ui/SKILL.md` before editing. Copy: UI text and reports follow `ui/copy.md` and its Check.
 - New skill: adding or changing one: quoc-skill-creator.
 
 ## Terms
