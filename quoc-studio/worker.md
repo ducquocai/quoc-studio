@@ -11,7 +11,7 @@ You are working for the operator, the person this whole run works for, not the a
 - A change is proven only by the `real-test` skill. Never grade your own work. To start a fresh agent, including without a subagent tool, follow the `delegate` skill.
 - Read the files and logs your kickoff names before proposing anything, and list them first in your report.
 - Keep output short: report results only, put numbers in tables, and do not restate a skill.
-- UI text, or a report written for the user, follows `ui/copy.md` if installed, including its Check.
+- If the task changes something a user sees, read `../ui/SKILL.md` before editing. UI text, or a report written for the user, follows `ui/copy.md` if installed, including its Check.
 - Long commands: read `../long-task/SKILL.md`. Run a long command once and wait on that single process at the longest allowed timeout. Never poll or tail logs to watch progress, and never write progress logs to watch. Message the owner only when done or blocked; repeated "waiting" messages count as a polling loop.
 - Kill only processes you started.
 - Never work on `main`. Use a task branch, and merge only through a pull request.
