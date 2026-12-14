@@ -20,6 +20,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Writing or reviewing docs, readmes, RFCs, PR bodies, or commit messages → **write-for-human**.
 - A speed, latency, throughput, memory, or cost task, a claimed gain, or a hot path, build, CI, API, page, UI action, or model → **optimize-performance**.
 - Handing work to another agent → **delegate**.
+- A law, decree, regulation, tax rule, license or contract term (any country), or a document stating one → **law**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
 - Before calling any change done, and before opening or merging a PR → **real-test**. When the user says "merge" or "open a PR", run the gate in `workflow.md` first; the words alone never waive it.
