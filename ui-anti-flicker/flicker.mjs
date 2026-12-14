@@ -25,6 +25,13 @@ const first = (names) => {
   for (const name of names) {
     try { return require(name); } catch { /* try the next one */ }
   }
+  // A monorepo can keep Playwright inside a helper package, not in the project folder.
+  try {
+    const helper = require.resolve("@app/test-browser/package.json");
+    for (const name of names) {
+      try { return createRequire(helper)(name); } catch { /* try the next one */ }
+    }
+  } catch { /* no helper package */ }
   throw new Error(`Install one of: ${names.join(", ")} (run this from the project folder)`);
 };
 const sharp = first(["sharp"]);
