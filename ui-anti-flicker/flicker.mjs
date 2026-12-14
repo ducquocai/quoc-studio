@@ -94,14 +94,14 @@ let browser;
 const failures = [];
 for (const options of launchers) {
   try {
-    browser = playwright.launchChromium ? await playwright.launchChromium(options) : await playwright.chromium.launch(options);
+    browser = await playwright.chromium.launch(options);
     break;
   } catch (error) {
     failures.push(`${JSON.stringify(options)}: ${String(error.message).split("\n")[0]}`);
   }
 }
 if (!browser) {
-  throw new Error(`No Chromium browser could start.\n  ${failures.join("\n  ")}\nInstall Chrome or Edge, or run "npx playwright install chromium", or set CHROMIUM_EXECUTABLE_PATH to a Chromium-based browser (Brave works). Safari and Firefox have no screencast.`);
+  fail(`No Chromium browser could start.\n  ${failures.join("\n  ")}\nInstall Chrome or Edge, or run "npx playwright install chromium", or set CHROMIUM_EXECUTABLE_PATH to a Chromium-based browser (Brave works). Safari and Firefox have no screencast.`);
 }
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, colorScheme: values.scheme });
 await page.addInitScript(() => {
@@ -354,7 +354,7 @@ async function analyse(name, slice, shifts, actionAt, extra = { fonts: [], media
     for (const { region, times } of places.values()) {
       const item = {
         index: region.index,
-        kind: `late change after ${Math.round(region.quiet)} ms of stillness (x ${region.x}%, y ${region.y}%, ${region.w}% by ${region.h}%)${times > 1 ? `, ${times} times` : ""}${mediaHint(region, extra.media)}`,
+        kind: `late change: this part had not moved for ${(region.quiet / 1000).toFixed(1)} s, then changed (x ${region.x}%, y ${region.y}%, ${region.w}% by ${region.h}%)${times > 1 ? `, ${times} times` : ""}${mediaHint(region, extra.media)}`,
         after: Math.round(seen[region.index].at - actionAt),
       };
       (values.late === "fail" ? flags : notes).push(item);
@@ -371,15 +371,16 @@ async function analyse(name, slice, shifts, actionAt, extra = { fonts: [], media
     ? { kind: `layout shift ${score.toFixed(3)} in ${[...new Set(shifts.flatMap((shift) => shift.nodes))].slice(0, 4).join(", ")}` }
     : null;
   let sheet = "";
+  const cellHeight = Math.round((320 * height) / width);
   if (flags.length) {
     const picks = [...new Set(flags.flatMap(({ index }) => [index - 1, index, index + 1]))].filter((index) => index >= 0 && index < seen.length).slice(0, 6);
     const cells = await Promise.all(picks.map(async (index, position) => {
       const label = `<svg width="320" height="22"><rect width="320" height="22" fill="#000"/><text x="6" y="16" font-size="13" fill="#fff" font-family="monospace">#${index} ${Math.round(seen[index].at - origin) >= 0 ? "+" : ""}${Math.round(seen[index].at - origin)}ms</text></svg>`;
-      const image = await sharp(seen[index].raw).resize(320).composite([{ input: Buffer.from(label), top: 0, left: 0 }]).png().toBuffer();
+      const image = await sharp(seen[index].raw).resize(320, cellHeight, { fit: "fill" }).composite([{ input: Buffer.from(label), top: 0, left: 0 }]).png().toBuffer();
       return { input: image, left: position * 324, top: 0 };
     }));
     sheet = join(values.out, `${name.replace(/\W+/g, "-")}.png`);
-    await sharp({ create: { width: picks.length * 324, height: 200, channels: 3, background: "#888" } }).composite(cells).png().toFile(sheet);
+    await sharp({ create: { width: picks.length * 324, height: cellHeight, channels: 3, background: "#888" } }).composite(cells).png().toFile(sheet);
   }
   return { name, frames: seen.length, flags: [...flags, ...lonely, ...(shiftFlag ? [shiftFlag] : [])], notes, sheet };
 }
