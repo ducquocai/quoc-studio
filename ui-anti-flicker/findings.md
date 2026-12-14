@@ -47,3 +47,7 @@ Add a row to the table above when one of these turns up in a real bug.
 | A cause inside an iframe, canvas or video | The screencast sees pixels, not the code that moved them |
 | Hover that needs real pointer paths | `hover:` jumps the pointer to the element, it does not move through other elements first |
 | Flicker only on a real phone GPU | The check runs in a desktop browser with throttling, not on the device |
+
+## Known noise
+
+A step that clicks a link far down the page scrolls first, so the contact sheet can show another part of the same page for a moment. That is a scroll, not a wrong page. Click from the top, or read the `--timeline` before you trust a "different page" frame.
