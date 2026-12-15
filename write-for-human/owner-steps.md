@@ -14,8 +14,9 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 4. **Stand alone.** Never write "as above", "the earlier command", or "như trên". Repeat the command.
 5. **Show prompts.** A command that waits for input prints a line saying what to type, and the step says what that is. A hidden secret prompt says that the text will not show.
 6. **Run what you can run.** `../quoc-studio/style.md` already bans handing over a check you could run. If a step stays with the user, say why in one clause: a policy blocks you, or only the user's account can do it.
-7. **A decision follows `../decision-gate/SKILL.md` step 5**: at most 3 options, each with result, cost and risk, then your recommendation. End with the one word the user can answer with.
-8. **Close with up to two lists**, at most 3 lines each: what you do after the user finishes, and what waits for the user to decide. Drop an empty list.
+7. **A decision is not a step.** Give it its own heading after the steps, with no place label and no count. It follows `../decision-gate/SKILL.md` step 5: at most 3 options, each with result, cost and risk, then your recommendation. End with the one word the user can answer with.
+8. **Close with up to two lists**, at most 3 lines each: what you do after the user finishes, and what else waits for the user to decide. Drop an empty list. The decision in rule 7 is not repeated in the list.
+9. **Send only the message.** Do not add a rule-by-rule note or a recap of this file after it.
 
 ## Labels
 
@@ -27,6 +28,7 @@ Use the user's language for every label, never a mix.
 | Where | Nơi làm |
 | Done when | Xong khi |
 | If it fails | Nếu lỗi |
+| Your decision | Việc bạn quyết |
 | Done by me | Mình đã làm |
 | I do next, after you finish | Mình làm tiếp khi bạn xong |
 | Waiting for your decision | Chờ bạn quyết |
@@ -52,6 +54,9 @@ Use the user's language for every label, never a mix.
 <click path in one or two lines>
 
 **Done when:** <what the user sees>
+
+## Your decision
+<options table, then your recommendation and the one word to answer>
 
 ## Done by me
 - <one to three lines>
