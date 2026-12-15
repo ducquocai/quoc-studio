@@ -15,7 +15,7 @@ It reproduced the bug, fixed it on a task branch, then started three more agents
 
 | Agent | What it reported |
 |---|---|
-| Tester | Ran the fix against `main` and passed its results on |
+| Tester | Ran the command line on the fix and on `main` and recorded the outputs |
 | Grader | In 1,400 command-line cases, `main` got 1,105 sums wrong and the fix got 0 |
 | Reviewer (Opus) | No blockers, 6 minor points |
 
@@ -53,7 +53,7 @@ The branch added saved groups with no tests for them. The 2 existing tests passe
 | Adding the same person twice makes the bill come up short | Splitting 90 collected 67.50 |
 | You cannot create a group with `add_person` | A new group name raised `FileNotFoundError` |
 
-The diff was one small file, so it reviewed it without starting other agents, and it said so.
+The diff was one small file, so the main model (Sonnet) reviewed it without starting a separate reviewer, and it said so.
 
 ## On real pull requests
 

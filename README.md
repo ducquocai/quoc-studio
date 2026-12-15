@@ -30,7 +30,7 @@ AI says “done”, often with nobody checking. Here a separate agent runs the c
 | Write docs or a PR | `/write-for-human` |
 | Catch up on your work | `/recall` |
 
-48 skills in all, one folder each. In Codex, type `$` instead of `/`.
+48 skills in all, one folder each. In Codex, type `$` instead of `/`. A code change gets a tester, a grader and a reviewer, so it takes minutes.
 
 ## Install
 
@@ -62,7 +62,7 @@ Each cell is **build · review · grade**, with reasoning effort.
 | `cheap` | Haiku xhigh · Opus medium · Sonnet high | Luna xhigh · Sol medium · Sol high | Gemini 4 Hydrogen medium · Neon medium · Hydrogen high |
 | `heavy` | Opus medium · Fable xhigh · Sonnet high | Sol medium · Astra xhigh · Terra high | Gemini 4 Neon medium · Carbon high · Hydrogen high |
 
-Switch with `/setup-quoc-studio cheap` or `heavy`. The Google launch path is not verified yet. Other vendors and `custom`: [models.md](quoc-studio/models.md).
+Switch with `/setup-quoc-studio cheap` or `heavy`. Google is skipped until a launch path is verified. Other vendors and `custom`: [models.md](quoc-studio/models.md).
 
 ## Proof
 
@@ -78,7 +78,7 @@ One run each on a small demo app, Sonnet 5.5, list prices. [Prompts and answers]
 
 | Want | Do |
 |---|---|
-| Load it on every prompt | Run `hooks/install.sh` from a clone (not for plugin installs) |
-| Update | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` or `npx skills@latest update` |
+| Load it on every prompt | `hooks/install.sh` from a clone, undo with `--remove` (not for plugin installs) |
+| Update | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` or `npx skills@latest update`. App: **Check for updates** |
 
 Built on [pstack](https://github.com/backnotprop/pstack) (Lauren Tan), [mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock), [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (Tobi Lutke, David Cortés; inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch)), [show-me](https://github.com/humanlayer/skills) (Dex Horthy). MIT. [Licenses](THIRD-PARTY-NOTICES.md).

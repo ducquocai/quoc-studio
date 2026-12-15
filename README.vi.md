@@ -2,11 +2,11 @@
 
 [English](README.md) | **Tiếng Việt**
 
-**Bộ skill bắt AI tự test và review code trước khi merge.** Dùng với Claude Code, Codex, OpenCode.
+**Bộ skill bắt AI test và review code bằng agent riêng trước khi merge.** Dùng với Claude Code, Codex, OpenCode.
 
 ![3 bước dùng quoc-studio](docs/quoc-studio-quick.vi.png)
 
-## Sao cần
+## Vì sao cần
 
 AI báo “xong” nhưng chưa ai kiểm tra. Ở đây một agent khác chạy thử, một agent khác nữa review.
 
@@ -20,7 +20,7 @@ AI báo “xong” nhưng chưa ai kiểm tra. Ở đây một agent khác chạ
 | Hiểu code chạy thế nào | `/how` |
 | Biết vì sao làm vậy | `/why` |
 | Truy lỗi khó | `/diagnosing-bugs` |
-| Chắc là chạy được | `/real-test` |
+| Chứng minh chạy được thật | `/real-test` |
 | Xem còn sót gì | `/foresee` |
 | Xem sửa vậy có vỡ gì không | `/blast-radius` |
 | Kiểm tra bảo mật | `/security-check` |
@@ -30,7 +30,7 @@ AI báo “xong” nhưng chưa ai kiểm tra. Ở đây một agent khác chạ
 | Viết docs, mô tả PR | `/write-for-human` |
 | Nhớ lại đang làm dở gì | `/recall` |
 
-Tổng cộng 48 skill, mỗi thư mục một skill. Trong Codex, gõ `$` thay cho `/`.
+Tổng cộng 48 skill, mỗi thư mục một skill. Trong Codex, gõ `$` thay cho `/`. Sửa code sẽ có tester, grader và reviewer nên mất vài phút.
 
 ## Cài đặt
 
@@ -62,7 +62,7 @@ Mỗi ô là **làm · review · chấm**, kèm reasoning effort.
 | `cheap` | Haiku xhigh · Opus medium · Sonnet high | Luna xhigh · Sol medium · Sol high | Gemini 4 Hydrogen medium · Neon medium · Hydrogen high |
 | `heavy` | Opus medium · Fable xhigh · Sonnet high | Sol medium · Astra xhigh · Terra high | Gemini 4 Neon medium · Carbon high · Hydrogen high |
 
-Đổi bằng `/setup-quoc-studio cheap` hoặc `heavy`. Cách chạy model Google chưa được kiểm chứng. Hãng khác và `custom`: [models.md](quoc-studio/models.md).
+Đổi bằng `/setup-quoc-studio cheap` hoặc `heavy`. Google chưa chạy được, tạm bỏ qua. Hãng khác và `custom`: [models.md](quoc-studio/models.md).
 
 ## Chạy thật
 
@@ -78,7 +78,7 @@ App demo nhỏ, Sonnet 5.5, giá niêm yết, mỗi việc chạy một lần. [
 
 | Muốn | Làm |
 |---|---|
-| Tự bật ở mọi prompt | Chạy `hooks/install.sh` từ bản clone (không áp dụng cho bản plugin) |
-| Cập nhật | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` hoặc `npx skills@latest update` |
+| Tự bật ở mọi prompt | `hooks/install.sh` từ bản clone, gỡ bằng `--remove` (không áp dụng cho bản plugin) |
+| Cập nhật | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` hoặc `npx skills@latest update`. App: **Check for updates** |
 
 Dựa trên [pstack](https://github.com/backnotprop/pstack) (Lauren Tan), [mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock), [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (Tobi Lutke, David Cortés; ý tưởng từ [karpathy/autoresearch](https://github.com/karpathy/autoresearch)), [show-me](https://github.com/humanlayer/skills) (Dex Horthy). MIT. [Giấy phép](THIRD-PARTY-NOTICES.md).
