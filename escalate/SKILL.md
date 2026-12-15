@@ -15,7 +15,7 @@ Long runs fail in one shape: the cause is found early, then each fix adds **comp
 
 ## Triggers
 
-Only these call the advisor. A /goal or a multi-item task is not a trigger by itself. When one fires, the advisor call is your next action, before more code or diagnosis:
+Only these and `decision-gate` call the advisor. A /goal or a multi-item task is not a trigger by itself. When one fires, the advisor call is your next action, before more code or diagnosis:
 
 - The plan changes frozen behavior.
 - The cause is named and the plan is compensation.

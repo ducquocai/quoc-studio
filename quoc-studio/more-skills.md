@@ -6,7 +6,7 @@ Skills: `../<name>/SKILL.md`, if installed. A new skill is a new row.
 |---|---|
 | Any llama.cpp or GGML task: build, native run, caches, Vulkan, quantize or speed | **llamacpp** |
 | A design, library, runtime or method choice that other projects also solve (not small changes or patterns this repo has) | **code-literature-review** |
-| Choosing a runtime, model, or design, or a platform bug with several fixes | **decision-gate** |
+| Choosing a runtime, model, or design, a platform bug with several fixes, or before asking the user to pick between options | **decision-gate** |
 | Code whose behavior depends on order, timing, or environment | **implicit-state** |
 | Code, architecture, or flow changes that need a diagram | **flow-diagram** |
 | The user asks how code works, wants a walkthrough before a change, or asks where something should live | **how** |
