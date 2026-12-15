@@ -16,7 +16,7 @@ Use it when a message hands the user work: steps to run, text to paste. It gover
 4. **Stand alone.** Never write "as above", "the earlier command", or "như trên". Repeat the command.
 5. **Show prompts.** A command that waits for input prints a line saying what to type, and the step says what that is. A hidden secret prompt says that the text will not show.
 6. **A decision is not a step.** Give every decision, in one batch, its own heading after the steps, with no place label and no count. It follows `../decision-gate/SKILL.md` step 5: at most 3 options, each with result, cost and risk, then your recommendation. End with the one word the user can answer with.
-7. **Close, then stop.** After the decision: what you do after the user finishes (at most 3 lines, dropped if empty), then the `Caveats` line from `../quoc-studio/SKILL.md`. Nothing follows: no rule-by-rule note, no recap.
+7. **Close, then stop.** After the decision and the short "done by me" section: what you do after the user finishes (at most 3 lines, dropped if empty), then the `Caveats` line from `../quoc-studio/SKILL.md`. Nothing follows: no rule-by-rule note, no recap.
 
 ## Labels
 
