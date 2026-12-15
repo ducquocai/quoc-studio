@@ -24,7 +24,7 @@ Read what the user wants before step 1. For a small change (docs, config, a typo
    - **Long term**: a direction that costs more now and less later, with its trade-off in one line, and the lock-in the current direction creates.
 3. **Sort.** Put each finding in one bucket. Done when every finding has a bucket.
    - **Do**: the user's outcome needs it, and it is reversible. Add it to the plan.
-   - **Ask**: it changes product behavior, data, cost, or compatibility, or it picks a direction. Ask the user with the options and your recommendation, and continue independent work meanwhile.
+   - **Ask**: it changes product behavior, data, cost, or compatibility, or it picks a direction. Run `../decision-gate/SKILL.md` steps 1-4. Ask only if it says to ask, with the advisor's verdict and your recommendation. Otherwise **Do** it, logging a `Decision:` line.
    - **Note**: it is real but outside the outcome. Keep it for the report.
 4. **Show it.** Only for Idea intent or a large task, put this block at the top of your plan or first reply. Never write it for a small change. Keep only findings that change a decision. Done when the block is posted.
 

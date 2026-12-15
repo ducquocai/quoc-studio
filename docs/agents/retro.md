@@ -9,3 +9,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## docs
 
 - 2026-12-15: a README answers, in this order: what it is, why you need it, "need X, type Y", install, proof. Use as few everyday words as possible and move long demos to their own page. Adding long Usage and Demo sections was sent back: the reader still could not tell what is in the repo. Owner: write-for-human. Check: `grep -q "Need something" README.md`
+
+## asking
+
+- 2026-12-15: before asking the user to pick between options, run `decision-gate` (research, then a read-only advisor on the review row) and ask only if it says to. I asked a design question straight away because foresee's Ask bucket said to ask whenever a change picks a direction, and `decision-gate` was only reachable through `more-skills.md`. Owner: foresee, decision-gate. Check: `git grep -n 'decision-gate/SKILL.md. steps 1-4' foresee/SKILL.md`
