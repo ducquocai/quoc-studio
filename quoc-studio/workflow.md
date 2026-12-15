@@ -29,7 +29,7 @@ Keep this table in the PR description, so a handoff keeps it, one row per PR:
 | PR | head | fix rounds | reviews | tests |
 |---|---|---|---|---|
 
-A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Count it here; an uncounted cap never fires. When a second fix fails the same gate, the cause in `escalate` step 2 is the premise both fixes shared: write it and one observation that would disprove it (Attack the Premise in [principles.md](./principles.md)), run that observation, and resume the same advisor with the result before the third round (if it cannot be resumed, start a new advisor with the earlier brief plus the result; this resume is separate from the disagreement resume in `escalate`).
+A fix round is one fix commit after a failed check, a failed test, or a review with a blocker; a nit-only fix is not a round. Fix every finding of one review in that one commit, test each finding, and run one grader pass over all of them. Count it here; an uncounted cap never fires. When a second fix fails the same gate, the cause in `escalate` step 2 is the premise both fixes shared: write it and one observation that would disprove it (Attack the Premise in [principles.md](./principles.md)), run that observation, and resume the same advisor with the result before the third round (if it cannot be resumed, start a new advisor with the earlier brief plus the result; this resume is separate from the disagreement resume in `escalate`).
 
 ## Brief
 
