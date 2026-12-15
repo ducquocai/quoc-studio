@@ -20,7 +20,7 @@ A skill is a general framework: steps that fit any area, with the area-specific 
    Done when both word counts and the line count are within budget and the body names its output shape.
 6. **Ship it** under `quoc-studio`, with the tester and grader always in `cheap` mode (`../quoc-studio/models.md`), whatever mode is set. The reviewer uses `cheap` over a `budget` or `heavy` mode, unless the user names a mode for this skill task; `custom` review choices still apply. The author keeps the resolved work role. Brief the reviewer to stay read-only and answer in at most 250 words. Write the description and body word counts in the PR. Done when the review and `real-test` pass and the PR shows them.
 
-7. **Token review.** After the first real run, read the session with `token-review.md` and keep each saving that still passes the real test. Done when the PR shows the savings table; a changed head needs a fresh `PASS` and `REVIEW`.
+7. **Token review.** After the first real run, read the session with `token-review.md` and keep each saving that still passes the real test. Done when the PR shows the savings table; a changed head needs a fresh `REVIEW`, and a `PASS` as `real-test` step 6 says.
 
 ## Report
 
