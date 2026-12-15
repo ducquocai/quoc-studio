@@ -17,6 +17,20 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 7. **A decision follows `../decision-gate/SKILL.md` step 5**: at most 3 options, each with result, cost and risk, then your recommendation. End with the one word the user can answer with.
 8. **Close with up to two lists**, at most 3 lines each: what you do after the user finishes, and what waits for the user to decide. Drop an empty list.
 
+## Labels
+
+Use the user's language for every label, never a mix.
+
+| English | Vietnamese |
+|---|---|
+| Your part: N steps | Việc của bạn: N bước |
+| Where | Nơi làm |
+| Done when | Xong khi |
+| If it fails | Nếu lỗi |
+| Done by me | Mình đã làm |
+| I do next, after you finish | Mình làm tiếp khi bạn xong |
+| Waiting for your decision | Chờ bạn quyết |
+
 ## Shape
 
 ```markdown
