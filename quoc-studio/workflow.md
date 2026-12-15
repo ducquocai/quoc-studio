@@ -18,7 +18,7 @@ Cheapest first.
 
 1. **Probe**: if the goal claims an outcome, run the cheapest real-target experiment that could disprove it; if it does, end `blocked` with the numbers.
 2. **Local checks**: build, lint, tests.
-3. **Probe issue** (`probe-issue`) for a change to something that runs: the required probes for the change type, baseline against changed. An anomaly goes to `sense-check`, which routes it to `optimize-performance`, `diagnosing-bugs` or a fresh review before the real test; its tables go in the PR body under `## Verification`.
+3. **Probe issue** (`probe-issue`) for a change to something that runs: the required probes for the change type, baseline against changed. An anomaly goes to `sense-check`, which hands it off as `probe-issue` lists, before the real test; its tables go in the PR body under `## Verification`.
 4. **Real test** on a committed head, after `session-retro` (it commits only when it records or drops an entry).
 5. **Review**: the whole diff once, then only the delta.
 

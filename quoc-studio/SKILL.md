@@ -18,7 +18,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
 - Writing or reviewing docs, readmes, RFCs, PR bodies, or commit messages → **write-for-human**.
-- A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly → **optimize-performance**, after **sense-check** on its results. Briefs for it say `Use the optimize-performance skill`.
+- A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly → **optimize-performance**; with results in hand, **sense-check** first. Briefs for it say `Use the optimize-performance skill`.
 - Handing work to another agent → **delegate**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
