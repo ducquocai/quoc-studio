@@ -5,7 +5,7 @@ description: Keep fixes at the cause and get a read-only second opinion from a f
 
 # Escalate
 
-Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, each review finds a race in that, and the next fix compensates again.
+Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, and each review finds a race in that.
 
 ## Terms
 
@@ -15,7 +15,7 @@ Long runs fail in one shape: the cause is found early, then each fix adds **comp
 
 ## Triggers
 
-Only these call the advisor. A /goal or a multi-item task is not a trigger by itself. When one fires, the advisor call is your next action, before more code or diagnosis:
+Only these, and `../decision-gate/SKILL.md` step 4, call the advisor. A /goal or a multi-item task is not a trigger by itself. When one fires, the advisor call is your next action, before more code or diagnosis:
 
 - The plan changes frozen behavior.
 - The cause is named and the plan is compensation.

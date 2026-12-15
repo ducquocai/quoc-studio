@@ -12,7 +12,7 @@ The agent decides by default.
 1. **Research.** Use `../code-literature-review/SKILL.md`. Spike the top 2 or 3 options in a scratch worktree, never the task branch.
 2. **Cheap fix first.** If a cheap, easy-to-undo workaround exists, apply it now. Rewrite only if it is not enough.
 3. **Decide.** If one option is clearly better, choose it and report `Decision: <choice> because <evidence>`. Do not ask.
-4. **Gate.** First run a read-only advisor on the review row (`../escalate/SKILL.md` Advisor) with the options, the facts, and the question whether the Gate holds. Stop and ask only when it agrees and all three hold:
+4. **Gate.** First run a read-only advisor on the review row (`../escalate/SKILL.md` Advisor) with the options, the facts, and the question whether the Gate holds. Stop and ask only when it agrees and all three hold, or the call is a product or preference no run can settle:
    - Hard to reverse or costly if wrong (runtime, model, data format, architecture).
    - Options differ in outcome, not just as variants of one approach.
    - Research and spikes still leave the evidence insufficient.
