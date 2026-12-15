@@ -1,5 +1,7 @@
 # quoc-studio
 
+**English** | [Tiếng Việt](README.vi.md)
+
 ![quoc-studio in 3 steps](docs/quoc-studio-quick.png)
 
 Agent skills that take a code change from idea to merged pull request. They work in any harness that loads `SKILL.md` folders, such as Claude Code, Codex, or OpenCode.
