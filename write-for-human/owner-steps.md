@@ -1,6 +1,6 @@
 # A message that asks the user to act
 
-Use it when a message hands the user work: steps to run, text to paste, a choice to make. It governs the steps in a final message too. A research report keeps `report.md`; when it needs the user to act, the steps go in its Recommendation section in the shape below, and nothing follows them. In any message, the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix (`Caveats` is the one allowed English word).
+Use it when a message hands the user work: steps to run, text to paste, a choice to make. It governs the steps in a final message too. It does not cover a research report: that keeps `report.md` and its own structure. In a message, the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix (`Caveats` is the one allowed English word).
 
 ## Order
 
@@ -16,7 +16,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
    - **Where**: terminal, the name of a web page, or an app.
    - The command or the click path. A command sits in its own code block, one line.
    - **Done when**: the result the user can see.
-   - **If it fails**: one line, when the step has failed before in this task or a failure is a known outcome.
+   - **If it fails**: one line, when the step has failed before in this task or a failure is a known outcome. If the fix is a command, put it in its own code block under that line.
 
    A step left to the user says why in one clause: a policy blocks you, or only the user's account can do it. Fold repeated steps into a script.
 2. **Long or fragile commands become scripts.** A command over 80 characters, with several lines, or with nested quotes breaks when copied. Put it in a script you ran against a test, and the step runs `bash <absolute path>`.
