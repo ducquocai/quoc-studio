@@ -39,6 +39,7 @@ Step 3 uses the row for the kind. Read the file it names first. A new kind is a 
 | Docs, RFC, README | [docs.md](docs.md) |
 | PR body | [docs.md](docs.md), then `../quoc-studio/pr-body.md` |
 | Commit message | [docs.md](docs.md) |
+| A message that asks the user to act: final message, steps to run, a choice | [owner-steps.md](owner-steps.md) |
 | Article, from ideas or raw material | [article.md](article.md) |
 
 ## When the user says it is too long
