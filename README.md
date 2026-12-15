@@ -38,16 +38,16 @@ You can also copy or symlink the skill folders into `~/.claude/skills/` or `~/.a
 
 ## Usage
 
-Start your message with `/quoc-studio`, then say what you want in plain words. Without it, a plugin install may handle a small task as plain Claude, with no separate tester or reviewer.
+Start your message with `/quoc-studio`, then say what you want in plain words. Without it, a plugin install may handle a small task as plain Claude, with no separate tester or reviewer. In Codex, type `$quoc-studio` and `$setup-quoc-studio` instead of the `/` forms.
 
 | You want to | Type this first |
 |---|---|
-| Pick the models (once per conversation) | `/setup-quoc-studio` |
+| Change models (optional, default `budget`) | `/setup-quoc-studio` |
 | Fix a bug | `/quoc-studio <what you did, what you saw, what you expected>. Fix it.` |
 | Add a feature | `/quoc-studio I want <feature>. Plan it first, do not write code yet.` |
 | Check a branch before merging | `/quoc-studio Review the branch <name> against main. Do not change the code.` |
 
-The full gate runs a tester, a grader and a reviewer, so it takes minutes, not seconds. It fits work you would not merge unchecked. For a quick question or a throwaway script, plain Claude is enough.
+A code change gets the full check (a separate tester, grader and reviewer), so it takes minutes, not seconds. It fits work you would not merge unchecked. For a quick question or a throwaway script, plain Claude is enough.
 
 ## Demo
 
@@ -64,7 +64,8 @@ It reproduced the bug, fixed it on a task branch, then started three more agents
 
 | Agent | What it reported |
 |---|---|
-| Tester and grader | In 1,400 command-line cases, `main` got 1,105 sums wrong and the fix got 0 |
+| Tester | Ran the fix against `main` and passed its results on |
+| Grader | In 1,400 command-line cases, `main` got 1,105 sums wrong and the fix got 0 |
 | Reviewer (Opus) | No blockers, 6 minor points |
 
 ```
@@ -74,7 +75,7 @@ binh: 33.33
 chi: 33.33
 ```
 
-It also told us what it had not fixed: a repeated name still loses money, and `nan` as the total now ends in a Python error. The demo repo had no GitHub remote, so it stopped before merge and said so.
+It also listed one problem it left alone (a repeated name still loses money) and one side effect of the fix (`nan` as the total now ends in a Python error instead of printing `nan`). The demo repo had no GitHub remote, so it stopped before merge and said so.
 
 ### Plan a feature: under 1 minute, $0.10
 
@@ -90,17 +91,18 @@ No code changed. The plan found that `--tip 10%` was being counted as two extra 
 ### Review a branch: under 1 minute, $0.14
 
 ```
-Review the branch feature/saved-groups against main. Do not change the code.
+/quoc-studio Review the branch feature/saved-groups against main. Do not change the code.
 ```
 
-The branch added saved groups, and its two tests passed. The answer was "I wouldn't merge `feature/saved-groups` yet", with four blockers. It reproduced them, for example:
+The branch added saved groups with no tests for them. The 2 existing tests passed. The answer started with "Don't merge `feature/saved-groups` yet" and gave three blockers, each with what it measured:
 
 | Blocker | What it saw |
 |---|---|
-| A group name can point outside `data/` | `"../victim"` overwrote a JSON file one level up |
-| Saving a group without a list erases it | The group was `[]` afterwards |
+| A group name can point outside `data/` | `"../escaped"` wrote a file outside `data/` |
+| Adding the same person twice makes the bill come up short | Splitting 90 collected 67.50 |
+| You cannot create a group with `add_person` | A new group name raised `FileNotFoundError` |
 
-This was a single-agent review, and it said so.
+The diff was one small file, so it reviewed it without starting other agents, and it said so.
 
 ### On real pull requests
 
