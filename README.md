@@ -36,6 +36,76 @@ You can also copy or symlink the skill folders into `~/.claude/skills/` or `~/.a
 
 **Update:** in the app, select **Check for updates** on the marketplace. In a terminal, run `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio`, or `npx skills@latest update`.
 
+## Usage
+
+Start your message with `/quoc-studio`, then say what you want in plain words. Without it, a plugin install may handle a small task as plain Claude, with no separate tester or reviewer.
+
+| You want to | Type this first |
+|---|---|
+| Pick the models (once per conversation) | `/setup-quoc-studio` |
+| Fix a bug | `/quoc-studio <what you did, what you saw, what you expected>. Fix it.` |
+| Add a feature | `/quoc-studio I want <feature>. Plan it first, do not write code yet.` |
+| Check a branch before merging | `/quoc-studio Review the branch <name> against main. Do not change the code.` |
+
+The full gate runs a tester, a grader and a reviewer, so it takes minutes, not seconds. It fits work you would not merge unchecked. For a quick question or a throwaway script, plain Claude is enough.
+
+## Demo
+
+Real runs in Claude Code on a small bill-splitting app made for this demo, with Sonnet 5.5 as the main model. Times and list-price costs are from one run each, so yours will differ.
+
+### Fix a bug: 7 minutes, $0.79
+
+```
+/quoc-studio python -m splitbill 100 an binh chi prints 33.33 three times,
+so we collect 99.99 and someone is always a cent short. Fix it.
+```
+
+It reproduced the bug, fixed it on a task branch, then started three more agents:
+
+| Agent | What it reported |
+|---|---|
+| Tester and grader | In 1,400 command-line cases, `main` got 1,105 sums wrong and the fix got 0 |
+| Reviewer (Opus) | No blockers, 6 minor points |
+
+```
+$ python -m splitbill 100 an binh chi
+an: 33.34
+binh: 33.33
+chi: 33.33
+```
+
+It also told us what it had not fixed: a repeated name still loses money, and `nan` as the total now ends in a Python error. The demo repo had no GitHub remote, so it stopped before merge and said so.
+
+### Plan a feature: under 1 minute, $0.10
+
+```
+/quoc-studio I want to add tips to splitbill, for example --tip 10%.
+Plan it first, do not write code yet.
+```
+
+No code changed. The plan found that `--tip 10%` was being counted as two extra people, listed edge cases, and ended with three questions, each with a recommendation. One of them:
+
+> Fix rounding without a tip too? Today 100 split three ways totals 99.99. I recommend yes, though one person's share changes to 33.34.
+
+### Review a branch: under 1 minute, $0.14
+
+```
+Review the branch feature/saved-groups against main. Do not change the code.
+```
+
+The branch added saved groups, and its two tests passed. The answer was "I wouldn't merge `feature/saved-groups` yet", with four blockers. It reproduced them, for example:
+
+| Blocker | What it saw |
+|---|---|
+| A group name can point outside `data/` | `"../victim"` overwrote a JSON file one level up |
+| Saving a group without a list erases it | The group was `[]` afterwards |
+
+This was a single-agent review, and it said so.
+
+### On real pull requests
+
+This repository is built with these skills. In [PR #47](https://github.com/ducquocai/quoc-studio/pull/47) the comments show a review with 2 blockers, the fixes, a failed test, and the final `PASS`.
+
 ## Budget
 
 | Mode | Use it for | Work | Review | Grade |
