@@ -50,9 +50,9 @@ npx skills@latest add ducquocai/quoc-studio
 
 App Claude: **Customize > Plugins > Add > Add marketplace**, nhập `ducquocai/quoc-studio`, rồi thêm plugin `quoc-studio`.
 
-Xong thì mở phiên mới.
+Claude Code đọc `.claude/skills`, không đọc `.agents/skills`. Nếu dự án để skill ở `.agents/skills` và chưa có `.claude/skills` (macOS, Linux, WSL): `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`.
 
-Claude Code đọc `.claude/skills`, không đọc `.agents/skills`. Muốn dùng chung một thư mục trong dự án: `ln -s ../.agents/skills .claude/skills`.
+Xong thì mở phiên mới.
 
 ## Model
 

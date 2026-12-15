@@ -50,9 +50,9 @@ npx skills@latest add ducquocai/quoc-studio
 
 Claude app: **Customize > Plugins > Add > Add marketplace**, enter `ducquocai/quoc-studio`, then add the `quoc-studio` plugin.
 
-Then start a new session.
+Claude Code reads `.claude/skills`, not `.agents/skills`. If your project keeps skills in `.agents/skills` and has no `.claude/skills` yet (macOS, Linux, WSL): `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`.
 
-Claude Code reads `.claude/skills`, not `.agents/skills`. To share one project folder, run `ln -s ../.agents/skills .claude/skills`.
+Then start a new session.
 
 ## Models
 
