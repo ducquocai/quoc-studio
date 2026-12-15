@@ -1,6 +1,6 @@
 # A message that asks the user to act
 
-Use it when a message hands the user work: steps to run, text to paste, a choice to make. It governs the steps in a final message too. A report that asks for action keeps `report.md` for the rest, and the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix (`Caveats` is the one allowed English word).
+Use it when a message hands the user work: steps to run, text to paste, a choice to make. It governs the steps in a final message too. A research report keeps `report.md`; when it needs the user to act, the steps go in its Recommendation section in the shape below, and nothing follows them. In any message, the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix (`Caveats` is the one allowed English word).
 
 ## Order
 
@@ -35,7 +35,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 | Where | Nơi làm |
 | Done when | Xong khi |
 | If it fails | Nếu lỗi |
-| Your decision | Việc bạn quyết |
+| Your decision | Bạn cần quyết |
 
 ## Shape
 
