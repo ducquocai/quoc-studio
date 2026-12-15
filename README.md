@@ -52,6 +52,8 @@ Claude app: **Customize > Plugins > Add > Add marketplace**, enter `ducquocai/qu
 
 Then start a new session.
 
+Claude Code reads `.claude/skills`, not `.agents/skills`. To share one project folder, run `ln -s ../.agents/skills .claude/skills`.
+
 ## Models
 
 Each cell is **build · review · grade**, with reasoning effort.

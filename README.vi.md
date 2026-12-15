@@ -52,6 +52,8 @@ App Claude: **Customize > Plugins > Add > Add marketplace**, nhập `ducquocai/q
 
 Xong thì mở phiên mới.
 
+Claude Code đọc `.claude/skills`, không đọc `.agents/skills`. Muốn dùng chung một thư mục trong dự án: `ln -s ../.agents/skills .claude/skills`.
+
 ## Model
 
 Mỗi ô là **làm · review · chấm**, kèm reasoning effort.
