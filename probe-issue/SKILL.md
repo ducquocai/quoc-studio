@@ -20,7 +20,7 @@ Passing tests do not rule out slow starts, leaks, broken old inputs, or a wrong 
 2. **Pick probes.** List only affected areas before running. Done when listed.
 3. **Run each probe** on the changed artifact and any executable reference, once each, and 3 times only for a numeric property that matters to the change. Record results in a table. Done when probes have results.
 4. **Judge.** Compare executable references using the tolerance column; apply written specs directly and prefer user limits when present. Without a comparison, mark it unavailable; report measurements and absolute failures, including crashes, hangs, corruption, and steady growth. Done when probes have verdicts.
-5. **Hand off each anomaly** to the skill in the last column. Probe again after the fix. Done when each anomaly is fixed and probes clean, or is reported. An anomaly the change intends, or that cannot be fixed, goes in the report and is never hidden.
+5. **Hand off each anomaly** through `sense-check` to the skill in the last column. Probe again after the fix. Done when each anomaly is fixed and probes clean, or is reported. An anomaly the change intends, or that cannot be fixed, goes in the report and is never hidden.
 6. **Report** with a table: probe, baseline, changed, verdict, and what was done.
 
 ## Probes
