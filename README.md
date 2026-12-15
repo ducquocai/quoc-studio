@@ -1,66 +1,86 @@
 # quoc-studio
 
+**English** | [Tiếng Việt](README.vi.md)
+
+**Skills that make your AI test and review its code before you merge it.** For Claude Code, Codex and OpenCode.
+
 ![quoc-studio in 3 steps](docs/quoc-studio-quick.png)
 
-Agent skills that take a code change from idea to merged pull request. They work in any harness that loads `SKILL.md` folders, such as Claude Code, Codex, or OpenCode.
+## Why
+
+AI says “done”, often with nobody checking. Here a separate agent runs the change, and another one reviews it.
+
+## Need something? Type this
+
+| You need to | Type |
+|---|---|
+| Build or fix something | `/quoc-studio` + the task |
+| Plan before any code | `/quoc-studio Plan <feature>, no code yet` |
+| Review a branch or PR | `/quoc-studio Review branch <name>` |
+| Know how code works | `/how` |
+| Know why it is this way | `/why` |
+| Chase a hard bug | `/diagnosing-bugs` |
+| Prove it really works | `/real-test` |
+| See what you missed | `/foresee` |
+| See what could break | `/blast-radius` |
+| Check security | `/security-check` |
+| Make it faster | `/optimize-performance` |
+| Design or check a UI | `/ui` |
+| Choose between options | `/deep-question` |
+| Write docs or a PR | `/write-for-human` |
+| Catch up on your work | `/recall` |
+
+48 skills in all, one folder each. In Codex, type `$` instead of `/`. A code change gets a tester, a grader and a reviewer, so it takes minutes.
 
 ## Install
 
-Pick one way. Two ways together show every skill twice.
+Pick one. Two installs show every skill twice.
 
-**Claude desktop app or claude.ai, no terminal**
-
-1. Open **Customize > Plugins** (or **Plugins** in the sidebar).
-2. Select **Add > Add marketplace** and enter `ducquocai/quoc-studio`.
-3. Add the `quoc-studio` plugin.
-
-It is saved to your account, so Cowork and Claude Code signed in to the same account get it too.
-
-**Claude Code in a terminal**
+Claude Code:
 
 ```sh
 claude plugin marketplace add ducquocai/quoc-studio && claude plugin install quoc-studio@quoc-studio
 ```
 
-**Codex and other agents**
+Codex and other agents:
 
 ```sh
 npx skills@latest add ducquocai/quoc-studio
 ```
 
-For Codex use this command. Its plugin install shows no skills.
+Claude app: **Customize > Plugins > Add > Add marketplace**, enter `ducquocai/quoc-studio`, then add the `quoc-studio` plugin.
 
-Then start a new session and type `/setup-quoc-studio`.
+Claude Code reads `.claude/skills`, not `.agents/skills`. If your project keeps skills in `.agents/skills` and has no `.claude/skills` yet (macOS, Linux, WSL): `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`.
 
-You can also copy or symlink the skill folders into `~/.claude/skills/` or `~/.agents/skills/`, side by side. `core.txt` lists the core set.
+Then start a new session.
 
-**Update:** in the app, select **Check for updates** on the marketplace. In a terminal, run `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio`, or `npx skills@latest update`.
+## Models
 
-## Budget
+Each cell is **build · review · grade**, with reasoning effort.
 
-| Mode | Use it for | Work | Review | Grade |
-|---|---|---|---|---|
-| `budget` (default) | Most work | Sonnet | Opus | Sonnet |
-| `cheap` | Small edits | Haiku | Opus | Sonnet |
-| `heavy` | Complex work | Opus | Fable | Sonnet |
+| Mode | Anthropic | OpenAI | Google |
+|---|---|---|---|
+| `budget` (default) | Sonnet medium · Opus medium · Sonnet high | Terra medium · Sol medium · Terra high | Gemini 4 Hydrogen medium · Neon medium · Hydrogen high |
+| `cheap` | Haiku xhigh · Opus medium · Sonnet high | Luna xhigh · Sol medium · Sol high | Gemini 4 Hydrogen medium · Neon medium · Hydrogen high |
+| `heavy` | Opus medium · Fable xhigh · Sonnet high | Sol medium · Astra xhigh · Terra high | Gemini 4 Neon medium · Carbon high · Hydrogen high |
 
-Pick one with `/setup-quoc-studio cheap` or `heavy`. Other vendors and `custom`: see `quoc-studio/models.md`.
+Switch with `/setup-quoc-studio cheap` or `heavy`. Google is skipped until a launch path is verified. Other vendors and `custom`: [models.md](quoc-studio/models.md).
 
-## Skills
+## Proof
 
-![Core skills of quoc-studio](docs/quoc-studio-skills.png)
+| Task | Time | Cost | Result |
+|---|---|---|---|
+| Fix a lost cent (100 split 3 ways) | 7 min | $0.79 | 1,400 test cases: old code 1,105 wrong, new code 0 |
+| Plan a tip feature | under 1 min | $0.10 | A plan and 3 questions |
+| Review a new branch | under 1 min | $0.14 | 3 blockers found |
 
-The full list is in `core.txt`.
+One run each on a small demo app, Sonnet 5.5, list prices. [Prompts and answers](docs/demo.md).
 
-## Optional hook
+## More
 
-`hooks/install.sh` makes the agent load `quoc-studio` on every prompt, for a few hundred tokens each. Undo it with `hooks/install.sh --remove`. Run it from a clone of this repo. It finds skills installed by `npx`, copy or symlink, not by the plugin.
+| Want | Do |
+|---|---|
+| Load it on every prompt | `hooks/install.sh` from a clone, undo with `--remove` (not for plugin installs) |
+| Update | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` or `npx skills@latest update`. App: **Check for updates** |
 
-## Credits
-
-- [pstack](https://github.com/backnotprop/pstack) by Lauren Tan
-- [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock
-- [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) by Tobi Lutke and David Cortés, inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch)
-- [show-me](https://github.com/humanlayer/skills) by Dex Horthy
-
-Which skills come from where, and the licenses: `THIRD-PARTY-NOTICES.md`. quoc-studio is MIT.
+Built on [pstack](https://github.com/backnotprop/pstack) (Lauren Tan), [mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock), [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (Tobi Lutke, David Cortés; inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch)), [show-me](https://github.com/humanlayer/skills) (Dex Horthy). MIT. [Licenses](THIRD-PARTY-NOTICES.md).
