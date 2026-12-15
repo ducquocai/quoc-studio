@@ -17,7 +17,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 - The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
-- Writing docs, PR bodies, commit messages, or any message that asks the user to act → **write-for-human**.
+- Writing or reviewing docs, PR bodies, commit messages, or any message asking the user to act → **write-for-human**.
 - A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly (build, CI, API, page, UI, model) → **optimize-performance**; **sense-check** first. Briefs say `Use the optimize-performance skill`.
 - Handing work to another agent → **delegate**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
@@ -31,7 +31,7 @@ Starting any agent (subagent or headless) → its kickoff's first line is `Read 
 
 ## Cache
 
-New agents and idle gaps start cold:
+Agents and idle gaps start cold:
 
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
 - Keep one model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
