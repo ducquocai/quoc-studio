@@ -18,7 +18,7 @@ The agent decides by default.
    - Research and spikes still leave the evidence insufficient.
 
    Otherwise pick the best-supported option, log the `Decision:` line, continue.
-5. **Ask once.** At most 1 stop per task. Batch every question into it and keep doing independent work. Give at most 3 options, each with spike result, long-term cost, and risk, then a recommendation.
+5. **Ask once.** At most 1 stop per task. Batch every question into it and keep doing independent work. Give at most 3 options, each with spike result, long-term cost, and risk, and a recommendation. When the question goes to the owner, write it as the decision block in `../write-for-human/owner-steps.md` (recommended option first, no table).
 
 ## Optimization runs
 
