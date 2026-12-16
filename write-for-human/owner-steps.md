@@ -37,6 +37,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 | If it fails | Nếu lỗi |
 | Your decision | Bạn cần quyết |
 | recommended | khuyên |
+| Answer | Trả lời |
 
 ## Shape
 
@@ -72,5 +73,6 @@ Caveats: <what was not measured or not done>
 **6. <question, at most 12 words>**
 - **a <name> (recommended)**: <result, cost, risk in at most 15 words>
 - **b <name>**: <result, cost, risk>
+
 Answer: `6a` or `6b`
 ```

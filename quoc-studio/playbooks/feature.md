@@ -19,4 +19,4 @@ You own the design. Plan, review, and verify; delegate implementation.
 
 Code-coupled work goes to one owner. Fan out from the parent only for independent artifacts.
 
-**Done when** the reply gives what you built, what you chose and why, the checkpoint, and open decisions, with design alternatives in a table.
+**Done when** the reply gives what you built, what you chose and why, the checkpoint, and open decisions. Alternatives the owner must choose between use the decision block in `../../write-for-human/owner-steps.md`, never a table.
