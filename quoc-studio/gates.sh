@@ -37,7 +37,7 @@ for gate in foresee production-gaps fix-loop architect code-literature-review de
 done
 
 # Two or more fix rounds need the escalate advisor to have run.
-rounds="$(awk -F'|' '/fix rounds/ {for(i=1;i<=NF;i++) if ($i ~ /fix rounds/) c=i; getline; getline; gsub(/[^0-9]/,"",$c); print $c; exit}' "$body")"
+rounds="$(awk -F'|' '/^[[:space:]]*\|.*fix rounds/ {for(i=1;i<=NF;i++) if ($i ~ /fix rounds/) c=i; getline; getline; gsub(/[^0-9]/,"",$c); print $c; exit}' "$body")"
 if [ -n "${rounds:-}" ] && [ "$rounds" -ge 2 ] && ! printf '%s\n' "$gates" | grep -qE '^[[:space:]>*-]*`?escalate`?:[[:space:]]*ran[[:space:]]+[^[:space:]]'; then
   echo "FAIL: $rounds fix rounds, so \`escalate: ran <evidence>\` is required"
   fail=1
@@ -51,8 +51,8 @@ numbers="$(printf '%s\n' "$verification" | awk -F'|' '
   t && /^[[:space:]]*\|/ {if ($3 ~ /[0-9]/ && $4 ~ /[0-9]/) n++; next}
   {t=0}
   END {print n+0}')"
-has_before="$(printf '%s\n' "$verification" | grep -cE '(\*\*)?Before:(\*\*)?[[:space:]]*[^[:space:]]' || true)"
-has_after="$(printf '%s\n' "$verification" | grep -cE '(\*\*)?After:(\*\*)?[[:space:]]*[^[:space:]]' || true)"
+has_before="$(printf '%s\n' "$verification" | grep -cE '(\*\*)?Before:(\*\*)?[[:space:]]+[^[:space:]<*]' || true)"
+has_after="$(printf '%s\n' "$verification" | grep -cE '(\*\*)?After:(\*\*)?[[:space:]]+[^[:space:]<*]' || true)"
 if [ "$numbers" -lt 1 ] && { [ "$has_before" -lt 1 ] || [ "$has_after" -lt 1 ]; }; then
   echo "FAIL: \`## Verification\` has no measure table row with numbers in Before and After (and no Before:/After: pair)"
   fail=1

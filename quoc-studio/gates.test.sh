@@ -71,5 +71,10 @@ printf '## Verification\n- When there is no number: **Before:** failing test x a
 sed -n '/^## Gates/,$p' ok.md | tail -n +2 >> fb1.md
 expect 0 "a Before and After pair on one line passes" "$base" HEAD fb1.md
 expect 2 "an unknown base ref is an error, not a pass" nosuchref HEAD ok.md
+printf '## Verification\n- When there is no number: **Before:** <screenshot, output, or failing test> and **After:** <screenshot, output, or passing test>\n\n## Gates\n' > tmpl.md
+sed -n '/^## Gates/,$p' ok.md | tail -n +2 >> tmpl.md
+expect 1 "an unfilled Before/After template fails" "$base" HEAD tmpl.md
+{ echo 'We had two fix rounds on this.'; echo; body 3 3.2 4.8 | sed 's#^escalate: ran .*#escalate: n/a one fix is enough#'; } > prose.md
+expect 1 "prose that says fix rounds does not hide the table" "$base" HEAD prose.md
 expect 2 "missing arguments are a usage error" "$base"
 echo "ok - gates ledger"
