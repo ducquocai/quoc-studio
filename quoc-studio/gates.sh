@@ -8,6 +8,7 @@ set -eu
 [ "$#" -eq 3 ] || { echo "usage: gates.sh <base-ref> <head-ref> <pr-body-file>" >&2; exit 2; }
 base="$1" head="$2" body="$3"
 [ -f "$body" ] || { echo "FAIL: no PR body file $body" >&2; exit 2; }
+git rev-parse --verify -q "$base^{commit}" >/dev/null && git rev-parse --verify -q "$head^{commit}" >/dev/null || { echo "FAIL: base or head ref not found: $base $head" >&2; exit 2; }
 
 docs='\.(md|txt|png|jpe?g|gif|mp4|webm|svg)$|(^|/)(LICENSE|NOTICE)[^/]*$'
 source="$(git diff --name-only "$base...$head" | grep -Ev "$docs" || true)"
@@ -50,8 +51,9 @@ numbers="$(printf '%s\n' "$verification" | awk -F'|' '
   t && /^[[:space:]]*\|/ {if ($3 ~ /[0-9]/ && $4 ~ /[0-9]/) n++; next}
   {t=0}
   END {print n+0}')"
-fallback="$(printf '%s\n' "$verification" | grep -cE '^[[:space:]>*-]*(\*\*)?(Before|After):(\*\*)?[[:space:]]*[^[:space:]]' || true)"
-if [ "$numbers" -lt 1 ] && [ "$fallback" -lt 2 ]; then
+has_before="$(printf '%s\n' "$verification" | grep -cE '(\*\*)?Before:(\*\*)?[[:space:]]*[^[:space:]]' || true)"
+has_after="$(printf '%s\n' "$verification" | grep -cE '(\*\*)?After:(\*\*)?[[:space:]]*[^[:space:]]' || true)"
+if [ "$numbers" -lt 1 ] && { [ "$has_before" -lt 1 ] || [ "$has_after" -lt 1 ]; }; then
   echo "FAIL: \`## Verification\` has no measure table row with numbers in Before and After (and no Before:/After: pair)"
   fail=1
 fi

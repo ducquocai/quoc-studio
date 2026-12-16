@@ -47,5 +47,6 @@ for f in messages/en.json lang/vi.po app.svg; do
   git reset -q --hard "$base"; mkdir -p "$(dirname "$f")"; echo x > "$f"; git add . && git commit -qm "str $f"
   expect 1 "$f counts as a rendered file" "$base" HEAD "$empty"
 done
+expect 2 "an unknown base ref is an error, not a pass" nosuchref HEAD "$empty"
 expect 2 "missing arguments are a usage error" "$base"
 echo "ok - ui gate"

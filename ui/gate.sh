@@ -5,6 +5,7 @@ set -eu
 [ "$#" -eq 3 ] || { echo "usage: gate.sh <base-ref> <head-ref> <pr-body-file>" >&2; exit 2; }
 base="$1" head="$2" body="$3"
 [ -f "$body" ] || { echo "FAIL: no PR body file $body" >&2; exit 2; }
+git rev-parse --verify -q "$base^{commit}" >/dev/null && git rev-parse --verify -q "$head^{commit}" >/dev/null || { echo "FAIL: base or head ref not found: $base $head" >&2; exit 2; }
 
 visible='\.(tsx|jsx|vue|svelte|astro|css|scss|sass|less|html|svg|hbs|ejs|erb|jinja2?|slint|qml|swift|kt|dart|xaml|storyboard|xib|po|arb|strings)$|(^|/)(locales?|i18n|lang|messages|translations?|strings?|values)/'
 files="$(git diff --name-only "$base...$head" | grep -E "$visible" || true)"

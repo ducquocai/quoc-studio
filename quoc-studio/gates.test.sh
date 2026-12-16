@@ -67,5 +67,9 @@ expect 0 "two fix rounds with escalate ran pass" "$base" HEAD esc.md
 printf '## Verification\n**Before:** failing test x\n**After:** passing test x\n\n## Gates\n' > fb.md
 sed -n '/^## Gates/,$p' ok.md | tail -n +2 >> fb.md
 expect 0 "the Before/After fallback passes" "$base" HEAD fb.md
+printf '## Verification\n- When there is no number: **Before:** failing test x and **After:** passing test x\n\n## Gates\n' > fb1.md
+sed -n '/^## Gates/,$p' ok.md | tail -n +2 >> fb1.md
+expect 0 "a Before and After pair on one line passes" "$base" HEAD fb1.md
+expect 2 "an unknown base ref is an error, not a pass" nosuchref HEAD ok.md
 expect 2 "missing arguments are a usage error" "$base"
 echo "ok - gates ledger"
