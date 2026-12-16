@@ -26,6 +26,7 @@ AI báo “xong” nhưng chưa ai kiểm tra. Ở đây một agent khác chạ
 | Kiểm tra bảo mật | `/security-check` |
 | Làm cho nhanh hơn | `/optimize-performance` |
 | Làm hoặc soát giao diện | `/ui` |
+| Xét số đo trông lạ | `/sense-check` |
 | Chọn giữa nhiều cách | `/deep-question` |
 | Viết docs, mô tả PR | `/write-for-human` |
 | Nhớ lại đang làm dở gì | `/recall` |
