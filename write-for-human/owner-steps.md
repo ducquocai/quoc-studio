@@ -31,6 +31,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 | Done by me | Mình đã làm |
 | I do next | Mình làm tiếp |
 | Caveats | Lưu ý |
+| Step | Bước |
 | Your part | Việc của bạn |
 | Where | Nơi làm |
 | Done when | Xong khi |

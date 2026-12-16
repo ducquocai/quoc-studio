@@ -30,6 +30,7 @@ AI says “done”, often with nobody checking. Here a separate agent runs the c
 | Check security | `/security-check` |
 | Make it faster | `/optimize-performance` |
 | Design or check a UI | `/ui` |
+| Judge numbers that look off | `/sense-check` |
 | Choose between options | `/deep-question` |
 | Write docs or a PR | `/write-for-human` |
 | Catch up on your work | `/recall` |

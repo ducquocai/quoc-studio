@@ -20,4 +20,4 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 ## ui
 
-- 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and `ui/gate.sh` fails a PR without the block. Owner: ui, quoc-studio. Check: `test -x ui/gate.sh && grep -q 'UI gate' quoc-studio/workflow.md`
+- 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, build, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and `ui/gate.sh` fails a PR without the block. Owner: ui, quoc-studio. Check: `test -x ui/gate.sh && grep -q 'UI gate' quoc-studio/workflow.md`

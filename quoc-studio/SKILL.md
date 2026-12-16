@@ -11,7 +11,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 Skills: `../<name>/SKILL.md`.
 
-Starting any agent (subagent or headless) → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
+Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
 - Before planning or building anything beyond a small change (`workflow.md`), and before calling it done → **foresee**.
 - The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
@@ -50,7 +50,7 @@ Agents and idle gaps start cold:
 
 ## Autonomy
 
-Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools and fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
+Run unattended once told to work. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
 
 ## Workflow
 
@@ -58,4 +58,4 @@ Before planning a change or reviewing a PR, follow `workflow.md`.
 
 ## Report
 
-State `merged`, `best-effort`, or `blocked`. For `merged`, include the PR, current-head review, test result, and any unfinished installation step. End with a `Caveats` line for anything not measured or not optimized.
+State `merged`, `best-effort`, or `blocked`. For `merged`, include the PR, current-head review, test result, and any unfinished installation step. End with a `Caveats` line (`Lưu ý` in Vietnamese) for anything not measured or not optimized.
