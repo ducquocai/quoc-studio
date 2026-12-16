@@ -8,7 +8,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 2. **Done by me**: what you did. At most 3 lines.
 3. **I do next**: what you do now or after the user finishes. At most 3 lines, dropped if empty.
 4. **Caveats**: one line, as `../quoc-studio/SKILL.md` asks. In this kind it comes before the user's part, so the user's part is last.
-5. **Your part**: one section, the end of the message. Its steps come first, if any, then its decisions. Nothing follows: no rule-by-rule note, no recap.
+5. **Your part**: one section, the end of the message. Its steps come first, if any, then its decisions. With neither, keep the heading and one line saying nothing is waiting on the user. Nothing follows: no rule-by-rule note, no recap.
 
 ## Rules for the user's part
 
@@ -22,7 +22,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 2. **Long or fragile commands become scripts.** A command over 80 characters, with several lines, or with nested quotes breaks when copied. Put it in a script you ran against a test, and the step runs `bash <absolute path>`.
 3. **Stand alone.** Never write "as above", "the earlier command", or "như trên". Repeat the command.
 4. **Show prompts.** A command that waits for input prints a line saying what to type, and the step says what that is. A hidden secret prompt says that the text will not show.
-5. **A decision is not a step.** Give every decision, in one batch, a place inside the same Your part section, after the steps, with no place label and no count. With steps, put them under the `Your decision` sub-heading. With no steps, the decisions are the whole section: write no `0 steps` line and no empty steps heading. It follows `../decision-gate/SKILL.md` step 5: at most 3 options, each with result, cost and risk, then your recommendation. End with the one word the user can answer with.
+5. **A decision is not a step, and never a table.** A table with sentences in its cells wraps in a terminal and cannot be skimmed. Put every decision, in one batch, in the same Your part section, after the steps, with no place label and no count. With steps, put them under the `Your decision` sub-heading. With no steps, the decisions are the whole section: write no `0 steps` line and no empty steps heading. Write each decision as a short block: a bold line with its number and the question (at most 12 words), then one line per option (at most 3), then the answer token. An option line is the letter, a bold name of 2 to 4 words, then its result, cost and risk in at most 15 words. The recommended option comes first and its name ends with `(khuyên)` or `(recommended)`. It follows `../decision-gate/SKILL.md` step 5. The answer token is the one word the user can reply with, such as `6a`.
 
 ## Labels
 
@@ -35,7 +35,8 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 | Where | Nơi làm |
 | Done when | Xong khi |
 | If it fails | Nếu lỗi |
-| Your decision (sub-heading, only when steps come before it) | Bạn cần quyết |
+| Your decision | Bạn cần quyết |
+| recommended | khuyên |
 
 ## Shape
 
@@ -68,5 +69,8 @@ Caveats: <what was not measured or not done>
 **Done when:** <what the user sees>
 
 ### Your decision
-<options table, then your recommendation and the one word to answer>
+**6. <question, at most 12 words>**
+- **a <name> (recommended)**: <result, cost, risk in at most 15 words>
+- **b <name>**: <result, cost, risk>
+Answer: `6a` or `6b`
 ```
