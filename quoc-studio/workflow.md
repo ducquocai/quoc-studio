@@ -18,7 +18,8 @@ Cheapest first.
 
 1. **Probe**: if the goal claims an outcome, run the cheapest real-target experiment that could disprove it; if it does, end `blocked` with the numbers.
 2. **Local checks**: build, lint, tests.
-3. **Probe issue** (`probe-issue`) for a change to something that runs: the required probes for the change type, baseline against changed. An anomaly goes to `sense-check`, which hands it off as `probe-issue` lists, before the real test; its tables go in the PR body under `## Verification`.
+   **UI gate** (`ui`): when the diff holds a rendered file (page, component, style, locale or string file), the author runs `../ui/SKILL.md` steps 1 to 7 in order, having read its `rules.md`, `laws-of-ux.md`, `testing.md` and `copy.md` first, and puts the step 7 report block in the PR body under `## Verification`. A small visible change is not exempt. `../ui/gate.sh <base> <head> <body-file>` must exit 0 before the real test; the grader and the reviewer each run it.
+3. **Probe issue** (`probe-issue`) for a change to something that runs: the required probes for the change type, baseline against changed. Every code PR carries at least one measured Before and After row with numbers in `## Verification`, or the `Before:` and `After:` pair of `pr-body.md` when no number exists; `sense-check` reads the numbers. An anomaly goes to `sense-check`, which hands it off as `probe-issue` lists, before the real test; its tables go in the PR body under `## Verification`.
 4. **Real test** on a committed head, after `session-retro` (it commits only when it records or drops an entry).
 5. **Review**: the whole diff once, then only the delta.
 
@@ -46,10 +47,11 @@ Before any kickoff, read the files, logs, and docs the task names and put their 
 
 ## Verify and ship
 
+- `gates.sh <base> <head> <body-file>` checks the PR body's `## Gates` ledger (every gate `ran <evidence>` or `n/a <reason>`, `escalate` ran after 2 fix rounds) and the measure table. The grader and the reviewer each run it and open each `ran` evidence; a made-up link is a blocker. A gate that applied and was not run is `gap`, never `n/a`; a PR with a `gap` line merges only after the owner accepts it in writing on the PR.
 - No CI. Open the PR after `real-test`, then post the grader's verdict unedited as a comment, and copy its result tables into the PR body under `## Verification`. The PR carries the `Retro:` line, before and after screenshots of visible changes (`ui/testing.md` Evidence), and a `flow-diagram` diagram for flow changes.
 - Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, re-check with the same reviewer if the `delegate` resume limit allows; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR.
 - A request to merge is not an exception: it starts the gate above, and merge follows once the current head has both a `PASS` and a `REVIEW`. A request to open a PR still needs `real-test` first (see the PR bullet above). If the gate still fails after the fix-round caps, or cannot run, report `best-effort` or `blocked`; never merge to satisfy the request.
-- Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one), and a PR for a visible change links before and after screenshots from `pr-assets`, plus the clip for a transition, per `ui/testing.md` Evidence. A change with no visible effect states `n/a` with the reason; the grader or reviewer checks it against the diff, and any rendered file (page, component, style) in the diff counts as visible.
+- Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one), `../ui/gate.sh` and `gates.sh` (this folder) exit 0 for the current head, and a PR for a visible change links before and after screenshots from `pr-assets`, plus the clip for a transition, per `ui/testing.md` Evidence. A change with no visible effect states `n/a` with the reason; the grader or reviewer checks it against the diff, and any rendered file (page, component, style) in the diff counts as visible.
 
 ## After merge
 
