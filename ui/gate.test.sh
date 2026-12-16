@@ -47,6 +47,10 @@ for f in messages/en.json lang/vi.po app.svg; do
   git reset -q --hard "$base"; mkdir -p "$(dirname "$f")"; echo x > "$f"; git add . && git commit -qm "str $f"
   expect 1 "$f counts as a rendered file" "$base" HEAD "$empty"
 done
+{ block; echo 'screen/state: fail: overflow'; } > failfirst.md
+expect 1 "a screen/state: fail: line fails" "$base" HEAD failfirst.md
+{ block; echo 'screen/state: pass | fail: <reason>'; } > tmplline.md
+expect 1 "the unfilled pass | fail line fails" "$base" HEAD tmplline.md
 expect 2 "an unknown base ref is an error, not a pass" nosuchref HEAD "$empty"
 expect 2 "missing arguments are a usage error" "$base"
 echo "ok - ui gate"

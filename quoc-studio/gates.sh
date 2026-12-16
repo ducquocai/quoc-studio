@@ -37,8 +37,11 @@ for gate in foresee production-gaps fix-loop architect code-literature-review de
 done
 
 # Two or more fix rounds need the escalate advisor to have run.
-rounds="$(awk -F'|' '/^[[:space:]]*\|.*fix rounds/ {for(i=1;i<=NF;i++) if ($i ~ /fix rounds/) c=i; getline; getline; gsub(/[^0-9]/,"",$c); print $c; exit}' "$body")"
-if [ -n "${rounds:-}" ] && [ "$rounds" -ge 2 ] && ! printf '%s\n' "$gates" | grep -qE '^[[:space:]>*-]*`?escalate`?:[[:space:]]*ran[[:space:]]+[^[:space:]]'; then
+rounds="$(awk -F'|' 'tolower($0) ~ /^[[:space:]]*\|.*fix rounds/ {for(i=1;i<=NF;i++) if (tolower($i) ~ /fix rounds/) c=i; getline; getline; if (match($c,/[0-9]+/)) print substr($c,RSTART,RLENGTH); exit}' "$body")"
+if [ -z "${rounds:-}" ]; then
+  echo "FAIL: the Rounds table (\`| PR | head | fix rounds | reviews | tests |\`) is missing or has no number in its fix rounds cell"
+  fail=1
+elif [ "$rounds" -ge 2 ] && ! printf '%s\n' "$gates" | grep -qE '^[[:space:]>*-]*`?escalate`?:[[:space:]]*ran[[:space:]]+[^[:space:]]'; then
   echo "FAIL: $rounds fix rounds, so \`escalate: ran <evidence>\` is required"
   fail=1
 fi

@@ -21,7 +21,7 @@ for label in Inventory screen/state Keyboard Backend Measure Flicker Skeleton Sc
     '' | '<'*) echo "FAIL: the ui report block has no filled \`$label:\` line"; fail=1 ;;
   esac
 done
-if grep -qiE '^[[:space:]>*-]*screen/state:.*: fail' "$body"; then
+if grep -qiE '^[[:space:]>*-]*screen/state:.*(:|[[:space:]])fail([:[:space:]]|$)' "$body"; then
   echo "FAIL: a screen/state line is marked fail"
   fail=1
 fi
