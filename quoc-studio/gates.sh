@@ -2,7 +2,8 @@
 # Gates ledger. Usage: gates.sh <base-ref> <head-ref> <pr-body-file>, run inside the repo.
 # A diff with a source file needs, in the PR body: a `## Gates` section naming every gate as
 # `<gate>: ran <evidence>` or `<gate>: n/a <reason>`, and a `## Verification` measure table with numbers
-# (Before and After) so `sense-check` has input. Documentation-only diffs are exempt.
+# (Before and After) so `sense-check` has input. A gate that was required and not run is `gap <what was missed>`,
+# never `n/a`; the owner must accept each gap in writing before merge. Documentation-only diffs are exempt.
 set -eu
 [ "$#" -eq 3 ] || { echo "usage: gates.sh <base-ref> <head-ref> <pr-body-file>" >&2; exit 2; }
 base="$1" head="$2" body="$3"
@@ -19,11 +20,18 @@ section() { awk -v h="## $1" '$0 ~ "^"h"([[:space:]]|$)" {f=1; next} /^## / {f=0
 gates="$(section Gates)"
 fail=0
 
+gaps=""
 for gate in foresee production-gaps fix-loop architect code-literature-review decision-gate probe-issue sense-check escalate security-check blast-radius flow-diagram session-retro real-test; do
-  line="$(printf '%s\n' "$gates" | sed -nE "s#^[[:space:]>*-]*\`?${gate}\`?:[[:space:]]*(ran|n/a)[[:space:]]+(.*[^[:space:]].*)\$#\\1 \\2#p" | head -1)"
-  [ -n "$line" ] || { echo "FAIL: \`## Gates\` has no \`$gate: ran <evidence>\` or \`$gate: n/a <reason>\` line"; fail=1; continue; }
+  line="$(printf '%s\n' "$gates" | sed -nE "s#^[[:space:]>*-]*\`?${gate}\`?:[[:space:]]*(ran|n/a|gap)[[:space:]]+(.*[^[:space:]].*)\$#\1 \2#p" | head -1)"
+  [ -n "$line" ] || { echo "FAIL: \`## Gates\` has no \`$gate: ran <evidence>\`, \`$gate: n/a <reason>\` or \`$gate: gap <what was missed>\` line"; fail=1; continue; }
   case "$line" in
-    "n/a n/a" | "n/a skip"* | "n/a none"* | "n/a -") echo "FAIL: \`$gate\` needs a real reason after n/a"; fail=1 ;;
+    gap\ *) gaps="${gaps}${gate}, " ;;
+    n/a\ *)
+      # n/a means the gate does not apply to this change. "Not run" or "skipped" is a gap, not an n/a.
+      if printf '%s\n' "${line#n/a }" | grep -qiE '^(skip|not run|not done|did not|didn.t|no time|forgot|todo|tbd|none|n/a|-)'; then
+        echo "FAIL: \`$gate\` says n/a but the reason says it was not run; write \`$gate: gap <what was missed>\` or run it"
+        fail=1
+      fi ;;
   esac
 done
 
@@ -53,3 +61,6 @@ if [ "$fail" -ne 0 ]; then
   exit 1
 fi
 echo "gates: ok, ledger and measures are complete for $(printf '%s\n' "$source" | wc -l | tr -d ' ') source file(s)"
+if [ -n "$gaps" ]; then
+  echo "GAPS: ${gaps%, }. A gap blocks the merge until the owner accepts it in writing on the PR."
+fi
