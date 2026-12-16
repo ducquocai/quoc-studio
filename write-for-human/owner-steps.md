@@ -1,6 +1,6 @@
 # A message that asks the user to act
 
-Use it when a message hands the user work: steps to run, text to paste, a choice to make. It governs the steps in a final message too. It does not cover a research report: that keeps `report.md` and its own structure. In a message, the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix (`Caveats` is the one allowed English word).
+Use it when a message hands the user work: steps to run, text to paste, a choice to make. It governs the steps in a final message too. It does not cover a research report: that keeps `report.md` and its own structure. In a message, the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix.
 
 ## Order
 
@@ -22,7 +22,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 2. **Long or fragile commands become scripts.** A command over 80 characters, with several lines, or with nested quotes breaks when copied. Put it in a script you ran against a test, and the step runs `bash <absolute path>`.
 3. **Stand alone.** Never write "as above", "the earlier command", or "như trên". Repeat the command.
 4. **Show prompts.** A command that waits for input prints a line saying what to type, and the step says what that is. A hidden secret prompt says that the text will not show.
-5. **A decision is not a step, and never a table.** A table with sentences in its cells wraps in a terminal and cannot be skimmed. Put every decision, in one batch, in the same Your part section, after the steps, with no place label and no count. With steps, put them under the `Your decision` sub-heading. With no steps, the decisions are the whole section: write no `0 steps` line and no empty steps heading. Write each decision as a short block: a bold line with its number and the question (at most 12 words), then one line per option (at most 3), then the answer token. An option line is the letter, a bold name of 2 to 4 words, then its result, cost and risk in at most 15 words. The recommended option comes first and its name ends with `(khuyên)` or `(recommended)`. It follows `../decision-gate/SKILL.md` step 5. The last line is `Answer:` and the reply tokens, such as `6a` or `6b`. Number decisions from 1, separately from the steps, which are `Step N`.
+5. **A decision is not a step, and never a table.** A table with sentences in its cells wraps in a terminal and cannot be skimmed. Put every decision, in one batch, in the same Your part section, after the steps, with no place label and no count. With steps, put them under the `Your decision` sub-heading. With no steps, the decisions are the whole section: write no `0 steps` line and no empty steps heading. Write each decision as a short block: a bold line with its number and the question (at most 12 words), then one line per option (at most 3), then the answer token. An option line is the letter, a bold name of 2 to 4 words, then its result, cost and risk in at most 15 words. The recommended option comes first and its name ends with `(khuyên)` or `(recommended)`. It follows `../decision-gate/SKILL.md` step 5. The last line is `Answer:` and the reply tokens, such as `1a` or `1b`. Number decisions from 1, separately from the steps, which are `Step N`.
 
 ## Labels
 
@@ -70,9 +70,9 @@ Caveats: <what was not measured or not done>
 **Done when:** <what the user sees>
 
 ### Your decision
-**6. <question, at most 12 words>**
+**1. <question, at most 12 words>**
 - **a <name> (recommended)**: <result, cost, risk in at most 15 words>
 - **b <name>**: <result, cost, risk>
 
-Answer: `6a` or `6b`
+Answer: `1a` or `1b`
 ```
