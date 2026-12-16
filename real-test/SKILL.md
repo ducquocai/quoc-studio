@@ -27,4 +27,4 @@ Every change, even docs, skills, config, or one line, gets a fresh verifier's re
 
 Say what was tested, what was not, and how to test the rest. The result is best-effort, not `PASS`.
 
-For a cross-OS app (Tauri, Electron, Flutter), or a machine with no display, read `cross-os.md` in this folder. For any change a user can see, also use the `ui` skill if installed.
+For a cross-OS app (Tauri, Electron, Flutter), or a machine with no display, read `cross-os.md` in this folder. For a visible change, `ui/gate.sh` must exit 0 (`workflow.md`).
