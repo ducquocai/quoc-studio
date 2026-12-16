@@ -17,7 +17,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## asking
 
 - 2026-12-15: before asking the user to pick between options, run `decision-gate` (research, then a read-only advisor on the review row) and ask only if it says to. I asked a design question straight away because foresee's Ask bucket said to ask whenever a change picks a direction, and `decision-gate` was only reachable through `more-skills.md`. Owner: foresee, decision-gate. Check: `git grep -n 'decision-gate/SKILL.md. steps 1-4' foresee/SKILL.md`
-- 2026-12-16 (extends the entry above): the fix lived only in foresee, but progress replies reach a decision through `owner-steps.md` rule 5, which named only decision-gate step 5 (the form). I asked the owner to pick the scope of review nits with no advisor. Owner: write-for-human. Check: `git grep -n 'decision-gate/SKILL.md. step 4' write-for-human/owner-steps.md`
+- 2026-12-16 (extends the entry above): the fix lived only in foresee, but progress replies reach a decision through `owner-steps.md` rule 5, which named only decision-gate step 5 (the form). I asked the owner to pick the scope of review nits with no advisor. Right: rule 5 runs the advisor of decision-gate step 4 first. Owner: write-for-human. Check: `git grep -n 'decision-gate/SKILL.md. step 4' write-for-human/owner-steps.md`
 
 ## ui
 
