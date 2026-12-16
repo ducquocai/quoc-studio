@@ -8,7 +8,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 2. **Done by me**: what you did. At most 3 lines.
 3. **I do next**: what you do now or after the user finishes. At most 3 lines, dropped if empty.
 4. **Caveats**: one line, as `../quoc-studio/SKILL.md` asks. In this kind it comes before the user's part, so the user's part is last.
-5. **Your part: N steps**, then **Your decision**. This is the end of the message. Nothing follows: no rule-by-rule note, no recap.
+5. **Your part**: one section, the end of the message. Its steps come first, if any, then its decisions. Nothing follows: no rule-by-rule note, no recap.
 
 ## Rules for the user's part
 
@@ -22,7 +22,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 2. **Long or fragile commands become scripts.** A command over 80 characters, with several lines, or with nested quotes breaks when copied. Put it in a script you ran against a test, and the step runs `bash <absolute path>`.
 3. **Stand alone.** Never write "as above", "the earlier command", or "như trên". Repeat the command.
 4. **Show prompts.** A command that waits for input prints a line saying what to type, and the step says what that is. A hidden secret prompt says that the text will not show.
-5. **A decision is not a step.** Give every decision, in one batch, its own heading after the steps, with no place label and no count. It follows `../decision-gate/SKILL.md` step 5: at most 3 options, each with result, cost and risk, then your recommendation. End with the one word the user can answer with.
+5. **A decision is not a step.** Give every decision, in one batch, a place inside the same Your part section, after the steps, with no place label and no count. With steps, put them under the `Your decision` sub-heading. With no steps, the decisions are the whole section: write no `0 steps` line and no empty steps heading. It follows `../decision-gate/SKILL.md` step 5: at most 3 options, each with result, cost and risk, then your recommendation. End with the one word the user can answer with.
 
 ## Labels
 
@@ -31,11 +31,11 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 | Done by me | Mình đã làm |
 | I do next | Mình làm tiếp |
 | Caveats | Caveats |
-| Your part: N steps | Việc của bạn: N bước |
+| Your part | Việc của bạn |
 | Where | Nơi làm |
 | Done when | Xong khi |
 | If it fails | Nếu lỗi |
-| Your decision | Bạn cần quyết |
+| Your decision (sub-heading, only when steps come before it) | Bạn cần quyết |
 
 ## Shape
 
@@ -50,7 +50,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 
 Caveats: <what was not measured or not done>
 
-## Your part: 2 steps
+## Your part
 
 ### Step 1. <what this achieves>
 **Where:** terminal
@@ -67,6 +67,6 @@ Caveats: <what was not measured or not done>
 
 **Done when:** <what the user sees>
 
-## Your decision
+### Your decision
 <options table, then your recommendation and the one word to answer>
 ```
