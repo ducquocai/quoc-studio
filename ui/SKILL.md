@@ -25,7 +25,7 @@ Run all 7 steps, in order, for every visible change, however small. Reading this
 
    ```
    Inventory: <path of the inventory test>, <N> screen/state lines
-   screen/state: pass | fail: <reason>   (one line each)
+   screen/state: <screen>/<state>: pass | fail: <reason>   (one line each, each starting `screen/state:`)
    Keyboard: <screens tabbed through>, focus order ok | <problem>
    Backend: <each action triggered>: <real result seen>
    Measure: findings before <count by kind>, after <count by kind>
