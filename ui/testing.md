@@ -47,7 +47,7 @@ Run the checks in a script and read only its text summary.
 
 - Outside `ui` step 5 and the grader's evidence check, look only at screenshots of states that fail a check, downscaled to about 800px wide, and never look at frames one by one.
 - Save every screenshot to a file. Outside `ui` step 5 and the grader's evidence check, do not send passing ones to the model; the PR evidence above is for the grader and reviewers.
-- Report one line per state: `screen/state: pass` or `fail: <reason>`.
+- Report one line per state: `screen/state: <screen>/<state>: pass | fail: <reason>`.
 
 ## Tools
 
