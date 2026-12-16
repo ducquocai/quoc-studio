@@ -6,7 +6,7 @@ set -eu
 base="$1" head="$2" body="$3"
 [ -f "$body" ] || { echo "FAIL: no PR body file $body" >&2; exit 2; }
 
-visible='\.(tsx|jsx|vue|svelte|astro|css|scss|less|html|slint|swift|kt|dart|xaml|storyboard|xib)$|(^|/)(locales?|i18n|strings?)/'
+visible='\.(tsx|jsx|vue|svelte|astro|css|scss|sass|less|html|svg|hbs|ejs|erb|jinja2?|slint|qml|swift|kt|dart|xaml|storyboard|xib|po|arb|strings)$|(^|/)(locales?|i18n|lang|messages|translations?|strings?|values)/'
 files="$(git diff --name-only "$base...$head" | grep -E "$visible" || true)"
 if [ -z "$files" ]; then
   echo "ui gate: n/a, no rendered file in the diff"
@@ -20,7 +20,7 @@ for label in Inventory screen/state Keyboard Backend Measure Flicker Skeleton Sc
     '' | '<'*) echo "FAIL: the ui report block has no filled \`$label:\` line"; fail=1 ;;
   esac
 done
-if grep -qE '^[[:space:]>*-]*screen/state:.*: fail' "$body"; then
+if grep -qiE '^[[:space:]>*-]*screen/state:.*: fail' "$body"; then
   echo "FAIL: a screen/state line is marked fail"
   fail=1
 fi

@@ -40,5 +40,12 @@ sed 's#^Keyboard: .*#Keyboard: <screens tabbed through>#' body.md > placeholder.
 expect 1 "an unfilled placeholder fails" "$base" HEAD placeholder.md
 { block; echo 'screen/state: page/narrow: fail'; } > failing.md
 expect 1 "a failing screen/state line fails" "$base" HEAD failing.md
+{ block; echo 'screen/state: page/narrow: FAIL'; } > upper.md
+expect 1 "an upper-case FAIL line fails" "$base" HEAD upper.md
+empty="$(mktemp)"
+for f in messages/en.json lang/vi.po app.svg; do
+  git reset -q --hard "$base"; mkdir -p "$(dirname "$f")"; echo x > "$f"; git add . && git commit -qm "str $f"
+  expect 1 "$f counts as a rendered file" "$base" HEAD "$empty"
+done
 expect 2 "missing arguments are a usage error" "$base"
 echo "ok - ui gate"
