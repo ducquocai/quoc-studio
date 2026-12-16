@@ -13,6 +13,8 @@ On every screen you touch, fix each `rules.md` violation without asking. Polish 
 
 ## Steps
 
+Run all 7 steps, in order, for every visible change, however small. Reading this file is not running it. `gate.sh` checks that the step 7 block is in the PR body.
+
 1. **Map the UI.** Find the project's UI inventory: every screen, and for each screen every state. States include default, loading, empty, each error, success, disabled, long text, small and large window, and each theme. If no inventory exists, write it as a test script beside the project's tests and commit it. Done when every screen reachable from the app's entry points is listed.
 2. **Plan the frame.** Before coding, write down each touched view's width, minimum and maximum height, scroll region, and position, plus the slot each state fills. Every state renders inside the same frame, so a state change never moves the frame or its neighbors.
 3. **Review against the rules.** Read every touched screen against each rule in `rules.md` and the laws in `laws-of-ux.md`. Read every touched string against `copy.md` for Vietnamese or English text. List each violation. Done when every rule has been checked against every touched screen and every touched string against `copy.md`.

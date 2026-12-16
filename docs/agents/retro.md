@@ -13,3 +13,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## asking
 
 - 2026-12-15: before asking the user to pick between options, run `decision-gate` (research, then a read-only advisor on the review row) and ask only if it says to. I asked a design question straight away because foresee's Ask bucket said to ask whenever a change picks a direction, and `decision-gate` was only reachable through `more-skills.md`. Owner: foresee, decision-gate. Check: `git grep -n 'decision-gate/SKILL.md. steps 1-4' foresee/SKILL.md`
+
+## ui
+
+- 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and `ui/gate.sh` fails a PR without the block. Owner: ui, quoc-studio. Check: `test -x ui/gate.sh && grep -q 'UI gate' quoc-studio/workflow.md`
