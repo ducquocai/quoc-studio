@@ -6,7 +6,7 @@
 
 ![quoc-studio in 3 steps](docs/quoc-studio-quick.png)
 
-<a href="docs/quoc-studio-intro.mp4"><img src="docs/quoc-studio-intro-thumb.png" alt="Watch the 2-minute intro video" width="320"></a>
+https://github.com/user-attachments/assets/b64fe7db-7f90-40fe-8c63-0c3ad38f56f7
 
 Watch the intro (English, 2 minutes): the five pains of shipping AI-written code and the skill that fixes each one.
 
