@@ -5,7 +5,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## replies
 
 - 2026-12-14: give a term the user has not seen one concrete example. Saying skills get renamed to `plugin:skill` without one made the user ask again. A note kept in another repo did not stop it, so the rule now sits in `style.md`. Owner: quoc-studio. Check: `grep -q "concrete example" quoc-studio/style.md`
-- 2026-12-16 (extends the entry above): a progress or status reply to the user follows `write-for-human/owner-steps.md` (result line, Done by me, I do next, Caveats, the user's part last, with the Vietnamese labels). I used ad hoc tables and put the user's questions in the middle, so the user had to ask where the format guide went. The rule existed in `style.md` as a general pointer and was skipped; it now names `owner-steps.md` for progress replies. Owner: quoc-studio, write-for-human. Check: `grep -q 'owner-steps.md' quoc-studio/style.md`
+- 2026-12-16 (extends the entry above): a progress or status reply to the user follows `write-for-human/owner-steps.md` (result line, Done by me, I do next, Caveats, the user's part last, with the Vietnamese labels). I used ad hoc tables and put the user's questions in the middle, so the user had to ask where the format guide went. The rule existed in `style.md` as a general pointer and was skipped; it now names `owner-steps.md` for progress replies. The user then asked to merge `Việc của bạn: 0 bước` and `Bạn cần quyết` into one section: with no steps, show one `Your part` section holding only the decisions. Owner: quoc-studio, write-for-human. Check: `grep -q 'owner-steps.md' quoc-studio/style.md`
 
 ## docs
 
