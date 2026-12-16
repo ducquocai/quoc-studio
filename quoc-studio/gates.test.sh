@@ -52,6 +52,12 @@ sed '/^probe-issue:/d' ok.md > missing.md
 expect 1 "a missing gate fails" "$base" HEAD missing.md
 sed 's#^sense-check: n/a .*#sense-check: n/a skip#' ok.md > skip.md
 expect 1 "n/a without a reason fails" "$base" HEAD skip.md
+sed 's#^sense-check: n/a .*#sense-check: n/a not run, no time#' ok.md > notrun.md
+expect 1 "n/a that says not run fails" "$base" HEAD notrun.md
+sed 's#^sense-check: n/a .*#sense-check: gap not run, owner must accept#' ok.md > gap.md
+expect 0 "a gap passes the script" "$base" HEAD gap.md
+set +e; out="$("$gates" "$base" HEAD gap.md)"; set -e
+case "$out" in *"GAPS: sense-check"*) ;; *) echo "FAIL: a gap must be listed in the output"; exit 1 ;; esac
 body 1 n/a n/a > nonum.md
 expect 1 "a measure table without numbers fails" "$base" HEAD nonum.md
 body 2 3.2 4.8 | sed 's#^escalate: ran .*#escalate: n/a one fix is enough#' > noesc.md
