@@ -8,7 +8,7 @@ Skills: `../<name>/SKILL.md`, if installed. A new skill is a new row.
 | A design, library, runtime or method choice that other projects also solve (not small changes or patterns this repo has) | **code-literature-review** |
 | Choosing a runtime, model, or design, a platform bug with several fixes, or before asking the user to pick between options | **decision-gate** |
 | Code whose behavior depends on order, timing, or environment | **implicit-state** |
-| A change that adds or changes branches, states, failure paths, or call order (before and after when the flow already exists) | **flow-diagram** |
+| A change that adds, changes or removes branches, states, failure paths, or call order of a program (before and after when the flow already exists) | **flow-diagram** |
 | The user asks how code works, wants a walkthrough before a change, or asks where something should live | **how** |
 | The user asks why code is shaped this way, why a choice was made, or about a regression or postmortem | **why** |
 | The request is unclear and you need to confirm the goal and problem | **in-your-own-words** |

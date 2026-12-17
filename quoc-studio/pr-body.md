@@ -15,7 +15,7 @@ Use these `##` headings in this order and drop the empty ones:
 <what was wrong, who it hurts, and the evidence, in one or two sentences>
 
 ## Approach
-<a flowchart of the flow with failure paths; when the diff changes an existing flow, one before and after flowchart (`flow-diagram`)>
+<a flowchart of the flow with failure paths; when the diff changes an existing flow, one before and after flowchart of the changed region (`flow-diagram`)>
 | Option | Verdict | Reason in one line |
 |---|---|---|
 | <A> | chosen | <why> |
@@ -41,7 +41,7 @@ Use these `##` headings in this order and drop the empty ones:
 Retro: <the line `session-retro` gives>
 
 ## Gates
-<one line per gate: `gate: ran <link, path, or SHA>`, `gate: n/a <why it does not apply>`, or `gate: gap <what was missed>`. `flow-diagram: n/a` only when the diff changes no branch, state, failure path, or call order. Gates: foresee, production-gaps, fix-loop, architect, code-literature-review, decision-gate, probe-issue, sense-check, escalate, security-check, blast-radius, flow-diagram, session-retro, real-test>
+<one line per gate: `gate: ran <link, path, or SHA>`, `gate: n/a <why it does not apply>`, or `gate: gap <what was missed>`. `flow-diagram: n/a` only when the diff adds, changes or removes no branch, state, failure path, or call order of a program. Gates: foresee, production-gaps, fix-loop, architect, code-literature-review, decision-gate, probe-issue, sense-check, escalate, security-check, blast-radius, flow-diagram, session-retro, real-test>
 
 ## Caveats
 - <each review nit, and anything not measured>
