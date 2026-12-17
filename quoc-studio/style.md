@@ -21,7 +21,7 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 - Lead with what changes for the user.
 - A term or file the user has not seen gets one concrete example or a short gloss in the same sentence.
 - **Before the first status or ask message of a session**, and after compaction, read `../write-for-human/owner-steps.md`; every such message follows its shape. A subagent's notification is not that reply: write it again in that shape. Any other report, summary, or handoff the user will read or copy also follows `../write-for-human/SKILL.md` before the first draft.
-- **Before asking the user to choose, or a decision-gate choice**, including AskUserQuestion, run the advisor of `../decision-gate/SKILL.md` step 4 (follow `../write-for-human/owner-steps.md` rule 5), unless only the owner may decide (a merge or a gate exception).
+- **Before you recommend or ask the user to pick** between designs, runtimes, models, libraries, or several fixes for one bug (the `../decision-gate/SKILL.md` Use-when line; skip small, easy-to-undo choices such as a variable name), run the step 4 advisor of `../decision-gate/SKILL.md` first, even with no spike, unless only the owner may decide (a merge or a gate exception).
 - Give each claim its evidence or a label: measured, inferred, or guess.
 - Never hand the user a check you could run yourself. Run it and report the result.
 
