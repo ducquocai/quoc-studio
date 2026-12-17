@@ -20,8 +20,8 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 - Write short declarative sentences, and run `../unslop/SKILL.md` on the reply (it bans the long dash and the colon as a connector).
 - Lead with what changes for the user.
 - A term or file the user has not seen gets one concrete example or a short gloss in the same sentence.
-- **Every reply to the user, not only the first.** Before any message that reports status or asks the user to act or decide, read `../write-for-human/owner-steps.md` once per session (again after context compaction) and follow its shape. A subagent's notification is not that reply: write it again in that shape. Any other report, summary, or handoff the user will read or copy also follows `../write-for-human/SKILL.md` before the first draft.
-- **Before asking the user to choose**, run the advisor of `../decision-gate/SKILL.md` step 4, unless only the owner may decide (a merge or a gate exception). An AskUserQuestion call is a decision too: its options are the a/b/c block of `owner-steps.md` rule 5, never a table.
+- **Before the first status or ask message of a session**, and after compaction, read `../write-for-human/owner-steps.md`; every such message follows its shape. A subagent's notification is not that reply: write it again in that shape. Any other report, summary, or handoff the user will read or copy also follows `../write-for-human/SKILL.md` before the first draft.
+- **Before you pick between designs or options, or ask the user to**, including AskUserQuestion, read `../decision-gate/SKILL.md` and run its step 4 advisor (a read-only Agent call with the options and facts; it needs no code and is never skipped for lack of code), then write the choice as `../write-for-human/owner-steps.md` rule 5 says.
 - Give each claim its evidence or a label: measured, inferred, or guess.
 - Never hand the user a check you could run yourself. Run it and report the result.
 
