@@ -22,7 +22,7 @@ Other skills own these parts.
 3. **Cut to the size.** Pick the row in Kinds. Keep only what the reader needs to act. Leave out method and history until asked. Done when the text fits its row and every sentence changes a decision or an action.
 4. **Make it concrete.** Report paths and commands follow the report rule. Done when none of these remain:
    - a placeholder such as `XX%`, `TBD`, or `<value>` where a real value is known
-   - a relative path or a bare filename for a file the reader must open (write the absolute path in one piece)
+   - a relative path or a bare filename for a file the reader must open (write the absolute path in one piece, and say what the file is, which repo holds it, and what the reader does with it)
    - a command described in words instead of shown ready to paste
    - a term the reader never saw defined (one name per thing: unslop rule 11)
    - a number with no unit, scope, or date

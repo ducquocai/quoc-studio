@@ -9,7 +9,6 @@ Entries by area. Format and rules: the `session-retro` skill.
   Wrong: ad hoc tables, questions in the middle, `0 steps` and `Your decision` as two headings, decisions in a wide table that wraps in a terminal. The owner asked for each fix in turn.
   Right: one Your part section; each decision a bold question line plus one short line per option, recommended first; the Vietnamese label for Caveats is `Lưu ý`.
   Owner: quoc-studio, write-for-human. Check: `grep -q 'owner-steps.md' quoc-studio/style.md && ! grep -q 'N steps' write-for-human/owner-steps.md && grep -q 'Lưu ý' write-for-human/owner-steps.md`
-- 2026-12-17 (extends the entries above): a session ran for hours with tables and long cells and no advisor because the per-prompt hook reads only `style.md`, whose bullet said "follows write-for-human" one hop away and was skipped. Right: `style.md` Writing the reply fires on every reply, reads `owner-steps.md` once per session, and runs decision-gate step 4 before any choice, AskUserQuestion included. Wrong: a pointer to a skill the agent can skip. Owner: quoc-studio. Check: `grep -c 'decision-gate' quoc-studio/style.md`
 
 ## docs
 
