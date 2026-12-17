@@ -29,6 +29,7 @@ for gate in foresee production-gaps fix-loop architect code-literature-review de
     gap\ *) gaps="${gaps}${gate}, " ;;
     n/a\ *)
       # n/a means the gate does not apply to this change. "Not run" or "skipped" is a gap, not an n/a.
+      # flow-diagram is n/a only when the diff changes no branch, state, failure path, or call order; the grader checks that against the diff.
       if printf '%s\n' "${line#n/a }" | grep -qiE '^(skip|not run|not done|did not|didn.t|no time|forgot|todo|tbd)|^(none|n/a|-)[[:space:]]*$'; then
         echo "FAIL: \`$gate\` says n/a but the reason says it was not run; write \`$gate: gap <what was missed>\` or run it"
         fail=1

@@ -24,10 +24,13 @@ A diagram is evidence only when it comes from the code and shows every exit. Out
 2. **Draw the happy path** unbroken from start to success.
 3. **Add every failure path**: denied, expired, wrong code, timeout, retry, rate limit, partial failure, cancel. Each branch ends in an end state.
 4. **Map nodes to code.** Read the code first, never draw from memory. Add a legend naming the file or function of each node.
-5. **Check it.** No dead ends, and it renders (mmdc or GitHub preview).
-6. **Place it** in the PR body. If a diagram for this area already exists (for example under `docs/`), update and link it instead.
+5. **Show the change.** If the flow already exists at the base ref, draw one flowchart from `git show <base>:<file>` and the head, with `classDef added` (green), `removed` (red, dashed) and `same` (grey). Mark each changed node in text too, `(new)` or `(removed)`, so color is not the only cue. The legend names `file:function` and the side each node comes from. Use two blocks, Before and After, only when over half the nodes change.
+6. **Check it.** No dead ends, and it renders (mmdc or GitHub preview).
+7. **Place it** in the PR body. If a diagram for this area already exists (for example under `docs/`), update and link it instead.
 
-The grader gets the diagram and checks it against the code.
+The grader gets the diagram and checks it against the code: each removed node exists at base and not at head, each added node the reverse, each grey node on both sides, and every failure exit of either side is drawn.
+
+An example of a payment flow, before and after, is in `example.md` in this folder.
 
 ## Output
 
