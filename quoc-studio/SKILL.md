@@ -20,6 +20,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 - Writing or reviewing docs, PR bodies, commit messages, or any message asking the user to act → **write-for-human**.
 - A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly (build, CI, API, page, UI, model) → **optimize-performance**; **sense-check** first. Briefs say `Use the optimize-performance skill`.
 - Handing work to another agent → **delegate**.
+- The user leaves, wants it finished unattended, or work moves between harnesses → **quoc-autopilot**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.

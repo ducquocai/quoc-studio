@@ -1,9 +1,4 @@
----
-name: harness-handoff
-description: Transfer unfinished main and subagent work between agent harnesses, or resume from such a handoff in the original worktrees.
----
-
-# Harness handoff
+# Handoff
 
 When invoked to transfer or resume a source session, the current session is the receiver. Read the supplied handoff or capture the source session, then follow Resume in this same session without waiting for a new prompt. A source command or session ID identifies evidence; it does not require launching that command. A handoff cannot transfer live memory or processes. Only stop after Capture when the user explicitly asks for a handoff without continuation.
 
