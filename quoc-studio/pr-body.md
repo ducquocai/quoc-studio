@@ -4,7 +4,7 @@ Ported from mattpocock/skills pr and poteto-mode (pstack); reads as part of quoc
 
 # PR body
 
-Title: `type(scope): subject`. Open every PR ready for review, never as a draft. Write the body with real newlines, 40 lines at most, not counting the flowchart block, the `## Gates` block and the `ui` report block, and use the terms in `CONTEXT.md`. Skip preambles. Put evidence logs and run histories in a file or a PR comment and link to them. Measured results never live only in a comment: the result tables from `probe-issue` and the grader go in the body under `## Verification`, updated for each head. Only the full grader verdict and the `REVIEW <head SHA> <model>` line go in PR comments.
+Title: `type(scope): subject`. Open every PR ready for review, never as a draft. Write the body with real newlines, 40 lines at most, not counting the flowchart block, the `## Plan` block and the `ui` report block, and use the terms in `CONTEXT.md`. Skip preambles. Put evidence logs and run histories in a file or a PR comment and link to them. Measured results never live only in a comment: the result tables from `probe-issue` and the grader go in the body under `## Verification`, updated for each head. Only the full grader verdict and the `REVIEW <head SHA> <model>` line go in PR comments.
 
 Open with one line, before any heading: what this PR does and for whom. A reader who stops there knows what the PR is.
 
@@ -40,8 +40,8 @@ Use these `##` headings in this order and drop the empty ones:
 
 Retro: <the line `session-retro` gives>
 
-## Gates
-<one line per gate: `gate: ran <link, path, or SHA>`, `gate: n/a <why it does not apply>`, or `gate: gap <what was missed>`. `flow-diagram: n/a` only when the diff adds, changes or removes no branch, state, failure path, or call order of a program. Gates: foresee, production-gaps, fix-loop, architect, code-literature-review, decision-gate, probe-issue, sense-check, escalate, security-check, blast-radius, flow-diagram, session-retro, real-test>
+## Plan
+<one line per step you chose: `step: <why it applies, or a link to its output>` or `step: skip <why it does not apply>`. For a stack, one Plan in the top PR and a link to it in each lower PR>
 
 ## Caveats
 - <each review nit, and anything not measured>

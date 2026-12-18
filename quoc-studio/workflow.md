@@ -12,6 +12,32 @@
 
 Small changes (docs, typos, one-line fixes and config, both without behavior change; never skills, AGENTS.md, gate rules) skip `foresee` and `production-gaps` and use ONE fresh verifier. Its `PASS` covers later docs or wording commits; each needs a `REVIEW`. Risky changes (data deletion, access, money, migrations, secrets, external input, concurrency, release) run `production-gaps` in full; other behavior changes keep the full process. Never scaled down: task branch, PR merge, no self-grading, a fresh verifier's real run, protected user state, stops before release, deleted data, or force-push.
 
+## Plan the steps
+
+The author reads the diff and picks the steps. No script picks them. Write a `## Plan` in the PR body, one line per step: `<step>: <why it applies, or a link to its output>`, or `<step>: skip <why it does not apply>`. A step is a skill (`foresee`, `production-gaps`, `security-check`, `blast-radius`, `flow-diagram`, `sense-check` and the rest of `SKILL.md`) or one of the checks under Gate order. Never skipped: local checks, a fresh verifier's real run, and a review. Run a step's skill before you write its link; never write a link for a skill you only read.
+
+The reviewer judges the Plan against the diff. A step the diff needs and the Plan skips (for example money logic with no `production-gaps`) is a `blocker`. A step the Plan runs and the diff does not need is a `nit`. Both go in the review comment.
+
+## Stacks
+
+PRs that depend on each other form a stack: one branch is based on another, or one consumes what another produces (a pin, a package, a schema). Prefer a stack to separate PRs when they depend on each other.
+
+- One Plan for the stack, in the top PR. Each lower PR links to it.
+- One real test, on the top head built with every PR below it. Its `PASS` names each head it covers, and counts for each of them. A head the build did not contain is not covered.
+- One review per PR, on that PR's own diff against its parent.
+- Merge from the bottom up, after every PR has its `REVIEW` and a covering `PASS`.
+- A fix to a lower PR: rebase the PRs above it and rerun the one test.
+- PRs that do not depend on each other are not stacked, so one failure never blocks the rest.
+
+## Spend
+
+- One author and one verifier per stack, resumed across its PRs within the `delegate` limit, so their cache stays warm. Each role keeps one model and effort.
+- At most 2 agents run at once.
+- Read a skill once. Put the lines a worker needs in its kickoff; do not send workers to re-read every skill.
+- A head change that only fixes review findings resumes the same reviewer. Rerun the test only if the fix changed what the test exercised.
+- Before starting, set a token budget for the stack. At the budget, stop and ask the owner.
+- At the end, run `../scripts/token-report.py <session files>` and put its table in the final report, not the PR body.
+
 ## Gate order
 
 Cheapest first.
@@ -47,11 +73,11 @@ Before any kickoff, read the files, logs, and docs the task names and put their 
 
 ## Verify and ship
 
-- `gates.sh <base> <head> <body-file>` checks the PR body's `## Gates` ledger (every gate `ran <evidence>` or `n/a <reason>`, `escalate` ran after 2 fix rounds) and the measure table. The grader and the reviewer each run it and open each `ran` evidence; a made-up link is a blocker. A gate that applied and was not run is `gap`, never `n/a`; a PR with a `gap` line merges only after the owner accepts it in writing on the PR.
+- The grader and the reviewer open each link in the PR body `## Plan` and `## Verification`; a made-up link is a blocker. A step that applied and was not run is a `gap`, never `skip`; a PR with a `gap` line merges only after the owner accepts it in writing on the PR.
 - No CI. Open the PR after `real-test`, then post the grader's verdict unedited as a comment, and copy its result tables into the PR body under `## Verification`. The PR carries the `Retro:` line, before and after screenshots of visible changes (`ui/testing.md` Evidence), and a `flow-diagram` diagram for flow changes.
 - Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, re-check with the same reviewer if the `delegate` resume limit allows; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR.
 - A request to merge is not an exception: it starts the gate above, and merge follows once the current head has both a `PASS` and a `REVIEW`. A request to open a PR still needs `real-test` first (see the PR bullet above). If the gate still fails after the fix-round caps, or cannot run, report `best-effort` or `blocked`; never merge to satisfy the request.
-- Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one), `../ui/gate.sh` and `gates.sh` (this folder) exit 0 for the current head, and a PR for a visible change links before and after screenshots from `pr-assets`, plus the clip for a transition, per `ui/testing.md` Evidence. A change with no visible effect states `n/a` with the reason; the grader or reviewer checks it against the diff, and any rendered file (page, component, style) in the diff counts as visible.
+- Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one), `../ui/gate.sh` exits 0 for the current head, the Plan has no blocker finding, and a PR for a visible change links before and after screenshots from `pr-assets`, plus the clip for a transition, per `ui/testing.md` Evidence. A change with no visible effect states `n/a` with the reason; the grader or reviewer checks it against the diff, and any rendered file (page, component, style) in the diff counts as visible.
 
 ## After merge
 
