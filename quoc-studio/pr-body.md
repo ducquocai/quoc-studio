@@ -41,7 +41,7 @@ Use these `##` headings in this order and drop the empty ones:
 Retro: <the line `session-retro` gives>
 
 ## Plan
-<one line per step you chose: `step: <why it applies, or a link to its output>` or `step: skip <why it does not apply>`. For a stack, one Plan in the top PR and a link to it in each lower PR>
+<one line per step you chose: `step: ran <link to its output>`, `step: skip <why it does not apply>`, or `step: gap <what was missed>`. For a stack, one Plan in the top PR and a link to it in each lower PR>
 
 ## Caveats
 - <each review nit, and anything not measured>

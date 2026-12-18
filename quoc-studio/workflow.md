@@ -14,7 +14,7 @@ Small changes (docs, typos, one-line fixes and config, both without behavior cha
 
 ## Plan the steps
 
-The author reads the diff and picks the steps. No script picks them. Write a `## Plan` in the PR body, one line per step: `<step>: <why it applies, or a link to its output>`, or `<step>: skip <why it does not apply>`. A step is a skill (`foresee`, `production-gaps`, `security-check`, `blast-radius`, `flow-diagram`, `sense-check` and the rest of `SKILL.md`) or one of the checks under Gate order. Never skipped: local checks, a fresh verifier's real run, and a review. Run a step's skill before you write its link; never write a link for a skill you only read.
+The author reads the diff and picks the steps. No script picks them. Write a `## Plan` in the PR body, one line per step: `<step>: ran <link to its output>`, `<step>: skip <why it does not apply>`, or `<step>: gap <what was missed>`. A step is a skill (`foresee`, `production-gaps`, `security-check`, `blast-radius`, `flow-diagram`, `sense-check` and the rest of `SKILL.md`) or one of the checks under Gate order. Never skipped: local checks, a fresh verifier's real run, and a review. Run a step's skill before you write its link; never write a link for a skill you only read.
 
 The reviewer judges the Plan against the diff. A step the diff needs and the Plan skips (for example money logic with no `production-gaps`) is a `blocker`. A step the Plan runs and the diff does not need is a `nit`. Both go in the review comment.
 
@@ -25,22 +25,22 @@ PRs that depend on each other form a stack: one branch is based on another, or o
 - One Plan for the stack, in the top PR. Each lower PR links to it.
 - One real test, on the top head built with every PR below it. Its `PASS` names each head it covers, and counts for each of them. A head the build did not contain is not covered.
 - One review per PR, on that PR's own diff against its parent.
-- Merge from the bottom up, after every PR has its `REVIEW` and a covering `PASS`.
+- Merge from the bottom up, after every PR has its `REVIEW` and a covering `PASS`. A lower PR's `PASS` covers it only if every PR above it also merges; if one above is dropped or blocked, rerun the test on the lower head alone first.
 - A fix to a lower PR: rebase the PRs above it and rerun the one test.
 - The top PR holds the stack's Plan, Foresee block and Rounds table (one row per PR). Each lower PR still carries its own `## Verification` numbers, or `n/a: no baseline` with the spec or limit it meets.
 - One reviewer may review every PR in the stack, resumed between them. Each review comment names that PR's head.
-- After a lower PR merges, retarget the PR above it to `main`. Rerun the test only if the rebase changed code the test exercised; otherwise the earlier `PASS` still covers it.
+- After a lower PR merges, retarget the PR above it to `main`. Reuse the earlier `PASS` only when `git diff <tested head> <new head>` is empty; otherwise rerun the one test.
 - `merged`, `best-effort` and `blocked` are per PR. A PR above an unmerged one cannot be `merged`.
 - PRs that do not depend on each other are not stacked, so one failure never blocks the rest.
 
 ## Spend
 
 - One author and one verifier per stack, resumed across its PRs within the `delegate` limit, so their cache stays warm. Each role keeps one model and effort.
-- At most 2 agents run at once.
+- Each stack runs at most 2 agents at once (author and verifier, or two reviewers). Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Read a skill once. Put the lines a worker needs in its kickoff; do not send workers to re-read every skill.
 - A head change that only fixes review findings resumes the same reviewer. Rerun the test only if the fix changed what the test exercised.
 - Before starting, set a token budget for the stack. At the budget, stop and ask the owner.
-- At the end, run `../scripts/token-report.py <session files>` and put its table in the final report, not the PR body.
+- At the end, run `./token-report.py <session file or id>` and put its table in the final report, not the PR body.
 
 ## Gate order
 
