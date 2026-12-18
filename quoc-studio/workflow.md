@@ -27,6 +27,10 @@ PRs that depend on each other form a stack: one branch is based on another, or o
 - One review per PR, on that PR's own diff against its parent.
 - Merge from the bottom up, after every PR has its `REVIEW` and a covering `PASS`.
 - A fix to a lower PR: rebase the PRs above it and rerun the one test.
+- The top PR holds the stack's Plan, Foresee block and Rounds table (one row per PR). Each lower PR still carries its own `## Verification` numbers, or `n/a: no baseline` with the spec or limit it meets.
+- One reviewer may review every PR in the stack, resumed between them. Each review comment names that PR's head.
+- After a lower PR merges, retarget the PR above it to `main`. Rerun the test only if the rebase changed code the test exercised; otherwise the earlier `PASS` still covers it.
+- `merged`, `best-effort` and `blocked` are per PR. A PR above an unmerged one cannot be `merged`.
 - PRs that do not depend on each other are not stacked, so one failure never blocks the rest.
 
 ## Spend
