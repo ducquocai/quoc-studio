@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Token table for agent sessions. Usage: token-report.py <session.jsonl>...
 
+A Claude Code transcript also pulls in its subagent files (<session>/subagents/*.jsonl).
+A bare session id is looked up under ~/.claude/projects and ~/.codex/sessions.
 Reads Codex rollouts (token_usage_record) and Claude Code transcripts (message.usage).
 Prints one row per file and model: calls, cached input, new input, output.
 Claude records are deduplicated by message id. A Claude subagent file counts as its own row.
 """
+import glob
 import json
+import os
 import sys
 from collections import defaultdict
 
@@ -45,15 +49,31 @@ def tally(path):
     return t
 
 
-def main(paths):
-    if not paths:
+def expand(arg):
+    if not os.path.exists(arg):
+        home = os.path.expanduser("~")
+        found = glob.glob(f"{home}/.claude/projects/*/{arg}.jsonl") + glob.glob(f"{home}/.codex/sessions/*/*/*/*{arg}*.jsonl")
+        if not found:
+            sys.exit(f"no session file for {arg}")
+        arg = found[0]
+    out = [arg]
+    if arg.endswith(".jsonl"):
+        out += sorted(glob.glob(arg[: -len(".jsonl")] + "/subagents/*.jsonl"))
+    return out
+
+
+def main(args):
+    if not args:
         sys.exit(__doc__)
+    paths = [q for a in args for q in expand(a)]
     print("| Session | Model | Calls | Cached input | New input | Output |")
     print("|---|---|---:|---:|---:|---:|")
     tot = [0, 0, 0, 0]
     for p in paths:
         for model, v in sorted(tally(p).items()):
-            name = p.rsplit("/", 1)[-1][:40]
+            if model == "<synthetic>":
+                continue
+            name = p.rsplit("/", 1)[-1].replace(".jsonl", "")[-24:]
             print(f"| {name} | {model} | {v[0]:,} | {v[1]:,} | {v[2]:,} | {v[3]:,} |")
             tot = [a + b for a, b in zip(tot, v)]
     print(f"| Total | | {tot[0]:,} | {tot[1]:,} | {tot[2]:,} | {tot[3]:,} |")
