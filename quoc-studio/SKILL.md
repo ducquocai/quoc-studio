@@ -5,7 +5,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc studio
 
-`style.md` has the style; `workflow.md` has the gates.
+`style.md` has the style; `workflow.md` has the Plan and the gates.
 
 ## Skills this one calls
 
