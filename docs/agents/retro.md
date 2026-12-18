@@ -5,7 +5,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## replies
 
 - 2026-12-14: give a term the user has not seen one concrete example. Saying skills get renamed to `plugin:skill` without one made the user ask again. A note kept in another repo did not stop it, so the rule now sits in `style.md`. Owner: quoc-studio. Check: `grep -q "concrete example" quoc-studio/style.md`
-- 2026-12-16 (extends the entry above): a progress reply to the owner follows `write-for-human/owner-steps.md`: result line, Done by me, I do next, Caveats, then one Your part section with steps and decisions last.
+- 2026-12-16 (extends the entry above): a progress reply that asks the owner to act follows `write-for-human/owner-steps.md`: result line, Done by me, I do next, Caveats, then one Your part section with steps and decisions last.
   Wrong: ad hoc tables, questions in the middle, `0 steps` and `Your decision` as two headings, decisions in a wide table that wraps in a terminal. The owner asked for each fix in turn.
   Right: one Your part section; each decision a bold question line plus one short line per option, recommended first; the Vietnamese label for Caveats is `Lưu ý`.
   Owner: quoc-studio, write-for-human. Check: `grep -q 'owner-steps.md' quoc-studio/style.md && ! grep -q 'N steps' write-for-human/owner-steps.md && grep -q 'Lưu ý' write-for-human/owner-steps.md`
@@ -21,4 +21,4 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 ## ui
 
-- 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, build, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and `ui/gate.sh` fails a PR without the block. Owner: ui, quoc-studio. Check: `test -x ui/gate.sh && grep -q 'UI gate' quoc-studio/workflow.md`
+- 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, build, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and the reviewer treats a missing block as a blocker. Owner: ui, quoc-studio. Check: `grep -q 'UI gate' quoc-studio/workflow.md`
