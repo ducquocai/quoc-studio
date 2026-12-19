@@ -1,9 +1,4 @@
----
-name: harness-handoff
-description: Transfer unfinished main and subagent work between agent harnesses, or resume from such a handoff in the original worktrees.
----
-
-# Harness handoff
+# Handoff
 
 When invoked to transfer or resume a source session, the current session is the receiver. Read the supplied handoff or capture the source session, then follow Resume in this same session without waiting for a new prompt. A source command or session ID identifies evidence; it does not require launching that command. A handoff cannot transfer live memory or processes. Only stop after Capture when the user explicitly asks for a handoff without continuation.
 
@@ -16,7 +11,7 @@ When invoked to transfer or resume a source session, the current session is the 
 
 ## Resume
 
-1. Read the handoff and applicable repository instructions. Reconcile it with current agent/process status, `git worktree list`, branch, HEAD and dirty files. Treat the handoff as a snapshot. If source and receiver are the same verified session, retain ownership. Otherwise confirm the source main agent stopped, paused or relinquished ownership before continuing its work; if unknown, block it and continue independent tasks. Reuse each recorded worktree if its identity matches; preserve all existing changes. If missing or ambiguous, locate it from repository and branch evidence, or ask before choosing. Do not replace or overwrite work of uncertain location. Done when the workspace and ownership of each unfinished task are verified.
+1. Read the handoff and applicable repository instructions. Reconcile it with current agent/process status, `git worktree list`, branch, HEAD and dirty files. Treat the handoff as a snapshot. If source and receiver are the same verified session, retain ownership. Otherwise confirm the source main agent stopped, paused or relinquished ownership before continuing its work; if unknown, block it and continue independent tasks. Reuse each recorded worktree if its identity matches; preserve all existing changes. If missing or ambiguous, locate it from repository and branch evidence, or ask before choosing. Do not replace or overwrite work of uncertain location. Done when the workspace and ownership of each unfinished task are verified or the task is marked blocked.
 2. For each unfinished child, check whether it is still running. Collect a live agent's result instead of duplicating its work. Resume it in its original harness if supported. Start a fresh worker with the original task, constraints, evidence and worktree only after confirming the old agent has stopped. If its status is unknown, mark that task blocked and continue independent work. Follow [delegate](../delegate/SKILL.md) for worker briefs and result checks; start each brief with `Read <absolute path to this skill>/worker.md before anything else.` When quoc-studio also applies, use its required opening line first and put `Read <absolute path to this skill>/worker.md.` on the next line. Avoid concurrent writers in the same files. Continue independent children and record blockers. Done when each child is complete, still running under observation, or explicitly blocked.
 3. Verify child results and resolve dependencies. Then continue the main task from its recorded next action, honoring the latest user request and acceptance checks. Continue independent main work if a child is blocked, without claiming completion. Done when verified complete or blocked.
-4. Report the outcome, reused worktrees, blockers and evidence. Update the handoff if work remains so another harness can resume without repeating completed work.
+4. Report the outcome, reused worktrees, blockers and evidence. Update the handoff if work remains so another harness can resume without repeating completed work. Done when the report is delivered and the handoff is current.
