@@ -21,7 +21,7 @@ description: Prove a change works by running the artifact the user actually runs
 
 Done when a `PASS` or `FAIL` verdict covering the current head is posted.
 
-Every change, even docs, skills, config, or one line, gets a fresh verifier's real test before you call it done.
+Every change, even a one-line one, gets a fresh verifier's real test.
 
 ## When no real test can run
 
