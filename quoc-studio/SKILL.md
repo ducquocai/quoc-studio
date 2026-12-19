@@ -44,7 +44,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 ## Terms
 
 - **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
-- **Best-effort PR**: a PR without a `PASS` real test covering its head. It lists what was tested, what was not, and how to test the rest. Never merge it.
+- **Best-effort PR**: a PR without a `PASS` real test covering its head. It lists what was tested, what was not, and how to test the rest. Merge it only as `workflow.md` allows.
 
 ## Autonomy
 
