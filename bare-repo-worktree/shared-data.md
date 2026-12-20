@@ -24,7 +24,7 @@ project/
 
 ## Link it
 
-Run this from the control directory. `C` is the control directory and `W` is the worktree, a direct child of `C` (a branch name with `/` becomes `-` in the folder name):
+`worktree.sh add` links these paths into every new worktree. To link an existing worktree after adding a shared path, run this from the project folder. `C` is the control directory and `W` is the worktree, a direct child of `C` (a branch name with `/` becomes `-` in the folder name):
 
 ```sh
 while IFS= read -r p || [ -n "$p" ]; do
