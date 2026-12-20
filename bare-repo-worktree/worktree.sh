@@ -30,11 +30,32 @@ layout() {
 }
 need_bare() { layout; [ "$kind" = bare ] || die "$ctl is an ordinary clone; run: worktree.sh convert"; }
 
-# The default branch: origin's HEAD, else the HEAD of .bare.
+# The default branch: origin/HEAD, else the remote's HEAD, else (no origin) the HEAD of .bare.
 default_branch() {
   local d
   d="$(git -C "$ctl" symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)"
-  if [ -n "$d" ]; then printf '%s' "${d#origin/}"; else git -C "$ctl" symbolic-ref -q --short HEAD || true; fi
+  if [ -n "$d" ]; then printf '%s' "${d#origin/}"; return; fi
+  if git -C "$ctl" remote | grep -qx origin; then
+    git -C "$ctl" ls-remote --symref origin HEAD 2>/dev/null | sed -n 's|^ref: refs/heads/\(.*\)\tHEAD$|\1|p' | head -1
+  else
+    git -C "$ctl" symbolic-ref -q --short HEAD || true
+  fi
+}
+
+# A .convert.* folder means an earlier convert stopped halfway.
+recovery() {
+  printf '%s\n' "ERROR: conversion of $1 did not finish. Recover by hand, then run convert again:" \
+    "  1. If $1/.bare exists: delete the $1/.git file, rename .bare to .git, run git config core.bare false." \
+    "  2. If .git/worktrees/<folder>/index exists, move it to .git/index." \
+    "  3. Move every file from $1/.convert.* and from the new branch folder (not its .git file) back into $1." \
+    "  4. Run git worktree prune." >&2
+}
+no_leftover() {
+  local d
+  for d in "$1"/.convert.*; do
+    [ -e "$d" ] || continue
+    recovery "$1"; die "$d holds files from a stopped conversion"
+  done
 }
 
 # Prints the worktree path that has refs/heads/$1 checked out, if any.
@@ -57,7 +78,9 @@ cmd_detect() {
 cmd_list() { layout; git -C "$ctl" worktree list; }
 
 cmd_convert() {
+  no_leftover "$PWD"
   layout
+  no_leftover "$ctl"
   if [ "$kind" = bare ]; then say "already converted: $ctl"; git -C "$ctl" worktree list; return; fi
   cd "$ctl"
   local branch folder f name p key head before after tmp
@@ -92,7 +115,7 @@ cmd_convert() {
   done < <(git worktree list --porcelain | sed -n 's/^worktree //p')
   for p in "${keep[@]+"${keep[@]}"}"; do [ "$p" != "$folder" ] || die "a linked worktree already uses folder $folder"; done
 
-  head="$(git rev-parse HEAD)"
+  head="$(git rev-parse -q --verify HEAD)" || die "no commits yet; commit once before converting"
   local filter='^(\?\?|!!) ('"$(printf '%s/|' "${keep[@]+"${keep[@]}"}")"'\.convert\.)'
   before="$(git status --porcelain --ignored | grep -Ev "$filter" || true)"
   say "project: $ctl"
@@ -103,12 +126,13 @@ cmd_convert() {
   if [ "$dry" = 1 ]; then say "dry run: nothing changed"; return; fi
 
   tmp="$(mktemp -d "$ctl/.convert.XXXXXX")"
-  trap 'printf "ERROR: conversion stopped. Files may be in %s, %s or %s; .git may be .bare\n" "$ctl" "$tmp" "$ctl/$folder" >&2' ERR
+  trap 'recovery "$ctl"' ERR
+  trap 'recovery "$ctl"; exit 130' INT TERM
   # 1. Give each submodule its own .git folder so it moves with the files.
   for f in "${subs[@]+"${subs[@]}"}"; do
     name="${f%%=*}"; p="${f#*=}"
     mv ".git/modules/$name" "$p/.git.convert"; rm "$p/.git"; mv "$p/.git.convert" "$p/.git"
-    git --git-dir="$p/.git" config --unset core.worktree || true
+    git config -f "$p/.git/config" --unset core.worktree || true
   done
   # 2. Move the checkout aside, turn .git into .bare, register the branch folder, move files in.
   find . -mindepth 1 -maxdepth 1 ! -name .git ! -name "$(basename "$tmp")" -print0 |
@@ -127,7 +151,7 @@ cmd_convert() {
   [ "${#subs[@]}" = 0 ] || git -C "$folder" submodule absorbgitdirs
   for p in "${keep[@]+"${keep[@]}"}"; do others+=("$ctl/$p"); done
   [ "${#others[@]}" = 0 ] || git worktree repair "${others[@]}" 2>&1 | grep -v '^repair: .git file broken' || true
-  trap - ERR
+  trap - ERR INT TERM
   # 3. Verify: same commit, same status lines.
   after="$(git -C "$folder" status --porcelain --ignored)"
   [ "$(git -C "$folder" rev-parse HEAD)" = "$head" ] || die "HEAD changed; inspect $ctl/$folder"
@@ -153,6 +177,7 @@ cmd_clone() {
   def="$(git -C "$dir" symbolic-ref --short HEAD)"
   git -C "$dir" worktree add -q "$(folder_of "$def")" "$def"
   git -C "$dir" branch -q --set-upstream-to="origin/$def" "$def"
+  git -C "$dir" remote set-head origin "$def" >/dev/null
   cd "$dir" && cmd_list
 }
 
@@ -196,7 +221,7 @@ link_shared() {
 }
 
 cmd_remove() {
-  local branch="${1:-}" force=0 path dirty def merged=0 state subs
+  local branch="${1:-}" force=0 path dirty def merged=0 safe=0 pr tip r subs
   [ "${2:-}" = --force ] && force=1
   [ -n "$branch" ] || die "usage: worktree.sh remove <branch> [--force]"
   need_bare
@@ -213,10 +238,16 @@ $dirty"
     dirty="$(git -C "$path" submodule foreach -q --recursive 'git status --porcelain --ignored; git rev-list --all --not --remotes')"
     [ -z "$dirty" ] || die "a submodule in $path has changes, stashes or unpushed commits"
   fi
-  state="$(cd "$path" && gh pr view "$branch" --json state -q .state 2>/dev/null || true)"
-  if [ "$state" = MERGED ]; then merged=1
-  elif [ -n "$def" ] && git -C "$ctl" merge-base --is-ancestor "$branch" "refs/remotes/origin/$def" 2>/dev/null; then merged=1
-  fi
+  # merged: the PR merged or the tip is in origin/<default>. safe: the tip also exists remotely, so -D loses nothing.
+  tip="$(git -C "$ctl" rev-parse "refs/heads/$branch")"
+  pr="$(cd "$path" && gh pr view "$branch" --json state,headRefOid -q '.state+" "+.headRefOid' 2>/dev/null || true)"
+  [ "${pr%% *}" = MERGED ] && merged=1
+  [ "$pr" = "MERGED $tip" ] && safe=1
+  for r in "refs/remotes/origin/$branch" ${def:+"refs/remotes/origin/$def"}; do
+    if git -C "$ctl" merge-base --is-ancestor "$tip" "$r" 2>/dev/null; then
+      safe=1; [ "$r" != "refs/remotes/origin/$def" ] || merged=1
+    fi
+  done
   [ "$merged" = 1 ] || [ "$force" = 1 ] || die "$branch is not merged (no merged PR, not in origin/$def); pass --force to remove its folder and keep the branch"
   if [ -n "$subs" ]; then
     run git -C "$path" submodule deinit -q --all
@@ -224,8 +255,12 @@ $dirty"
   else
     run git -C "$ctl" worktree remove "$path"
   fi
-  if [ "$merged" = 1 ] && [ "$branch" != "$def" ]; then run git -C "$ctl" branch -q -D "$branch"; say "deleted branch: $branch"; fi
   say "removed: $path"
+  if [ "$merged" = 1 ] && [ "$safe" = 1 ] && [ "$branch" != "$def" ]; then
+    run git -C "$ctl" branch -q -D "$branch"; say "deleted branch: $branch"
+  elif [ "$merged" = 1 ]; then
+    say "kept branch: $branch (its tip $tip is not in origin/$branch, origin/$def, or the merged PR's head)"
+  fi
 }
 
 cmd_repair() {

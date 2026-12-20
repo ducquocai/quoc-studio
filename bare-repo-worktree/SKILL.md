@@ -29,14 +29,14 @@ Never put a worktree outside the project folder, in `/tmp`, or next to the proje
 | `clone <url> [dir]` | a new project | the worktree list, with `<dir>/main` (the default branch) |
 | `add <branch> [base]` | before the first edit of a task | `added: <path>` or `exists: <path>`, then `next: cd <path>` |
 | `list` | to find a branch's folder | `git worktree list` |
-| `remove <branch> [--force]` | after the branch's PR merged | `removed: <path>` and `deleted branch: <branch>` |
+| `remove <branch> [--force]` | after the branch's PR merged | `removed: <path>`, then `deleted branch: <branch>` or `kept branch: <why>` |
 | `repair` | a lost `.git` pointer or a moved or deleted folder | the repaired worktree list |
 
-Any `ERROR:` line means nothing changed, except a conversion that stopped halfway, which names where the files are. Report it and stop; never work around it with `--force` or by hand.
+Any `ERROR:` line means nothing changed, except a conversion that stopped halfway: it prints recovery steps, and every later `convert` refuses while a `.convert.*` folder is left. Report it and stop; never work around it with `--force` or by hand.
 
-- **convert** moves the current branch's files, including uncommitted, staged, untracked, and ignored files, into `<project>/<branch>/`. Stashes, remotes, hooks, upstream tracking, submodules with their local commits, and linked worktrees all stay. It refuses a detached HEAD, a merge or rebase in progress, sparse checkout, and nested submodules. Convert only when the user asked for worktrees or this layout; if they only mentioned worktrees, ask first.
+- **convert** moves the current branch's files, including uncommitted, staged, untracked, and ignored files, into `<project>/<branch>/`. Stashes, remotes, hooks, upstream tracking, submodules with their local commits, and linked worktrees all stay. It refuses a detached HEAD, a merge or rebase in progress, sparse checkout, and nested submodules. The code moves one level deeper, so relative symlinks that point outside the project and absolute paths in ignored files (a Python venv) break; recreate them. Convert only when the user asked for worktrees or this layout; if they only mentioned worktrees, ask first.
 - **add** attaches a local branch, tracks `origin/<branch>` when only the remote has it, or creates the branch from `base` (default: the current branch, or the default branch from the project folder). It initializes submodules and links `.shared` data ([shared-data.md](shared-data.md)).
-- **remove** refuses a folder with any change or ignored file, and a branch that has no merged PR and is not in `origin/<default>`. `--force` removes an unmerged branch's folder and keeps the branch. It never removes uncommitted work.
+- **remove** refuses a folder with any change or ignored file, and a branch that has no merged PR and is not in `origin/<default>`. It deletes the branch only when its tip is in `origin/<branch>`, `origin/<default>`, or is the merged PR's head. `--force` removes an unmerged branch's folder and keeps the branch. It never removes uncommitted work.
 
 ## Work in the task folder
 
