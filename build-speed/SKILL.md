@@ -21,7 +21,7 @@ Find and safely share repeated work across worktrees; prove the gain.
 |---|---|---|---|
 | Rust | `target/` | `sccache` as `RUSTC_WRAPPER`; shared `CARGO_HOME` | One `CARGO_TARGET_DIR` for all worktrees makes builds block on its lock and rebuild on flag changes |
 | C, C++ | object files | `ccache` (set `CCACHE_DIR`), `ccache -s` for hit rate | Prefer relative paths. `CCACHE_BASEDIR` rewrites paths and can break Make or Ninja dependency detection; check incremental rebuilds if used ([manual](https://ccache.dev/manual/latest.html#config_base_dir)) |
-| Node | `node_modules` | pnpm content store (hardlinks), or yarn/npm global cache | Run the install inside each worktree; never symlink `node_modules` from another worktree (versions differ by branch) |
+| Node | `node_modules` | pnpm content store (hardlinks), or yarn/npm global cache | Install inside each worktree; hardlink copies follow `machine-setup.md`; never symlink `node_modules` (versions differ by branch) |
 | Python | virtualenv, wheels | `uv` cache (reflink or hardlink), shared pip cache | Editable installs point at one worktree; install per worktree |
 | Go | build and module cache | default `GOCACHE` and `GOMODCACHE` are already shared | Safe by design; check they are not set per worktree |
 | Nix | `/nix/store` | already shared; use a binary cache | Per-worktree `result` links only |
@@ -30,7 +30,7 @@ Find and safely share repeated work across worktrees; prove the gain.
 
 ## This machine
 
-Before the first `cargo build` or `npm ci` in a worktree, run the checks in `machine-setup.md`. Done when both pass.
+Before the first `cargo build` or `npm ci` in a worktree, run the checks in `machine-setup.md` that fit the repo. Done when each passes.
 
 ## Output
 
