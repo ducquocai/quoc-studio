@@ -1,11 +1,11 @@
 ---
 name: escalate
-description: Keep fixes at the cause and get a read-only second opinion from a fresh subagent. Use before changing frozen behavior, before compensating for a known cause, before adding a second mechanism, or after a second bug in new code.
+description: Keep fixes at the cause via a fresh read-only advisor. Use before changing frozen behavior, compensating for a known cause, or adding a second mechanism, and when new code shows a second bug or a fixed bug comes back.
 ---
 
 # Escalate
 
-Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, each review finds a race in that, and the next fix compensates again.
+Long runs fail in one shape: the cause is found early, then each fix adds **compensation** around it instead of removing it, and the next fix compensates again.
 
 ## Terms
 
@@ -15,12 +15,12 @@ Long runs fail in one shape: the cause is found early, then each fix adds **comp
 
 ## Triggers
 
-Only these and `decision-gate` call the advisor. A /goal or a multi-item task is not a trigger by itself. When one fires, the advisor call is your next action, before more code or diagnosis:
+Only these and `decision-gate` call the advisor. A /goal or a multi-item task is not a trigger. When one fires, the advisor call is your next action, before more code or diagnosis:
 
 - The plan changes frozen behavior.
 - The cause is named and the plan is compensation.
 - The plan adds a second mechanism for the same item.
-- A review or test found a second bug in code you wrote this session.
+- A review or test found a second bug in your code this session, or a fixed bug came back ([shift-left](../fix-loop/shift-left.md) step 1 first).
 - One item has had two continuations without a `PASS`.
 - A PR reached two fix rounds, or a non-hard agent proposed a design, interface, or naming.
 
