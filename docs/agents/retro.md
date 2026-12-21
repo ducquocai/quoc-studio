@@ -22,3 +22,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## ui
 
 - 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, build, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and the reviewer treats a missing block as a blocker. Owner: ui, quoc-studio. Check: `grep -q 'UI gate' quoc-studio/workflow.md`
+
+## fixes
+
+- 2026-12-21: right: for a decision from several inputs, or a bug that came back, write the decision table first, keep one decision function, test every row, and real-test the boundary rows. Wrong: envi language detection was patched many times; the label used confidence alone while the decision also needed 20 letters or digits, and each fix tested only long text. The owner asked to shift left. Owner: fix-loop (`shift-left.md`), escalate. Check: `grep -q 'shift-left.md' fix-loop/SKILL.md && grep -q 'shift-left' escalate/SKILL.md`
