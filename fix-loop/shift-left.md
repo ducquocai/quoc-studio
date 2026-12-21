@@ -6,13 +6,13 @@ Catch a decision bug in a table and a unit test, before code and before the real
 
 ## Steps
 
-1. **Earlier fixes, on a second report.** Stop patching. List each earlier fix: commit, what it changed, which inputs its tests covered. After step 2, add the table row each one missed. Put the list in the `../escalate/SKILL.md` advisor brief. Done when every earlier fix names its missed row.
+1. **Earlier fixes, on a second report.** Stop patching. List each earlier fix: commit, what it changed, which inputs its tests covered. Then run the `../escalate/SKILL.md` advisor with this list in its brief, before step 2. After step 2, add the table row each earlier fix missed. Done when the advisor has answered and every earlier fix names its missed row.
 2. **Decision table.** Write the behavior as rows, one per combination of input classes: inputs, decision, what the user sees. Include the area's edge rows, plus short or empty input, low confidence, a value equal to each threshold, a manual choice, and each entry point (UI, hotkey, CLI, API, background job). Then read the current code and fill a "today" column per row; each mismatch is a bug. Keep the table as data the tests read, and paste it in the PR body. Done when every combination has a row with a spec and a today value.
-3. **One decision function.** One pure function (inputs in, decision out, no I/O) owns the rule and its constants. Every entry point calls it, and what the user sees comes from its output, never from a second check. Another language or layer receives the decision, or a copy generated from the one source. Done when a grep finds one definition of each rule and constant, and the PR lists each entry point's call.
+3. **One decision function.** One pure function (inputs in, decision out, no I/O) owns the rule and its constants. Every entry point calls it, and what the user sees comes from its output, never from a second check. Another language or layer receives the decision; only a layer that must decide by itself gets a copy generated from the one source. Done when a grep finds one definition of each rule and constant, and the PR lists each entry point's call.
 4. **Tests from the table.**
    - A table-driven test, one case per row, reading the step 2 data.
    - Property tests of the area's invariants, plus three that always hold: what the user sees equals what the decision used; a stop result never lets the action (such as a translation) run; a manual choice always wins.
-   - A guard test that fails when a second copy of a constant or rule appears, such as a grep for the threshold literal outside the owner file.
+   - A guard test in the repo's test suite that fails when a second hand-written copy of a constant or rule appears, such as a grep for the threshold literal outside the owner file and its generated copies.
 
    Done when each test went red on a broken copy (a changed threshold, an added duplicate) and green on the fix.
 5. **Real test the edges.** The `../real-test/SKILL.md` acceptance checks include every boundary row, not only the happy path, with inputs per item as `../quoc-studio/workflow.md` Brief says. Done when each boundary row is a named check.
