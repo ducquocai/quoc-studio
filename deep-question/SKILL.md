@@ -26,7 +26,7 @@ Run this only in the main thread. A subagent never starts it.
 
 ## Cache and cost
 
-With Anthropic models a cache read costs about a tenth of a fresh input token, so reuse beats a new agent. Other vendors charge differently.
+With Anthropic models a cache read costs a tenth of a fresh input token or less, so reuse beats a new agent. Other vendors charge differently.
 
 - Keep one worker and one advisor per topic. Continue them with the harness's continue tool (`SendMessage` in Claude Code) for follow-ups on the same topic, at most 4 resumes each.
 - Resume only while the agent's context is under 150k tokens and the cache lifetime has not passed (5 minutes by default, 1 hour when the harness uses the long setting). Otherwise start a fresh agent and give it the earlier report path.

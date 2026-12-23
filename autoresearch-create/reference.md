@@ -21,7 +21,7 @@ All session files live in a single `.auto/` subfolder at the working directory r
 ## Setup
 
 1. Ask (or infer): **Goal**, **Command**, **Metric** (+ direction), **Files in scope**, **Constraints**.
-2. `git checkout -b autoresearch/<goal>-<date>`
+2. A discard deletes uncommitted and untracked files. Run `git worktree add <dir> -b autoresearch/<goal>-<date>` with `<dir>` outside the checkout, then run every later command and tool call inside `<dir>` (`cd` there if your shell resets). The pi tools use the session directory, so first write `{"workingDir": "<dir>"}` to `.auto/config.json` there. Tell the user their uncommitted edits are not in `<dir>`.
 3. Read the source files. Understand the workload deeply before writing anything.
 4. `mkdir -p .auto`, then write `.auto/prompt.md` and `.auto/measure.sh` (see below). Commit both.
 5. `init_experiment` → run baseline → `log_experiment` → start looping immediately.
