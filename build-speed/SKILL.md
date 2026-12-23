@@ -1,15 +1,15 @@
 ---
 name: build-speed
-description: Use when builds, installs, or cold starts are slow across git worktrees, when a new worktree's first build or test is slow, or before the first cargo build or npm install in any worktree.
+description: Use when builds, installs, or cold starts are slow across git worktrees, before the first cargo build or npm install in one, or when disk, caches, or merged worktrees need cleaning.
 ---
 
 # Build speed across worktrees
 
-Find and safely share repeated work across worktrees; prove the gain.
+Find and safely share repeated work across worktrees; prove the gain. Cleanup only → `reclaim.md`.
 
 ## Steps
 
-1. **Baseline.** Record the operation and correctness gate. Use that operation throughout. Time a new worktree with existing shared caches, then repeat without changes. Follow `../optimize-performance/SKILL.md` for timing, comparison, and keep rule. Keep cache states consistent between trials; measure cold runs separately. Done when the gate passes and a table shows first and warm seconds, local disk per worktree, and shared disk counted once.
+1. **Baseline.** Record the operation and correctness gate. Use that operation throughout. Time a new worktree with existing shared caches, then repeat without changes. Follow `../optimize-performance/SKILL.md` for timing, comparison, and keep rule. Keep cache states consistent; measure cold runs separately. Done when the gate passes and a table shows first and warm seconds, local disk per worktree, and shared disk counted once.
 2. **Find duplicates.** List checkout sizes, including hidden entries (`find . -mindepth 1 -maxdepth 1 -exec du -sh -- {} +`). Include outputs and stores outside the checkout. Classify each large item as build output, dependency store, environment, or data, and per-worktree or shared. Record class, scope, and size.
 3. **Share per class.** Pick the row below. Prefer content-keyed caches over shared outputs. Share each item or record why not.
 4. **Guard against corruption.** Do not share mutable paths without concurrency-safe tool support. Share read-only stores or writable stores with documented concurrent-writer support; content addressing alone is insufficient. Give each worktree its own mutable outputs. Use hardlinks or reflinks on one filesystem; never edit linked files. Run the operation and gate in two worktrees in parallel; compare each output with its expected output. If the candidate writes a shared cache, run both concurrently against the same absent key in an empty isolated cache with matching inputs and settings and separate outputs. Verify a cache hit from a fresh output directory. All checks must pass.

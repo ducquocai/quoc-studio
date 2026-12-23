@@ -94,7 +94,7 @@ Make the main worktree identical to upstream `main` (except re-applied pins). Do
 
 Report the local `main` SHA in the final report.
 
-Then confirm the installed skill or config path holds the change, and remove the clean task worktree and branch.
+Then confirm the installed skill or config path holds the change, and remove the clean task worktree and branch. Reclaim that task's build output and other merged worktrees as `../build-speed/reclaim.md` says.
 
 ## Reference
 
