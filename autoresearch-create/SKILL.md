@@ -5,18 +5,18 @@ description: Set up and run an autonomous experiment loop for any optimization t
 
 # Autoresearch
 
-Autonomous experiment loop: try ideas, keep what works, discard what does not, never stop.
+Autonomous loop: try ideas, keep what works, discard the rest, never stop.
 
 ## Tools
 
-Two equivalent toolchains. Both write the same `.auto/log.jsonl`.
+Two toolchains write the same `.auto/log.jsonl`.
 
 **A. pi extension tools** (pi only):
 
 - **`init_experiment`** - configure the session (name, metric, unit, direction). Call again to start a new baseline.
 - **`run_experiment`** - run the command, time it, capture output.
 - **`log_experiment`** - record the result. `keep` auto-commits; `discard`, `crash`, `checks_failed` auto-revert code (`.auto/` kept). Always pass secondary `metrics`.
-- Extension 2.4+ calls these `experiment_set` / `experiment`, with the run notes below and `objectives`.
+- Extension 2.4+ names them `experiment_set` / `experiment`, adding run notes and `objectives`.
 
 **B. Portable runtime** (any agent with `node` 18+, `git`, `bash`). `<skill-dir>/autoresearch.mjs` has the same contract:
 
@@ -36,9 +36,9 @@ Pass these on `log` (`experiment` takes the same names) so discarded ideas are n
 | `hypothesis` (`--hypothesis`) | Why you expect the change to help. Also accepted on `run`. |
 | `prev_learning` (`--prev-learning`) | What the previous run taught you. Stored on that run. Also accepted on `run`. |
 | `revisits_run` (`--revisits-run N`) | Retrying discarded run N because an assumption changed. |
-| `keep_on_tie` (`--keep-on-tie`) | Keep a run that ties the best (a pure simplification). |
+| `keep_on_tie` (`--keep-on-tie`) | Keep a run that ties the best. |
 
-Read `status` before the next idea. It lists each not-kept run and why.
+Read `status` before the next idea.
 
 ## Pareto sessions
 
@@ -47,7 +47,7 @@ Use 2 or more co-equal objectives when no single number decides. `keep` means th
 ## Setup
 
 1. Ask or infer: goal, command, metric or objectives, files in scope, constraints.
-2. A discard deletes uncommitted and untracked files. Work on `autoresearch/<goal>-<date>` in a new worktree (`git worktree add`, or `../bare-repo-worktree/SKILL.md`). Read the source first.
+2. A discard deletes uncommitted and untracked files. Make branch `autoresearch/<goal>-<date>` a worktree outside the checkout (`git worktree add`, or `../bare-repo-worktree/SKILL.md`). Run every tool call inside it (pi: set `workingDir` first). Tell the user uncommitted edits stay behind.
 3. `mkdir -p .auto`, write `.auto/prompt.md` and `.auto/measure.sh`, commit both.
 4. `init_experiment`, run the baseline, `log_experiment`, then loop at once.
 
@@ -63,6 +63,6 @@ Never ask to continue.
 - **Simpler is better.** Equal speed with less code is a keep; ugly code for a tiny gain is not.
 - **Performance targets.** Use `../optimize-performance/SKILL.md`; a gain that changes results outside the agreed gate is reported, not kept.
 - **Do not thrash.** Crashes: fix if trivial, else log and move on. Same idea reverted twice: try something structurally different. Revive a discard only with a changed assumption, and say so with `revisits_run`.
-- **Resume:** read `.auto/prompt.md`, `status`, `.auto/ideas.md`, and the git log. Prune stale ideas; delete the file with a final summary when exhausted.
-- Append promising ideas you skip to `.auto/ideas.md`.
+- **Resume** in that worktree: read `.auto/prompt.md`, `status`, `.auto/ideas.md`, and the git log. Prune stale ideas; delete the file with a final summary when exhausted.
+- Append skipped promising ideas to `.auto/ideas.md`.
 - If the user writes mid-run, finish the current run and log, then apply the feedback.
