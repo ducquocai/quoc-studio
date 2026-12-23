@@ -9,7 +9,7 @@ Use after a PR merges, when the user asks to free disk, or when a cache outgrows
 |---|---|---|---|
 | Task worktree | Its PR is `MERGED` and the merged head contains the local `HEAD`, or `HEAD` is in the default branch and the folder is no task in progress | PR open or closed unmerged, uncommitted or untracked work, local commits past the merged head, recent activity with no PR | `../bare-repo-worktree/SKILL.md` `remove`; else `git worktree remove` |
 | Worktree record with a missing folder | `git worktree list` says `prunable` | The folder is on an unmounted drive | `git worktree prune -v` |
-| Build output, shared or per worktree | No process builds into or runs from it, on either side of a VM or WSL | A pending test or hand test uses a built artifact | The tool's clean command, else remove that folder |
+| Build output, shared or per worktree | No build tool or built program is writing to it or running from it (on a VM or WSL, check both sides); an unrelated process you cannot inspect does not block | A pending test or hand test uses a built artifact | The tool's clean command, else remove that folder |
 | Dependency store, compiler cache | It is over its size limit or the user asked | Other projects rely on it and the network is slow or offline | The tool's own prune command |
 | Downloads, models, data | The source and checksum to fetch it again are known | Made or edited locally | Remove the named files |
 
