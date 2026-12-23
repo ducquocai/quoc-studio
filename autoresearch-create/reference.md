@@ -21,7 +21,7 @@ All session files live in a single `.auto/` subfolder at the working directory r
 ## Setup
 
 1. Ask (or infer): **Goal**, **Command**, **Metric** (+ direction), **Files in scope**, **Constraints**.
-2. `git checkout -b autoresearch/<goal>-<date>`
+2. `git worktree add <dir> -b autoresearch/<goal>-<date>`, then work in `<dir>`. A discard deletes uncommitted and untracked files.
 3. Read the source files. Understand the workload deeply before writing anything.
 4. `mkdir -p .auto`, then write `.auto/prompt.md` and `.auto/measure.sh` (see below). Commit both.
 5. `init_experiment` → run baseline → `log_experiment` → start looping immediately.

@@ -29,7 +29,7 @@ Below, the three tool names mean the active toolchain.
 
 ## Run notes
 
-Pass these on `log` (`experiment` takes the same names) so the loop does not repeat a discarded idea:
+Pass these on `log` (`experiment` takes the same names) so discarded ideas are not repeated:
 
 | Field (flag) | Meaning |
 |---|---|
@@ -38,7 +38,7 @@ Pass these on `log` (`experiment` takes the same names) so the loop does not rep
 | `revisits_run` (`--revisits-run N`) | Retrying discarded run N because an assumption changed. |
 | `keep_on_tie` (`--keep-on-tie`) | Keep a run that ties the best (a pure simplification). |
 
-`status` lists each not-kept run with its reason. Read it before picking the next idea.
+Read `status` before the next idea. It lists each not-kept run and why.
 
 ## Pareto sessions
 
@@ -47,7 +47,7 @@ Use 2 or more co-equal objectives when no single number decides. `keep` means th
 ## Setup
 
 1. Ask or infer: goal, command, metric or objectives, files in scope, constraints.
-2. `git checkout -b autoresearch/<goal>-<date>`. Read the source before writing anything.
+2. A discard deletes uncommitted and untracked files. Work on `autoresearch/<goal>-<date>` in a new worktree (`git worktree add`, or `../bare-repo-worktree/SKILL.md`). Read the source first.
 3. `mkdir -p .auto`, write `.auto/prompt.md` and `.auto/measure.sh`, commit both.
 4. `init_experiment`, run the baseline, `log_experiment`, then loop at once.
 
@@ -55,7 +55,7 @@ Session files, the `prompt.md` template, `measure.sh` and `checks.sh` rules, `co
 
 ## Loop rules
 
-**LOOP FOREVER.** Never ask to continue.
+Never ask to continue.
 
 - **The primary metric decides.** Better means `keep`. Worse or equal means `discard`. In a Pareto session the frontier decides.
 - **Annotate every run** with `asi` and the notes above: what you learned, not what you did. A reverted run survives only in `.auto/log.jsonl`.
@@ -66,5 +66,3 @@ Session files, the `prompt.md` template, `measure.sh` and `checks.sh` rules, `co
 - **Resume:** read `.auto/prompt.md`, `status`, `.auto/ideas.md`, and the git log. Prune stale ideas; delete the file with a final summary when exhausted.
 - Append promising ideas you skip to `.auto/ideas.md`.
 - If the user writes mid-run, finish the current run and log, then apply the feedback.
-
-**NEVER STOP.** Keep going until interrupted.
