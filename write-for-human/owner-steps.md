@@ -1,6 +1,6 @@
 # A message that asks the user to act
 
-Use it when a message hands the user work: steps to run, text to paste, a choice to make. It does not cover a research report: that keeps `report.md` and its own structure. In a message, the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix.
+Use it when a message hands the user work: steps to run, text to paste, a choice, an approval or a question, even in a one-line reply. A reply that only asks one thing is just its decision block, plus Caveats if any. It does not cover a research report: that keeps `report.md` and its own structure. In a message, the steps are the one place where commands and absolute paths belong. The user reads the end of the message first and will not scroll up, so the user's part comes last. Write the labels in the user's language, never a mix.
 
 ## Order
 
@@ -22,7 +22,7 @@ Use it when a message hands the user work: steps to run, text to paste, a choice
 2. **Long or fragile commands become scripts.** A command over 80 characters, with several lines, or with nested quotes breaks when copied. Put it in a script you ran against a test, and the step runs `bash <absolute path>`.
 3. **Stand alone.** Never write "as above", "the earlier command", or "như trên". Repeat the command.
 4. **Show prompts.** A command that waits for input prints a line saying what to type, and the step says what that is. A hidden secret prompt says that the text will not show.
-5. **A decision is not a step, and never a table.** A table with sentences in its cells wraps in a terminal and cannot be skimmed. Put every decision, in one batch, in the same Your part section, after the steps, with no place label and no count. With steps, put them under the `Your decision` sub-heading. With no steps, the decisions are the whole section: write no `0 steps` line and no empty steps heading. Write each decision as a short block: a bold line with its number and the question (at most 12 words), then one line per option (at most 3). An option line is the letter, a bold name of 2 to 4 words, then its result, cost and risk in at most 15 words. The recommended option comes first and its name ends with `(khuyên)` or `(recommended)`. Before writing a decision, run the advisor of `../decision-gate/SKILL.md` step 4, unless only the owner may decide it, such as a merge or a gate exception. The block follows step 5 for the form. No answer line: the user replies with the number and letter. Number decisions from 1, separately from the steps, which are `Step N`.
+5. **A decision is not a step, and never a table.** A table with sentences in its cells wraps in a terminal and cannot be skimmed. Put every decision, in one batch, in the same Your part section, after the steps, with no place label and no count. Under each question, before the options, say in plain words what the thing is (gloss every tool, product and licence name) and why it is needed now, and say so if a yes checks or protects little. An approval has yes and no options, each saying what it leads to. A step that accepts or approves something carries the same explanation. With steps, put them under the `Your decision` sub-heading. With no steps, the decisions are the whole section: write no `0 steps` line and no empty steps heading. Write each decision as a short block: a bold line with its number and the question (at most 12 words), then one line per option (at most 3). An option line is the letter, a bold name of 2 to 4 words, then its result, cost and risk in at most 15 words. The recommended option comes first and its name ends with `(khuyên)` or `(recommended)`. Before writing a decision, run the advisor of `../decision-gate/SKILL.md` step 4, unless only the owner may decide it, such as a merge or a gate exception. The block follows step 5 for the form. No answer line: the user replies with the number and letter. Number decisions from 1, separately from the steps, which are `Step N`.
 
 ## Labels
 
@@ -71,6 +71,7 @@ Caveats: <what was not measured or not done>
 
 ### Your decision
 **1. <question, at most 12 words>**
+<what the thing is, why it is needed now>
 - **a <name> (recommended)**: <result, cost, risk in at most 15 words>
 - **b <name>**: <result, cost, risk>
 ```

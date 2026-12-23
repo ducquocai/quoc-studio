@@ -9,6 +9,9 @@ Entries by area. Format and rules: the `session-retro` skill.
   Wrong: ad hoc tables, questions in the middle, `0 steps` and `Your decision` as two headings, decisions in a wide table that wraps in a terminal. The owner asked for each fix in turn.
   Right: one Your part section; each decision a bold question line plus one short line per option, recommended first; the Vietnamese label for Caveats is `Lưu ý`.
   Owner: quoc-studio, write-for-human. Check: `grep -q 'owner-steps.md' quoc-studio/style.md && ! grep -q 'N steps' write-for-human/owner-steps.md && grep -q 'Lưu ý' write-for-human/owner-steps.md`
+- 2026-12-22 (extends the entries above): every approval or question says first what the thing is, why it is needed now, and what yes and no lead to.
+  Wrong: asked to accept a licence and download an SDK, naming both and explaining neither; the owner could not answer. The decision block had word caps and no line for an explanation, and its trigger did not name approvals.
+  Owner: write-for-human. Check: `grep -q 'why it is needed now' write-for-human/owner-steps.md`
 
 ## docs
 
