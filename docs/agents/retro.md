@@ -7,8 +7,11 @@ Entries by area. Format and rules: the `session-retro` skill.
 - 2026-12-14: give a term the user has not seen one concrete example. Saying skills get renamed to `plugin:skill` without one made the user ask again. A note kept in another repo did not stop it, so the rule now sits in `style.md`. Owner: quoc-studio. Check: `grep -q "concrete example" quoc-studio/style.md`
 - 2026-12-16 (extends the entry above): a progress reply that asks the owner to act follows `write-for-human/owner-steps.md`: result line, Done by me, I do next, Caveats, then one Your part section with steps and decisions last.
   Wrong: ad hoc tables, questions in the middle, `0 steps` and `Your decision` as two headings, decisions in a wide table that wraps in a terminal. The owner asked for each fix in turn.
-  Right: one Your part section; each decision a bold question line plus one short line per option, recommended first; the Vietnamese label for Caveats is `Lưu ý`.
+  Right: one Your part section; each decision a bold question line, the explanation, then one line per option, recommended first; the Vietnamese label for Caveats is `Lưu ý`.
   Owner: quoc-studio, write-for-human. Check: `grep -q 'owner-steps.md' quoc-studio/style.md && ! grep -q 'N steps' write-for-human/owner-steps.md && grep -q 'Lưu ý' write-for-human/owner-steps.md`
+- 2026-12-22 (extends the entries above): every approval or question says first what the thing is, why it is needed now, and what yes and no lead to.
+  Wrong: asked to accept a licence and download an SDK, naming both and explaining neither; the owner could not answer. The decision block had word caps and no line for an explanation, its trigger did not name approvals, and an accept written as a step skipped the decision rules.
+  Owner: write-for-human. Check: `grep -q 'is a decision, never a step' write-for-human/owner-steps.md && grep -q '^What it is:' write-for-human/owner-steps.md`
 
 ## docs
 
