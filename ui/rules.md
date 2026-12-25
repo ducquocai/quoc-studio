@@ -44,6 +44,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 **Platform**
 
 - Follow the host platform's conventions: Fluent 2 on Windows, Apple HIG on macOS and iOS, Material on Android, GNOME HIG on Linux, and the project's design system on the web. This covers dialog button order (the primary button is leftmost on Windows and rightmost on macOS), system font, control sizes, title bar, and shortcuts.
+- Build screens from the platform's own containers and controls (on iOS: tab bar, navigation stack, inset list, menu picker, toggle, toolbar), styled through their own options. Draw by hand only what the platform has no control for, such as a signature gauge. A hand-made copy of a system container, row, bar, or switch is a violation even when it looks close: users read it as a demo. Swapping a hand-made control for the system one with the same place and behavior is polish; changing the navigation structure, or adding or removing a control, is a **Proposed** change. Where the UI is not built with the platform's native toolkit (web, Tauri, Electron, a cross-platform toolkit, TUI, game), or a native project has its own design system, that component library takes the place of the system controls.
 
 **Showcase** (a demo, example, or screenshot that the public sees, such as a site hero, store listing, or docs)
 
