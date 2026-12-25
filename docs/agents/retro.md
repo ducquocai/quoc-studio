@@ -12,6 +12,9 @@ Entries by area. Format and rules: the `session-retro` skill.
 - 2026-12-22 (extends the entries above): every approval or question says first what the thing is, why it is needed now, and what yes and no lead to.
   Wrong: asked to accept a licence and download an SDK, naming both and explaining neither; the owner could not answer. The decision block had word caps and no line for an explanation, its trigger did not name approvals, and an accept written as a step skipped the decision rules.
   Owner: write-for-human. Check: `grep -q 'is a decision, never a step' write-for-human/owner-steps.md && grep -q '^What it is:' write-for-human/owner-steps.md`
+- 2026-12-25 (extends the entry above): every question also says how it works now, why change, and the pros and cons of each option, keeping the current way included. This replaces "one line per option" above.
+  Wrong: offered a "1/4 mode" as a yes or no at the end of a report; the owner had to ask what it was, then declined once the costs were listed.
+  Owner: write-for-human. Check: `grep -q '^How it is now:' write-for-human/owner-steps.md && grep -q '^  Cons:' write-for-human/owner-steps.md`
 
 ## docs
 
