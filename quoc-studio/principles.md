@@ -74,5 +74,5 @@ The program carries the complexity, so the person uses it without learning how i
 
 - **Decide for them.** Pick a value from the data or a good default before adding a setting. A setting earns its place when users really want different results, not when the author is unsure.
 - **Show the outcome, not the machinery.** Thresholds, warm-up steps, and internal states stay out of the main view. Say what the person gets or must do now. Example of the failure: a screen counts down its own calibration and the user asks what the number means. "Getting ready" with a progress bar is enough.
-- **Keep results.** What a run produced stays findable after the person leaves the screen.
-- **Hide, do not lie.** A problem the person must act on is shown in their words, with the next step. Details stay one tap away for whoever wants them.
+- **Keep results.** What a run produced stays findable after the person leaves the screen. Storing something new is a product change, so ask first.
+- **Hide, do not lie.** Show every failure that affects the result, in the person's words, with the next step if there is one. Internal details go to the log.
