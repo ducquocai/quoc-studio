@@ -2,7 +2,7 @@ Ported from poteto-mode (pstack); reads as part of quoc-studio.
 
 # Principles
 
-The first four have full text below.
+The first five have full text below.
 
 | Principle | Applies when |
 |---|---|
@@ -10,6 +10,7 @@ The first four have full text below.
 | Encode Lessons in Structure | Writing the same instruction twice |
 | Test Behavior, Not Implementation | Writing, changing, or keeping a test |
 | Attack the Premise | Two fixes sharing one premise failed one gate |
+| Hard Parts Inside | Anything a person uses: a screen, a setting, a command |
 | Foundational Thinking | Before writing logic |
 | Redesign from First Principles | Adding a requirement to a design |
 | Subtract Before You Add | Sequencing an addition or rewrite |
@@ -66,3 +67,12 @@ When two or more fixes that share one premise have failed the same gate, suspect
 - If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
 
 Do not start the next fix before the premise is written down and tested.
+
+## Hard Parts Inside
+
+The program carries the complexity, so the person uses it without learning how it works. A feature is done when someone on their first run reaches the result without help.
+
+- **Decide for them.** Pick a value from the data or a good default before adding a setting. A setting earns its place when users really want different results, not when the author is unsure.
+- **Show the outcome, not the machinery.** Thresholds, warm-up steps, and internal states stay out of the main view. Say what the person gets or must do now. Example of the failure: a screen counts down its own calibration and the user asks what the number means. "Getting ready" with a progress bar is enough.
+- **Keep results.** What a run produced stays findable after the person leaves the screen.
+- **Hide, do not lie.** A problem the person must act on is shown in their words, with the next step. Details stay one tap away for whoever wants them.

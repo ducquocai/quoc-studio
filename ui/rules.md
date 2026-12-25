@@ -30,6 +30,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - Emphasis has levels. A page or dialog gets at most one strong highlight: the primary action, or one critical message when present. Each independent region (card, panel, widget) gets at most one light accent, such as bold text or a tinted color, never a solid primary button. A region never holds two highlights.
 - Show short content directly. Collapse a section only when it is long (about 5 or more fields, or over half the view) and rarely needed. A 2 or 3 field password section stays open.
 - Choose defaults that cover the common case, so the user reaches the result with the fewest clicks.
+- A first-time user finishes the main task without help. For each control, number, and state on the main path, ask whether that user needs it now; if not, let the program handle it, or fold it away (Hard Parts Inside in `../quoc-studio/principles.md`).
 - A kind of message always appears in the same place, and an error appears where it applies (next to the field or action that caused it, in a slot reserved in the frame so it shifts nothing). It never overlaps other content and is never missing for a failing state.
 - Error messages say what happened in the user's terms and what to do next. Internal details go to the log.
 
