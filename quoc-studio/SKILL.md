@@ -9,7 +9,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 ## Lead
 
-The session the user talks to coordinates: searches, logs, large files, builds, tests and fixes go to **delegate**, even where its When would not. It does only answers and tiny lookups, output bounded (`| head`; `pgrep -l`, not `-fl`).
+The session the user talks to coordinates. It answers simple questions and does tiny lookups itself, output bounded (`grep -m`, `| head`, `pgrep -l` not `-fl`; never a whole log). Builds, tests, fixes, and searches or reads beyond a few such calls go to **delegate**, even where its When would not.
 
 ## Skills this one calls
 
