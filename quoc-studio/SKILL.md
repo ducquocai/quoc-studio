@@ -5,28 +5,28 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc studio
 
-`style.md` has the style; follow `workflow.md` before planning a change or reviewing a PR.
+`style.md` has the style; follow `workflow.md` before planning or reviewing a PR.
 
 ## Lead
 
-The session the user talks to coordinates. It answers simple questions and does tiny lookups itself, output bounded (`grep -m`, `| head`, `pgrep -l` not `-fl`; never a whole log). Builds, tests, fixes, and searches or reads beyond a few such calls go to **delegate**.
+The session the user talks to coordinates. It answers simple questions and does tiny lookups itself, output bounded, never a whole log. Builds, tests, fixes, and searches or reads beyond a few such calls go to **delegate**.
 
 ## Skills this one calls
 
 Skills: `../<name>/SKILL.md`.
 
-Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
+Starting an agent → **delegate**; its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
 - Before planning or building beyond a small change, and before done → **foresee**.
 - Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (`workflow.md` Scale to risk) → **production-gaps**, in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
-- Docs, PR bodies, commit messages, asking the user to act → **write-for-human**.
+- Docs, PR bodies, commit messages, any message asking the user to act → **write-for-human**.
 - A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly → **optimize-performance**; **sense-check** first. Briefs say `Use the optimize-performance skill`.
 - Judgement across trade-offs (design, why, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
-- Before done, opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
+- Before calling any change done, and before opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start, a user correction, 3 or more failed rounds, or before a real test → **session-retro**.
@@ -37,7 +37,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 - Never reload an unchanged skill still in context, even if a hook asks.
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
 - Keep one model and effort per role per task, except as `models.md` says or for a new user mode; the parent never switches model mid-task.
-- Prefer one pipeline agent, resumed within the `delegate` limit.
+- Prefer one pipeline agent, resumed within the `delegate` limit. The author never grades.
 
 ## Lenses
 
