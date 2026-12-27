@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# UserPromptSubmit hook: tell the agent to load quoc-studio before it answers.
+# UserPromptSubmit hook: tell the agent to use quoc-studio, loading it once per context.
 # Usage: inject.sh claude|codex
 # QUOC_STUDIO_DIR: skills folder that holds quoc-studio. Default: first of ~/.claude/skills, ~/.agents/skills that has it.
 # QUOC_STUDIO_HOOK=off: print nothing for this session.
@@ -7,6 +7,9 @@ set -eu
 [ "${QUOC_STUDIO_HOOK:-on}" = off ] && exit 0
 harness="${1:-claude}"
 case "$harness" in claude|codex) ;; *) echo "inject.sh: harness must be claude or codex" >&2; exit 2 ;; esac
+# A background task notification is not a new request: add nothing.
+input=""; [ -t 0 ] || input="$(cat)"
+case "$input" in *'"prompt":"<task-notification'*) exit 0 ;; esac
 dir="${QUOC_STUDIO_DIR:-}"
 if [ -z "$dir" ]; then
   for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
@@ -16,9 +19,10 @@ fi
 [ -f "$dir/quoc-studio/SKILL.md" ] || { echo "inject.sh: quoc-studio not found; set QUOC_STUDIO_DIR" >&2; exit 0; }
 case "$dir" in *[[:cntrl:]]*) echo "inject.sh: skills path has control characters" >&2; exit 0 ;; esac
 dir="${dir//\\/\\\\}"; dir="${dir//\"/\\\"}"
-tail="Then read $dir/quoc-studio/style.md. If this prompt says, in any language, that your last output was wrong, too long, unclear, or missing something, fix it, then"
+once="only if it is not already in context (first prompt, or after compaction)"
+fix="If this prompt says, in any language, that your last output was wrong, too long, unclear, or missing something, fix it, then apply session-retro"
 case "$harness" in
-  claude) msg="Always load the quoc-studio skill with the Skill tool for every prompt, before anything else, including questions, merge or open-PR requests, and non-code tasks. $tail load the session-retro skill with the Skill tool." ;;
-  codex)  msg="Always read $dir/quoc-studio/SKILL.md for every prompt, before anything else, including questions, merge or open-PR requests, and non-code tasks. $tail read $dir/session-retro/SKILL.md." ;;
+  claude) msg="Use the quoc-studio skill for every prompt, including questions, merge or open-PR requests, and non-code tasks. Load it with the Skill tool, and read $dir/quoc-studio/style.md, $once. $fix, loaded the same way." ;;
+  codex)  msg="Follow $dir/quoc-studio/SKILL.md for every prompt, including questions, merge or open-PR requests, and non-code tasks. Read it and $dir/quoc-studio/style.md $once. $fix from $dir/session-retro/SKILL.md, read the same way." ;;
 esac
 printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"%s"}}' "$msg"

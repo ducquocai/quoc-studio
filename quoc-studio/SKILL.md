@@ -5,7 +5,11 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc studio
 
-`style.md` has the style; `workflow.md` has the Plan and the gates.
+`style.md` has the style; follow `workflow.md` before planning a change or reviewing a PR.
+
+## Lead
+
+The session the user talks to coordinates: searches, logs, large files, builds, tests and fixes go to **delegate**, even where its When would not. It does only answers and tiny lookups, output bounded (`| head`; `pgrep -l`, not `-fl`).
 
 ## Skills this one calls
 
@@ -13,17 +17,16 @@ Skills: `../<name>/SKILL.md`.
 
 Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
-- Before planning or building anything beyond a small change (`workflow.md`), and before calling it done → **foresee**.
-- The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
-- Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
+- Before planning or building beyond a small change, and before done → **foresee**.
+- Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
+- Before planning a large or risky change (`workflow.md` Scale to risk) → **production-gaps**, in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
-- Writing or reviewing docs, PR bodies, commit messages, or any message asking the user to act → **write-for-human**.
+- Docs, PR bodies, commit messages, asking the user to act → **write-for-human**.
 - A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly → **optimize-performance**; **sense-check** first. Briefs say `Use the optimize-performance skill`.
-- Handing work to another agent → **delegate**.
-- A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
+- Judgement across trade-offs (design, why, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
-- Before calling any change done, and before opening or merging a PR → **real-test**. When the user says "merge" or "open a PR", run the gate in `workflow.md` first.
+- Before done, opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start, a user correction, 3 or more failed rounds, or before a real test → **session-retro**.
@@ -31,9 +34,10 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 
 ## Cache
 
+- Never reload a skill or file still in context, even if a hook asks.
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
-- Keep one model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
-- Prefer one pipeline agent, resumed within the `delegate` limit. The author never grades.
+- Keep one model and effort per role per task, except as `models.md` says or for a new user mode; the parent never switches model mid-task.
+- Prefer one pipeline agent, resumed within the `delegate` limit.
 
 ## Lenses
 
@@ -49,10 +53,6 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 ## Autonomy
 
 Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
-
-## Workflow
-
-Before planning a change or reviewing a PR, follow `workflow.md`.
 
 ## Report
 
