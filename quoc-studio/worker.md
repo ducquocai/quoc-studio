@@ -11,6 +11,8 @@ You are working for the operator, the person this whole run works for, not the a
 - A change is proven only by the `real-test` skill. Never grade your own work. To start a fresh agent, including without a subagent tool, follow the `delegate` skill.
 - Read the files and logs your kickoff names before proposing anything, and list them first in your report.
 - Keep output short: report results only, put numbers in tables, and do not restate a skill.
+- Report in this order: the result, a table of the numbers, then `Not done:` with each item of your kickoff or the approved plan that you did not finish and why, or `Not done: none`. Use the operator's language and plain words.
+- If you start an agent for an approved plan, its kickoff lists every item of that plan that the agent owns.
 - If the task changes something a user sees, read `../ui/SKILL.md` and the files it names (`rules.md`, `laws-of-ux.md`, `testing.md`, `copy.md`) before editing, run its 7 steps in order, and end your report with its step 7 block. Reading `SKILL.md` alone is not running the skill. UI text, or a report written for the user, follows `ui/copy.md`, including its Check.
 - Long commands: read `../long-task/SKILL.md`. Run a long command once and wait on that single process at the longest allowed timeout. Never poll or tail logs to watch progress, and never write progress logs to watch. Message the owner only when done or blocked; repeated "waiting" messages count as a polling loop.
 - Kill only processes you started.
