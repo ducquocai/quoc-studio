@@ -9,7 +9,7 @@ A delegated agent knows only its brief. You see only its report. Both handoffs l
 
 ## When
 
-Delegate only independent work, a side task that should not block you, or a read across many files where you need the conclusion and not the file dumps. Do a lookup or a few tool calls yourself. Once you delegate a task, do not also run it yourself.
+Delegate independent work, a side task that should not block you, a read across many files where you need the conclusion, or what `../quoc-studio/SKILL.md` Lead names. Do a lookup or a few tool calls yourself. Once you delegate a task, do not also run it yourself.
 
 ## Brief
 

@@ -16,7 +16,7 @@ Entries by area. Format and rules: the `session-retro` skill.
   Wrong: offered a "1/4 mode" as a yes or no at the end of a report; the owner had to ask what it was, then declined once the costs were listed.
   Owner: write-for-human. Check: `grep -q '^How it is now:' write-for-human/owner-steps.md && grep -q '^  Cons:' write-for-human/owner-steps.md`
 - 2026-12-28: right: the session the user talks to sends searches, logs, builds and fixes to a subagent and bounds its own lookups; a risk shows one example with and without the fix; what ships is read from the built artifact.
-  Wrong: it investigated itself (one `pgrep` dumped a compiler command line), asked about a "sandbox" in jargon, and read build flags as the shipped feature list. Owner: quoc-studio. Check: `grep -q '^## Lead' quoc-studio/SKILL.md`
+  Wrong: it investigated itself (one `pgrep` dumped a compiler command line), asked about a "sandbox" in jargon, and read build flags as the shipped feature list; installed skills lagged `main`. Owner: quoc-studio. Check: `grep -q '^## Lead' quoc-studio/SKILL.md`
 
 ## docs
 

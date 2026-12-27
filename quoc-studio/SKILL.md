@@ -34,7 +34,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 
 ## Cache
 
-- Never reload a skill or file still in context, even if a hook asks.
+- Never reload an unchanged skill still in context, even if a hook asks.
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
 - Keep one model and effort per role per task, except as `models.md` says or for a new user mode; the parent never switches model mid-task.
 - Prefer one pipeline agent, resumed within the `delegate` limit.
