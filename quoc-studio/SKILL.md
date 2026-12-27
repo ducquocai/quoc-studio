@@ -56,4 +56,4 @@ Before planning a change or reviewing a PR, follow `workflow.md`.
 
 ## Report
 
-State `merged`, `best-effort`, or `blocked`. For `merged`, include the PR, current-head review, test result, and any unfinished installation step. End with a `Caveats` line (`Lưu ý` in Vietnamese) for anything not measured or not optimized.
+State `merged`, `best-effort`, or `blocked`. For `merged`, include PR, head review, test result, unfinished installation. Every final report has `Not done:` approved items left, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
