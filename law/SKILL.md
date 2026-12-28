@@ -18,6 +18,10 @@ Why: a rule stated from memory was contradicted by the official text, and a cite
 5. **Compare and fix.** Change any claim that differs from the text. Label each claim verified, secondary, conflicting, or unverified. Done when every number in the output is quoted or computed from quoted rows, with each left-out row named and why, and any amount you could not verify says unverified.
 6. **Report** the table and end with a Caveats line: say if the source is a translation or not official, and that a licensed lawyer in the jurisdiction confirms anything that binds money, rights, or filings. Done when every claim is in the table and the Caveats line is present.
 
+## Shipped material
+
+Before a product ships or downloads anything made by others (code, model, data, voice, font, media), follow Shipped material in `rules.md`.
+
 ## Hand-off
 
 - A user-visible legal page also follows `../ui/copy.md`.

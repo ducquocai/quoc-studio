@@ -5,7 +5,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc studio
 
-`style.md` has the style; `workflow.md` has the Plan and the gates.
+`style.md` has the style. Before planning a change or reviewing a PR, follow `workflow.md`.
 
 ## Skills this one calls
 
@@ -13,7 +13,7 @@ Skills: `../<name>/SKILL.md`.
 
 Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
-- Before planning or building anything beyond a small change (`workflow.md`), and before calling it done → **foresee**.
+- Before planning or building beyond a small change (`workflow.md`), and before calling it done → **foresee**.
 - The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
@@ -22,12 +22,13 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 - Handing work to another agent → **delegate**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
+- Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
-- Before calling any change done, and before opening or merging a PR → **real-test**. When the user says "merge" or "open a PR", run the gate in `workflow.md` first.
+- Before calling a change done, or opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start, a user correction, 3 or more failed rounds, or before a real test → **session-retro**.
-- Choosing a library, method, runtime, model, or design, order or timing bugs, flow diagrams, an unclear request, how or why code works, a catch-up, a recall, a change's blast radius, a decision log, or docs-site design → read `more-skills.md`.
+- Choosing a library, method, runtime, model, or design, order or timing bugs, flow diagrams, an unclear request, how or why code works, catch-up, recall, blast radius, a decision log, or docs-site design → read `more-skills.md`.
 
 ## Cache
 
@@ -49,10 +50,6 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 ## Autonomy
 
 Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
-
-## Workflow
-
-Before planning a change or reviewing a PR, follow `workflow.md`.
 
 ## Report
 
