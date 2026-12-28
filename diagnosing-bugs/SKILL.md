@@ -5,13 +5,15 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 # Diagnosing bugs
 
-Adapted from Matt Pocock's `diagnosing-bugs` (MIT, see `THIRD-PARTY-NOTICES.md` in the quoc-studio repo). A discipline for hard bugs. Read `GLOSSARY.md` and the ADRs of the area first, if they exist.
+Adapted from Matt Pocock's `diagnosing-bugs` (MIT, see `THIRD-PARTY-NOTICES.md` in the quoc-studio repo). Read `GLOSSARY.md` and the ADRs of the area first, if they exist.
+
+A slow or hung build, test, or simulator: first run [slow-machine.md](slow-machine.md).
 
 **Redact** every secret in commands, outputs, and captured artifacts: write `<REDACTED>`, keep credentials in env vars, and quote only the lines that carry the signal.
 
 ## 1. Build a feedback loop
 
-This is the skill. A tight pass/fail signal that goes red on this bug finds the cause; without one, reading code will not. Try, in order:
+A tight pass/fail signal that goes red on this bug finds the cause; without one, reading code will not. Try, in order:
 
 1. A failing test at the seam that reaches the bug.
 2. A curl or HTTP script against a dev server.
