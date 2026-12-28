@@ -17,8 +17,8 @@ description: Prove a change works by running the artifact the user actually runs
 3. Protect the user's real state. When the artifact under test reads or writes the user's credentials, config, or data, run it with `HOME` and every config and data path pointed at a fresh temp directory of fake data, and check before it starts that only fake data is visible. This covers the artifact, not the tester's own agent login. For the user's own config or skills, load them as Terms say, preferably in a build or temp `HOME`. If real files must change, back up and change only those under test, and restore them even when the test fails. If another session uses them, do not; the result is best-effort and the brief says so.
    Every tester brief says: never delete recursively on Windows, including `/mnt/<drive>`. Use a fresh folder per run and delete nothing; ask the owner about an unavoidable delete.
 4. For a larger or risky change, a second fresh agent grades the result against the checks.
-5. The grader's verdict starts with `PASS <tested head SHA>` or `FAIL <tested head SHA>`, then the evidence: commands, output, logs, and a screenshot for UI changes. The SHA is the committed head built; uncommitted is `FAIL`. A UI change's `PASS` must say it opened the PR's screenshots, plus the clip for a transition (`ui/testing.md` Evidence), and they match; none is `FAIL`. Post it unedited.
-6. A verdict covers the SHA it names, plus later commits that only address review findings without changing behavior the test exercised (the new `REVIEW` says so). Any other commit needs a rerun, by giving the tester and grader the delta under the `delegate` resume limit and rerunning only the checks it touches.
+5. The grader's verdict starts with `PASS <tested head SHA>` or `FAIL <tested head SHA>`, evidence: commands, output, logs, and a screenshot for UI changes. The SHA is the committed head built; uncommitted is `FAIL`. A UI change's `PASS` must say it opened the PR's screenshots, plus the clip for a transition (`ui/testing.md` Evidence), and they match; none is `FAIL`. Post it unedited.
+6. A verdict covers the SHA it names, plus later commits that only address review findings without changing behavior the test exercised (the new `REVIEW` says so), or only edit `cross-os.md` rows. Any other commit needs a rerun, by giving the tester and grader the delta under the `delegate` resume limit and rerunning only the checks it touches.
 
 Done when a `PASS` or `FAIL` verdict covering the current head is posted. Every change, even one line, gets one.
 
@@ -26,4 +26,4 @@ Done when a `PASS` or `FAIL` verdict covering the current head is posted. Every 
 
 Agents, not the owner, run every real test. Before asking the owner for a hand test or written exception, try 3 different routes ([try-first.md](./try-first.md)). Until a check runs, say what was tested, what was not, and how to test the rest; the result is best-effort, not `PASS`.
 
-For a cross-OS app (Tauri, Electron, Flutter), or a machine with no display, read `cross-os.md` in this folder. Visible change: use the `ui` skill; the reviewer checks its step 7 block is in the PR body.
+For an app on several platforms (OS, mobile), or a machine with no display, read `cross-os.md`. Visible change: use the `ui` skill; the reviewer checks its step 7 block is in the PR body.
