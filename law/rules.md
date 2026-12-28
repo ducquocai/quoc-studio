@@ -34,6 +34,6 @@ Write the word "unverified" in the claim cell next to the amount, or leave the n
 
 For anything a product ships or downloads: code, libraries, models with their base model and training data, voices, datasets, fonts, images, sounds.
 
-1. **Check before adding.** Read the terms of the item and of each thing it was made from. Done when each one has a quoted clause that clearly allows commercial use and one that clearly allows redistribution.
-2. **Keep none that fails.** Terms that are unread, missing or unclear count as not allowed until the owner decides. This covers items already in the product.
-3. **Credit in the notices file.** Licence and credit text goes in the notices file installed with the app, as VS Code does, never in the UI. If a term requires an on-screen mark, keep the mark and report it to the owner with the quoted clause.
+1. **Check before adding.** Read the full terms of the item and of each thing it was made from. Quote the clause that clearly allows commercial use, the one that clearly allows redistribution, and every condition: source disclosure (copyleft such as GPL or AGPL in a closed product), attribution and where it must appear, notices, use limits, user or revenue caps. Done when each condition has a line saying how the product meets it.
+2. **Add none that fails.** A condition the product cannot meet is a fail. Terms that are unread, missing or unclear, such as undisclosed training data, count as not allowed until the owner decides. For an item already in the product, report it with the clause, and ask the owner before a removal that takes a feature away.
+3. **Credit in the notices file.** Licence and credit text goes in the notices file installed with the app (as VS Code does) or served with the site, not in the UI. If a term requires an on-screen mark, notice, link or source offer, use a place outside the UI when the term allows one; otherwise add or keep it on screen. Report it to the owner with the quoted clause.

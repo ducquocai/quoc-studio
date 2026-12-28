@@ -35,6 +35,6 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 ## licences
 
-- 2026-12-28: before a product ships or downloads anything made by others, quote the terms that allow commercial use and redistribution, for the item and what it was made from. Unread or unclear terms mean no until the owner decides. Licence and credit text goes in the installed notices file, not the UI.
+- 2026-12-28: before a product ships or downloads anything made by others, quote the terms that allow commercial use and redistribution, for the item and what it was made from, and meet every condition they set. Unread or unclear terms mean no until the owner decides. Licence and credit text goes in the installed notices file, not the UI, unless a term requires it on screen.
   Wrong: no rule covered this, so the owner had to ask for it.
   Owner: law, ui, quoc-studio. Check: `grep -q '^## Shipped material' law/rules.md && grep -q 'Shipped material' quoc-studio/SKILL.md && grep -q 'notices file' ui/rules.md`

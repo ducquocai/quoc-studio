@@ -39,7 +39,7 @@ Run the review in a subagent (`../delegate/SKILL.md`). Brief it with the questio
    Done when each project candidate has code evidence at a SHA, and the no-library approach has stdlib source or docs plus this repo's code.
 5. **Extract the approach, not the code.** One row per candidate: approach, evidence (`file:line @sha`), alternatives it rejected, strengths, long-term cost (upgrades, scale, lock-in), fit. Mark gaps `unknown` and say how you tried; such a project cannot be chosen. Never invent evidence. Done when no cell is empty.
 6. **Save notes.** Write findings to the cache path with the SHA and date. Done when each project's file exists.
-7. **Decide.** Pick the smallest adaptation that ages best; check the license per `../law/rules.md`. Source any longevity claim; if inconclusive, say how to verify locally. Done when the choice and rejection reasons are written.
+7. **Decide.** Pick the smallest adaptation that ages best; check the license per `../law/rules.md`. Source longevity claims; if inconclusive, say how to verify locally. Done when the choice and each rejection reason are written.
 8. **Report weaknesses.** One line per reference weakness shown with evidence, handed to `optimize-performance` if this project would inherit it. Done when each is listed or `none found` is written.
 
 ## Report
