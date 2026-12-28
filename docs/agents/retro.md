@@ -32,3 +32,9 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## fixes
 
 - 2026-12-21: right: for a decision from several inputs, or a bug that came back, write the decision table first, keep one decision function, test every row, and real-test the boundary rows. Wrong: envi language detection was patched many times; the label used confidence alone while the decision also needed 20 letters or digits, and each fix tested only long text. The owner asked to shift left. Owner: fix-loop (`shift-left.md`), escalate. Check: `grep -q 'shift-left.md' fix-loop/SKILL.md && grep -q 'shift-left' escalate/SKILL.md`
+
+## licences
+
+- 2026-12-28: before a product ships or downloads anything made by others, quote the terms that allow commercial use and redistribution, for the item and what it was made from. Unread or unclear terms mean no until the owner decides. Licence and credit text goes in the installed notices file, not the UI.
+  Wrong: no rule covered this, so the owner had to ask for it.
+  Owner: law, ui, quoc-studio. Check: `grep -q '^## Shipped material' law/rules.md && grep -q 'Shipped material' quoc-studio/SKILL.md && grep -q 'notices file' ui/rules.md`

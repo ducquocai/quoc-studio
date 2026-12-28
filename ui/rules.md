@@ -23,6 +23,7 @@ Read each touched screen against each line. Lines with a measurable limit are te
 - Rows of one kind share one height and padding, and controls of one kind share one width.
 - Surfaces are calm: neutral backgrounds, one accent color, secondary text smaller and muted, and one icon set at one size.
 - Each pattern, such as a group, card, or row, is built once as a shared component and reused on every screen.
+- Licence and credit text stays off the screen and goes in the notices file installed with the app. Before removing any, check for a required on-screen mark (Shipped material in `../law/rules.md`).
 
 **Flow**
 

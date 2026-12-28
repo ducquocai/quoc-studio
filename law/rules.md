@@ -29,3 +29,11 @@ Extract it before reading: `pypdf` in a venv under the scratchpad, or `pdftotext
 ## Unverified amounts
 
 Write the word "unverified" in the claim cell next to the amount, or leave the number out.
+
+## Shipped material
+
+For anything a product ships or downloads: code, libraries, models with their base model and training data, voices, datasets, fonts, images, sounds.
+
+1. **Check before adding.** Read the terms of the item and of each thing it was made from. Done when each one has a quoted clause that clearly allows commercial use and one that clearly allows redistribution.
+2. **Keep none that fails.** Terms that are unread, missing or unclear count as not allowed until the owner decides. This covers items already in the product.
+3. **Credit in the notices file.** Licence and credit text goes in the notices file installed with the app, as VS Code does, never in the UI. If a term requires an on-screen mark, keep the mark and report it to the owner with the quoted clause.
