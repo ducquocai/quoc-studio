@@ -14,7 +14,7 @@ Skills: `../<name>/SKILL.md`.
 Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
 - Before planning or building beyond a small change (`workflow.md`), and before calling it done → **foresee**.
-- The user sets future Quoc and Pstack agent mode with `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
+- Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
 - Writing or reviewing docs, PR bodies, commit messages, or any message asking the user to act → **write-for-human**.
@@ -32,6 +32,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 
 ## Cache
 
+- Never reload unchanged skills in context, hook or not.
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
 - Keep one model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
 - Prefer one pipeline agent, resumed within the `delegate` limit. The author never grades.
@@ -39,7 +40,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 ## Lenses
 
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
-- Copy: UI text and reports follow `ui/copy.md` and its Check.
+- Copy: UI text and reports follow `ui/copy.md`.
 - New or changed skill: quoc-skill-creator.
 
 ## Terms

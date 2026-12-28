@@ -15,6 +15,8 @@ Entries by area. Format and rules: the `session-retro` skill.
 - 2026-12-25 (extends the entry above): every question also says how it works now, why change, and the pros and cons of each option, keeping the current way included. This replaces "one line per option" above.
   Wrong: offered a "1/4 mode" as a yes or no at the end of a report; the owner had to ask what it was, then declined once the costs were listed.
   Owner: write-for-human. Check: `grep -q '^How it is now:' write-for-human/owner-steps.md && grep -q '^  Cons:' write-for-human/owner-steps.md`
+- 2026-12-28: right: a risk shows one example with and without the fix; what a product ships is read from the built artifact or running code.
+  Wrong: asked about a "sandbox" in jargon, and read build flags as the shipped feature list. Owner: quoc-studio. Check: `grep -q 'A risk always gets an example' quoc-studio/style.md`
 
 ## docs
 
