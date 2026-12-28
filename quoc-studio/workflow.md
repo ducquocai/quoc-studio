@@ -2,7 +2,7 @@
 
 ## Run to the end
 
-- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
+- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished, with its Cleanup done and reported. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
 - Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is only an input.
 - A task with several items: each finished item gets its own PR, merged as soon as its gates pass. Never pile items into one open PR or hold a finished one for unfinished ones. A later item that needs it starts after that merge, from the updated `main`; Stacks (below) is only for dependent PRs that are ready at the same time.
 - Two caps. After 3 failed attempts under unchanged conditions (same brief, inputs, and environment), a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; a failure after a third round ends `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
@@ -95,7 +95,21 @@ Make the main worktree identical to upstream `main` (except re-applied pins). Do
 
 Report the local `main` SHA in the final report.
 
-Then confirm the installed skill or config path holds the change, and remove the clean task worktree and branch.
+Then confirm the installed skill or config path holds the change.
+
+### Cleanup
+
+Mandatory after every merge, at any disk use. It needs no approval question: the one in `../quoc-autopilot/SKILL.md` step 3 covers only that skill's step 5. Remove a worktree only when all three hold; in any doubt, keep it and report it.
+
+- **Merged**: it passes the `state` and `headRefOid` test in that step 5. Always keep a detached (pinned) checkout and report its path, commit and size; remove it only when the user names it. The only exception is step 2.
+- **Unused**: no process has its working directory or an open file inside (`lsof +D <path>` prints nothing; ignore its exit code, which is 1 even on a match), and it is not `locked` in `git worktree list`. Unless this task created it, also no file changed in the last 24 hours, and `gh pr list --state open --head <branch>` is empty. Keep it if a handoff or session you already know of names it.
+- **Clean**: `git status --porcelain --ignored` lists only output you know can be rebuilt, such as `target` or `node_modules`. A `.env`, a local database or an unknown file means keep.
+
+1. Test this PR's worktree, then every other one in `git worktree list`. For each that passes, delete its rebuildable output, then remove it: `../bare-repo-worktree/SKILL.md` `remove` for a branch in a bare layout, otherwise `git worktree remove <path>`. In an ordinary clone, then run `git branch -D` only if the tip equals the merged `headRefOid`.
+2. Delete temporary build and test folders at the exact paths this task created. A detached checkout counts only if this task ran the command that created it, only for its own build or test, and it passes Unused and Clean with its HEAD in `origin/main`; use `git worktree remove`. A folder or PR name is not proof. Never delete a shared cache here.
+3. Report free disk space before and after (`df -h`), what was removed (path, branch and commit, so it can be recreated), and what was kept and why, naming each local commit not in `main`.
+
+Always keep the default branch's folder (even when detached), user data, downloaded models, and `prunable` records (the drive may be unmounted). Never use `--force`. Never delete recursively on Windows, including `/mnt/<drive>`, and that covers `git worktree remove`. Done when every worktree and folder is removed or reported as kept with its reason.
 
 ## Reference
 
