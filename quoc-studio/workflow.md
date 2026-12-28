@@ -2,7 +2,7 @@
 
 ## Run to the end
 
-- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
+- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished, with its Cleanup done and reported. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
 - Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is only an input.
 - A task with several items: each finished item gets its own PR, merged as soon as its gates pass. Never pile items into one open PR or hold a finished one for unfinished ones. A later item that needs it starts after that merge, from the updated `main`; Stacks (below) is only for dependent PRs that are ready at the same time.
 - Two caps. After 3 failed attempts under unchanged conditions (same brief, inputs, and environment), a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; a failure after a third round ends `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
@@ -95,7 +95,18 @@ Make the main worktree identical to upstream `main` (except re-applied pins). Do
 
 Report the local `main` SHA in the final report.
 
-Then confirm the installed skill or config path holds the change, and remove the clean task worktree and branch.
+Then confirm the installed skill or config path holds the change.
+
+### Cleanup
+
+Mandatory after every merge, at any disk use. Remove an item only when it is clean, not in use by any session or pending test, and merged by the `state` and `headRefOid` test in `../quoc-autopilot/SKILL.md` step 5. A pinned (detached) checkout has no PR: its HEAD must be in `origin/main`. Never remove the main worktree.
+
+1. This PR's worktree and branch, removed as `../bare-repo-worktree/SKILL.md` says, or in an ordinary clone with `git worktree remove`, then delete the branch.
+2. This task's build caches and temporary build or test folders. A shared cache still in use stays.
+3. Every other worktree and pinned checkout in `git worktree list` that passes the same test.
+4. Report free disk space before and after (`df -h`), what was removed, and what was kept and why. Name each local commit not in `main`.
+
+Never remove user data (including ignored files such as `.env` or a local database; check `git status --ignored`) or downloaded models, never force a removal, and never delete recursively on Windows, including `/mnt/<drive>`: report those as kept. Done when every item is removed or listed as kept with its reason.
 
 ## Reference
 
