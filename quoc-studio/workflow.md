@@ -99,14 +99,17 @@ Then confirm the installed skill or config path holds the change.
 
 ### Cleanup
 
-Mandatory after every merge, at any disk use. Remove an item only when it is clean, not in use by any session or pending test, and merged by the `state` and `headRefOid` test in `../quoc-autopilot/SKILL.md` step 5. A pinned (detached) checkout has no PR: its HEAD must be in `origin/main`. Never remove the main worktree.
+Mandatory after every merge, at any disk use. It needs no approval question: the one in `../quoc-autopilot/SKILL.md` step 3 covers only that skill's step 5. Remove a worktree only when all three hold; in any doubt, keep it and report it.
 
-1. This PR's worktree and branch, removed as `../bare-repo-worktree/SKILL.md` says, or in an ordinary clone with `git worktree remove`, then delete the branch.
-2. This task's build caches and temporary build or test folders. A shared cache still in use stays.
-3. Every other worktree and pinned checkout in `git worktree list` that passes the same test.
-4. Report free disk space before and after (`df -h`), what was removed, and what was kept and why. Name each local commit not in `main`.
+- **Merged**: it passes the `state` and `headRefOid` test in that step 5. A detached (pinned) checkout instead needs its HEAD in `origin/main`, this task or a merged PR as its known owner, and no manifest, lock file, script, open PR or other worktree that names its commit or path.
+- **Unused**: no process has its working directory or an open file inside (`lsof +D <path>`), and it is not `locked` in `git worktree list`. If another task made it, also no file changed in the last 24 hours, and no live session, open PR or handoff names it.
+- **Clean**: `git status --porcelain --ignored` lists only output you know can be rebuilt, such as `target` or `node_modules`. A `.env`, a local database or an unknown file means keep.
 
-Never remove user data (including ignored files such as `.env` or a local database; check `git status --ignored`) or downloaded models, never force a removal, and never delete recursively on Windows, including `/mnt/<drive>`: report those as kept. Done when every item is removed or listed as kept with its reason.
+1. Test this PR's worktree, then every other one in `git worktree list`. For each that passes, delete its rebuildable output, then remove it: `../bare-repo-worktree/SKILL.md` `remove` for a branch in a bare layout, otherwise `git worktree remove <path>`. In an ordinary clone, then run `git branch -D` only if the tip equals the merged `headRefOid`.
+2. Delete temporary build and test folders at the exact paths this task created. Never delete a shared cache here.
+3. Report free disk space before and after (`df -h`), what was removed, and what was kept and why, naming each local commit not in `main`.
+
+Always keep the default branch's folder (even when detached), user data, downloaded models, and `prunable` records (the drive may be unmounted). Never use `--force`. Never delete recursively on Windows, including `/mnt/<drive>`, and that covers `git worktree remove`. Done when every worktree and folder is removed or reported as kept with its reason.
 
 ## Reference
 
