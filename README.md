@@ -85,7 +85,7 @@ One run each on a small demo app, Sonnet 5.5, list prices. [Prompts and answers]
 
 | Want | Do |
 |---|---|
-| Load it on every prompt | `hooks/install.sh` from a clone, undo with `--remove` (not for plugin installs) |
+| Use it on every prompt | `hooks/install.sh` from a clone, undo with `--remove` (not for plugin installs) |
 | Update | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` or `npx skills@latest update`. App: **Check for updates** |
 
 Built on [pstack](https://github.com/backnotprop/pstack) (Lauren Tan), [mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock), [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (Tobi Lutke, David Cortés; inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch)), [show-me](https://github.com/humanlayer/skills) (Dex Horthy). MIT. [Licenses](THIRD-PARTY-NOTICES.md).

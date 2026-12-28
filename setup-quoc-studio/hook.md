@@ -1,6 +1,6 @@
 # Prompt hook
 
-The hook adds a short reminder to every prompt so the agent loads `quoc-studio` first. It costs a few hundred tokens per prompt, including small questions. The user asking for it is the consent; install nothing otherwise.
+The hook adds a short reminder to each prompt (not task notifications) so the agent uses `quoc-studio`, loaded once per context. It costs a few hundred tokens per prompt, including small questions. The user asking for it is the consent; install nothing otherwise.
 
 ## Claude Code and Codex
 
