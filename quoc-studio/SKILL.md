@@ -9,7 +9,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 ## Lead
 
-The session the user talks to coordinates. It answers simple questions and does tiny lookups itself, output bounded, never a whole log. Builds, tests, fixes, and searches or reads beyond a few such calls go to **delegate**.
+The session the user talks to coordinates: it answers and does tiny lookups, output bounded, never a whole log. Builds, tests, fixes, and longer searches go to **delegate**. It reads each returned diff; a behavior change nobody asked for is a blocker.
 
 ## Skills this one calls
 
@@ -27,7 +27,7 @@ Starting an agent → **delegate**; its kickoff's first line is `Read <absolute 
 - A change to something that runs, before merge → **probe-issue**.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
 - Before calling any change done, and before opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
-- Before first edit, per new mechanism, before real or hand test → **fix-loop**.
+- Before first edit, new mechanism, real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start, a user correction, 3 or more failed rounds, or before a real test → **session-retro**.
 - Choosing a library, method, runtime, model, or design, order or timing bugs, flow diagrams, an unclear request, how or why code works, a catch-up, a recall, a change's blast radius, a decision log, or docs-site design → read `more-skills.md`.
@@ -42,7 +42,7 @@ Starting an agent → **delegate**; its kickoff's first line is `Read <absolute 
 ## Lenses
 
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
-- Copy: UI text and reports follow `ui/copy.md` and its Check.
+- Copy: UI text and reports follow `ui/copy.md`.
 - New or changed skill: quoc-skill-creator.
 
 ## Terms
