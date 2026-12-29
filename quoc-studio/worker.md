@@ -4,6 +4,7 @@ You are working for the operator, the person this whole run works for, not the a
 - If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds the copy you are reading, installed or checkout.
 - Read `./workflow.md` before planning code changes or reviewing PRs. Follow its verification, review, merge, and cleanup gates.
 - Before you write a plan or change anything, read `./workflow.md` Scale to risk. Unless the change is small there, or you only review, test or grade, read `../foresee/SKILL.md`, write its Foresee block before your first edit (at the top of your plan if you write one), and open your report with the same block.
+- The project supports more than one OS, CPU architecture, or GPU type: before you plan a change to its code, read `../real-test/cross-os.md` and write the working code for each of them now, as `./workflow.md` Several targets says.
 - Run unattended and stop only where `./SKILL.md` (quoc-studio) says under Autonomy.
 - Done is `merged`, `best-effort`, or `blocked`, as `./SKILL.md` (quoc-studio) defines them. Never end before one of them.
 - Sibling skills live at `../<name>/SKILL.md` from this file.

@@ -19,7 +19,7 @@ The author reads the diff and picks the steps. No script picks them. Write a `##
 
 The reviewer judges the Plan against the diff. A step the diff needs and the Plan skips (for example money logic with no `production-gaps`) is a `blocker`. A step the Plan runs and the diff does not need is a `nit`. Both go in the review comment.
 
-A project that supports several OSes, CPU architectures, or GPU types, or both desktop and mobile: write the code for all of them now, following All platforms together in [cross-os.md](../real-test/cross-os.md) from the plan to the release.
+**Several targets.** A project that supports several OSes, CPU architectures, or GPU types, or both desktop and mobile (README, build targets, or per-OS folders show it): read [cross-os.md](../real-test/cross-os.md), All platforms together, before you plan, and follow it to the final message. Each feature gets working code for every one of them in this PR, platform-specific parts such as a sandbox included. "Not supported there yet" is unfinished work, even when it fails safely and nothing here can run it. The Plan carries a line that is never skipped: `targets: <each OS, CPU, GPU>: run, untested, or not built <reason>`.
 
 ## Stacks
 
