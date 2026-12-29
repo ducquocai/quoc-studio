@@ -1,5 +1,14 @@
 # Quoc studio workflow
 
+## Owner commands
+
+For the agent the owner talks to, on every command to do work (a question is only answered):
+
+- Start it at once on an agent (`../delegate/SKILL.md`), never only queue it. Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
+- Agents for the owner's requests run in parallel, each in its own worktree, however many there are. Do not pause, stop, or run them one at a time on your own. An agent stops only when it reaches Done (below) or the owner says stop.
+- A step that needs the owner (merge approval, release, deleted data, force-push) waits for the owner; all other work goes on.
+- A busy resource (build slot, lock, the one phone) holds only the step that uses it. That agent waits its turn there; do not hold it or others back for it.
+
 ## Run to the end
 
 - **Done** is one of four states. `ready`: the PR is open with a posted review and a `PASS` covering its head, and lacks the owner's approval (Merge approval). `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished, with its Cleanup done and reported. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
@@ -42,7 +51,7 @@ PRs that depend on each other form a stack: one branch is based on another, or o
 - Each stack runs at most 2 agents at once (author and verifier, or two reviewers). Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Read a skill once. Put the lines a worker needs in its kickoff; do not send workers to re-read every skill.
 - A head change that only fixes review findings resumes the same reviewer. Rerun the test only if the fix changed what the test exercised.
-- Before starting, set a token budget for the stack. At the budget, stop and ask the owner.
+- Before starting, set a token budget for the stack. At the budget, tell the owner and keep going.
 - At the end, run `./token-report.py <session file or id>` and put its table in the final report, not the PR body.
 
 ## Gate order
