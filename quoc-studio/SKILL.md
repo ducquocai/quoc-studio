@@ -40,13 +40,13 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 ## Lenses
 
 - Security: auth, permissions, input, secrets, deps, CI → security-check.
-- Copy: UI text and reports follow `ui/copy.md`.
+- UI text, reports: `ui/copy.md`.
 - New or changed skill: quoc-skill-creator.
 
 ## Terms
 
 - **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
-- **Best-effort PR**: a PR without a `PASS` real test covering its head. It lists what was tested, what was not, and how to test the rest. Merge it only as `workflow.md` allows.
+- **Best-effort PR**: a PR without a `PASS` real test covering its head. Merge it only as `workflow.md` allows.
 
 ## Autonomy
 
@@ -54,4 +54,4 @@ Run unattended once told to work. The user leaves, or work moves between harness
 
 ## Report
 
-State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:`, from `foresee` step 5, or `none`. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
+State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After any merge this session, `Cleanup:` (`workflow.md`) lists every merge's worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
