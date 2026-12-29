@@ -14,12 +14,12 @@ Skills: `../<name>/SKILL.md`.
 Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
 - Before planning or building beyond a small change (`workflow.md`), and before calling it done → **foresee**.
-- Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
+- Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
 - Writing or reviewing docs, PR bodies, commit messages, or any message asking the user to act → **write-for-human**.
 - A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly → **optimize-performance**; **sense-check** first. Briefs say `Use the optimize-performance skill`.
-- Handing work to another agent → **delegate**.
+- Handing work to another agent, or an owner command (`workflow.md`) → **delegate**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
 - Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
@@ -50,8 +50,8 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 
 ## Autonomy
 
-Any owner command to do work → `workflow.md` Owner commands, first. Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch.
+Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
 
 ## Report
 
-State `ready`, `merged`, `best-effort`, or `blocked`. For `ready` or `merged`, include PR, head review, test result, unfinished installation. Every final report has `Not done:` approved items left, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
+State `merged`, `best-effort`, or `blocked`. For `merged`, include PR, head review, test result, unfinished installation. Every final report has `Not done:` approved items left, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.

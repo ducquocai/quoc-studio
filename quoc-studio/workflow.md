@@ -4,20 +4,18 @@
 
 For the agent the owner talks to, on every command to do work (a question is only answered):
 
-- Start it at once on a running agent or a new one (`../delegate/SKILL.md`), even a small one. Never only queue it.
-- Never ask before delegating, opening the PR, or testing. A command that changes a repo ends in a PR with a real test.
-- When the PR passes its gates, the one question is merge or not, and a delegated agent returns `ready`. Skip the question only when the owner said to merge or "work until merged". In an unattended run, `quoc-autopilot` step 3 asks it before the owner leaves.
-- The owner approvals and budget stop this file requires, and the stops in `SKILL.md` Autonomy, still apply.
-- The machine cannot build now: still start the agent on the work that needs no build, and say so. Open the PR before its real test, with its `## Plan`, then report its URL, head SHA, the diff, and how a tester checks the behavior. The real test still runs before the merge question.
+- Start it at once on an agent (`../delegate/SKILL.md`), never only queue it. The machine cannot build now: start the work that needs no build, and say so.
+- Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
+- Merging needs the owner's yes. Reuse one already given ("work until merged"); otherwise ask when the gates pass, or in `../quoc-autopilot/SKILL.md` step 3 if the owner is leaving.
 
 ## Run to the end
 
-- **Done** is one of four states. `ready`: the PR passes the merge conditions in Verify and ship, and the owner has not answered merge or not. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished, with its Cleanup done and reported. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
+- **Done** is one of three states. `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished, with its Cleanup done and reported. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, the owner's merge answer (`blocked: waiting for your merge answer`), or an external constraint no authorized recovery resolves.
 - Never end a turn before done, except when `foresee` Idea awaits confirmation. A subagent report, green test, or open PR is only an input.
-- A task with several items: each finished item gets its own PR, merged, or asked about, as soon as its gates pass. Never pile items into one open PR or hold a finished one for unfinished ones. A later item that needs it starts from the updated `main` after that merge, or stacks on it while the merge question is open; otherwise Stacks (below) is only for dependent PRs that are ready at the same time.
+- A task with several items: each finished item gets its own PR, merged, or asked about, as soon as its gates pass. Never pile items into one open PR or hold a finished one for unfinished ones. A later item that needs it starts after that merge, from the updated `main`, or starts on the waiting branch and opens its PR after the merge answer; Stacks (below) is only for dependent PRs that are ready at the same time.
 - Two caps. After 3 failed attempts under unchanged conditions (same brief, inputs, and environment), a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation step once, resumed if possible, tries one different route; if that fails, end `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; a failure after a third round ends `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
 - Loop with the harness's own (`/goal <task>`, Copilot `--autopilot`); set its turn or cost limit.
-- Before `merged`, run `gh pr view <n> --json state,headRefOid,comments`: require `MERGED`, and the last `REVIEW` and last verdict (`PASS`) naming the head, or a head `real-test` step 6 covers. `ready` needs the same, with the PR still open.
+- Before `merged`, run `gh pr view <n> --json state,headRefOid,comments`: require `MERGED`, and the last `REVIEW` and last verdict (`PASS`) naming the head, or a head `real-test` step 6 covers.
 
 ## Scale to risk
 
@@ -38,12 +36,12 @@ PRs that depend on each other form a stack: one branch is based on another, or o
 - One Plan for the stack, in the top PR. Each lower PR links to it.
 - One real test, on the top head built with every PR below it. Its `PASS` names each head it covers, and counts for each of them. A head the build did not contain is not covered.
 - One review per PR, on that PR's own diff against its parent.
-- Merge from the bottom up, after every PR has its `REVIEW` and a covering `PASS`. One exception: a lower PR with its own `REVIEW` and a `PASS` run on its own head merges alone, then retarget the PR above it. A lower PR's stack `PASS` covers it only if every PR above it also merges; if one above is dropped or blocked, rerun the test on the lower head alone first.
+- Merge from the bottom up, after every PR has its `REVIEW` and a covering `PASS`. A lower PR's `PASS` covers it only if every PR above it also merges; if one above is dropped or blocked, rerun the test on the lower head alone first.
 - A fix to a lower PR: rebase the PRs above it and rerun the one test.
 - The top PR holds the stack's Plan, Foresee block and Rounds table (one row per PR). Each lower PR still carries its own `## Verification` numbers, or `n/a: no baseline` with the spec or limit it meets.
 - One reviewer may review every PR in the stack, resumed between them. Each review comment names that PR's head.
 - After a lower PR merges, retarget the PR above it to `main`. Reuse the earlier `PASS` only when `git diff <tested head> <new head>` is empty; otherwise rerun the one test.
-- `ready`, `merged`, `best-effort` and `blocked` are per PR. A PR above an unmerged one cannot be `merged`.
+- `merged`, `best-effort` and `blocked` are per PR. A PR above an unmerged one cannot be `merged`.
 - PRs that do not depend on each other are not stacked, so one failure never blocks the rest.
 
 ## Spend
@@ -91,9 +89,9 @@ Before any kickoff, read the files, logs, and docs the task names and put their 
 ## Verify and ship
 
 - The grader and the reviewer open each link in the PR body `## Plan` and `## Verification`; a made-up link is a blocker. A step that applied and was not run is a `gap`, never `skip` (the real test is never a `gap`); a PR with a `gap` line merges only after the owner accepts it in writing on the PR.
-- No CI. Open the PR after `real-test` (except as Owner commands says), then post the grader's verdict unedited as a comment, and copy its result tables into the PR body under `## Verification`. The PR carries the `Retro:` line, before and after screenshots of visible changes (`ui/testing.md` Evidence), and a `flow-diagram` diagram for flow changes.
+- No CI. Open the PR after `real-test`, then post the grader's verdict unedited as a comment, and copy its result tables into the PR body under `## Verification`. The PR carries the `Retro:` line, before and after screenshots of visible changes (`ui/testing.md` Evidence), and a `flow-diagram` diagram for flow changes.
 - Before merge, a non-author reviewer (resumed counts) on the `models.md` review model posts a comment starting `REVIEW <head SHA> <model>`. Fix every blocker; list nits under Caveats. After a findings-only fix, re-check with the same reviewer if the `delegate` resume limit allows; rerun the real test only if the fix changed behavior it exercised. No matching review blocks the merge; only the user can approve an exception in writing on the PR, never for a runnable real test. A `PASS` real test on the head is required and no one can waive it, not the user and not a request to merge. Only when the real test cannot run at all (`real-test/cross-os.md` tier 3, no machine for that OS), after the 3 routes in [try-first.md](../real-test/try-first.md) failed, may the user approve the merge in writing on the PR, and the PR then says what was not tested.
-- A request to merge is not an exception: it starts the gate above, and merge follows once the current head has both a `PASS` and a `REVIEW`. A request to open a PR still needs `real-test` first (see the PR bullet above, with its Owner commands exception). If the gate still fails after the fix-round caps, or cannot run, report `best-effort` or `blocked`; never merge to satisfy the request, except as the bullet above allows.
+- A request to merge is not an exception: it starts the gate above, and merge follows once the current head has both a `PASS` and a `REVIEW`. A request to open a PR still needs `real-test` first (see the PR bullet above). If the gate still fails after the fix-round caps, or cannot run, report `best-effort` or `blocked`; never merge to satisfy the request, except as the bullet above allows.
 - Merge only when the latest `REVIEW` and the latest `PASS` both name the current head (or a covered one, or the untestable case above), every platform the change covers was run by that `PASS` or has a row for this change (`real-test/cross-os.md`; a row is never a `PASS`), the Plan has no blocker finding, a PR whose diff holds a rendered file has the `ui` step 7 block under `## Verification`, and a PR for a visible change links before and after screenshots from `pr-assets`, plus the clip for a transition, per `ui/testing.md` Evidence. A change with no visible effect states `n/a` with the reason; the grader or reviewer checks it against the diff, and any rendered file (page, component, style) in the diff counts as visible.
 
 ## After merge
