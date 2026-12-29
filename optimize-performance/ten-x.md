@@ -15,6 +15,8 @@ Ask each about the top step from the profile. Write an idea or `none: <reason>` 
 
 A trusted stamp covers every input and changes whenever any of them changes: a version plus a content hash, or size and modified time only where the source guarantees both change on every edit. A cache with a weaker stamp fails the correctness gate.
 
+An app that loads local models or large data verifies once and keeps the stamp where it can write, such as its cache folder, not beside installed files. On each platform, check on the device that the stamp was written.
+
 ## Areas
 
 Rows are kinds of cost, not the product areas of `areas.md`: a task in any `areas.md` area reads every row its metrics touch, such as Throughput and Latency under load for a backend. A new kind of cost is a new row here; a new product area is a new row in `areas.md`.
