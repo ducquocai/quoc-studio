@@ -24,6 +24,6 @@ Nothing the user asked for may drop silently. Run it before every final report, 
 
 5. **Report it.** Every request gets a state; how many you show depends on who asked.
    - **The user asked what is left or missed, or asks for the list**: one line per request in the user's language, open items first: the request in a few of their words, its state, the evidence or reason.
-   - **Final report**: under `Not done:`, one line per request that is not `done`, with why, or `none`; one line per request finished or dropped since your last report; then the count, such as `Checked 71 requests: 2 open, 3 finished now, 66 reported before`. The counts add up to the list.
+   - **Final report**: under `Not done:`, one line per request that is `not done` or `in progress`, each on its own line with why and what it waits on, or `none`; one line per request finished or dropped since your last report; then the count, such as `Checked 71 requests: 2 open, 3 finished now, 66 reported before`. The counts add up to the list.
 
-   Then the step 4 findings. What the user must do or decide follows `../write-for-human/owner-steps.md`. Done when no request is missing from both the lines and the count.
+   Both then give the step 4 findings, or `none`, and end with what waits on the user, even when an earlier message in this session already said it. What the user must do or decide follows `../write-for-human/owner-steps.md`. Done when no request is missing from both the lines and the count.

@@ -67,12 +67,39 @@ def answered(record):
     return ""
 
 
-def typed(record):
-    """The text of a message the user typed, else an empty string."""
+def loads(text):
+    try:
+        value = json.loads(text)
+    except (TypeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def codex(body, asked):
+    """A typed message, or the answers to a request_user_input call. `asked` keeps the questions by call id."""
+    kind, call = body.get("type"), body.get("call_id")
+    if kind == "message" and body.get("role") == "user":
+        return text_of(body.get("content"))
+    if kind == "function_call" and body.get("name") == "request_user_input":
+        questions = loads(body.get("arguments")).get("questions")
+        asked[call] = {q.get("id"): q.get("question") for q in questions or [] if isinstance(q, dict)}
+    if kind != "function_call_output" or call not in asked:
+        return ""
+    lines = []
+    answers = loads(body.get("output")).get("answers")
+    for key, value in answers.items() if isinstance(answers, dict) else []:
+        chosen = value.get("answers") if isinstance(value, dict) else value
+        chosen = ", ".join(map(str, chosen)) if isinstance(chosen, list) else str(chosen)
+        lines.append(f"[question] {asked[call].get(key) or key}\n[answer] {chosen}")
+    return "\n".join(lines)
+
+
+def typed(record, asked):
+    """The text of a message the user typed or an answer they gave, else an empty string."""
     kind = record.get("type")
-    if kind == "response_item":  # Codex
-        body = record.get("payload") or {}
-        return text_of(body.get("content")) if body.get("type") == "message" and body.get("role") == "user" else ""
+    if kind == "response_item":
+        body = record.get("payload")
+        return codex(body, asked) if isinstance(body, dict) else ""
     if kind == "attachment":  # Claude Code: sent while the agent was working
         body = record.get("attachment") or {}
         if body.get("type") != "queued_command" or body.get("commandMode") != "prompt":
@@ -96,7 +123,7 @@ def main(args):
     if not arg or arg in ("-h", "--help"):
         sys.exit(__doc__)
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to a code page
-    seen, count = set(), 0
+    seen, count, asked = set(), 0, {}
     with open(find(arg), encoding="utf-8", errors="replace") as f:
         for line in f:
             try:
@@ -105,7 +132,7 @@ def main(args):
                 continue
             if not isinstance(record, dict):
                 continue
-            text = INJECTED.sub("", typed(record)).strip()
+            text = INJECTED.sub("", typed(record, asked)).strip()
             command = COMMAND.search(text) if text.startswith("<command-") else None
             if command:
                 text = f"{command.group(1)} {command.group(2) or ''}".strip()
