@@ -48,8 +48,8 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 ## cleanup
 
-- 2026-12-29: right: before a final report, clean or list every worktree and temp folder left by every merge of the session, under `Cleanup:`.
-  Wrong: cleaned only after the last merges and reported `Not done: none`; the owner had to ask. The rule sat only in the per-merge steps, and the end-of-session check never looked for leftovers. Owner: foresee, quoc-studio. Check: `grep -q '`Cleanup:` line' foresee/fulfil.md`
+- 2026-12-29: right: after any merge, the report lists every merge's worktrees and temp folders under `Cleanup:`; the rule sits in the Report section every agent reads.
+  Wrong: cleaned only after the last merges and reported `Not done: none`. The end-of-session check was never opened, so a rule there or in the per-merge steps did not reach the report. Owner: quoc-studio. Check: `grep -q '`Cleanup:`' quoc-studio/SKILL.md`
 
 ## hand-over tests
 
