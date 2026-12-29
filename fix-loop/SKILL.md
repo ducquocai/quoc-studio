@@ -16,7 +16,7 @@ Prevent rounds. A fix round waits 10 to 30 minutes. Target zero fix rounds per P
 5. **Fix by class, in one batch.** Open items are user reports, review blockers, nits, and flaky cases. For each failure, search the whole diff for the same class and fix all instances, so a reviewer finds none left. Then run local checks, one real test, and one review. Done when the open list is empty or each leftover has a reason.
 6. **Know what a `PASS` covers.** After a `PASS`, a later commit keeps it only as `../real-test/SKILL.md` step 6 allows: a review fix with no behavior change the test exercised, and the new `REVIEW` says so. A moved function counts as behavior. Done when each later commit is marked covered or rerun.
 7. **One hand test per batch**, only for checks left after [try-first.md](../real-test/try-first.md). One message: the build or process id, numbered actions each with its expected result, and all results asked at once. Done when each case has its pass condition.
-8. **Close out.** Open the PR as soon as a `PASS` covers the head, without waiting to be asked. After each gate, write the head SHA, open items, and decisions to a note file, and re-read it after each compaction. End every turn with the PR state (none, open, merged) and the next gate. Done when the last line names both.
+8. **Close out.** Open the PR as soon as a `PASS` covers the head, without waiting to be asked. After each gate, write the head SHA, open items, and decisions to a note file, and re-read it after each compaction. End every turn with the PR state (none, open, ready, merged) and the next gate. Done when the last line names both.
 
 ## Preflight probes
 
