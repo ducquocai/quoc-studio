@@ -5,7 +5,7 @@ Nothing the user asked for may drop silently. Run it before every final report, 
 1. **List every request.** Go through all the user's messages of this session, not only the last task: requests added mid-task, small asides, and questions included. Memory loses them after a compaction, so print them: `python3 <this folder>/requests.py` (Claude Code and Codex; add the session id or file if it finds none). On another harness, use its transcript or the compaction summary, and say that the list may be incomplete. A subagent lists its kickoff items and later messages instead. Split a message that holds several requests. Done when every message is in the list or holds no request.
 2. **Give each one a state**, checked now, never from memory.
    - `done`: with evidence, such as the merged PR, the test verdict, or the answer given. Merged but not installed or not released is not `done` when the user expected to use it.
-   - `in progress`: what runs now and what comes next.
+   - `in progress`: what runs now and what comes next. Work that waits or is paused is `not done`.
    - `not done`: why, and what it needs.
    - `replaced`: the later message that changed it.
    - `dropped`: the user said to leave it, whether they asked for it or you raised it. Quote their words. Report it once as dropped, then never raise it again: no question, no finding, no reminder. This never hides a gate, a review `blocker`, or an untested row. Only the user reopens it. Stop work already running on it.
