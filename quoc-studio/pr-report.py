@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate timing report for merged PRs. Read-only: one `gh api graphql` query, no writes.
+"""Gate timing report for merged PRs. Read-only: `gh api` reads, no writes.
 
 Usage: pr-report.py OWNER/REPO [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--summary]
        pr-report.py --from-json prs.json ...   (saved PR nodes instead of GitHub)
@@ -190,14 +190,18 @@ def render(rows, since, until, summary=False):
     return "\n".join(out)
 
 
-def fetch(repo, since):
-    """Every PR merged since `since`, so fixes merged after the range are seen."""
-    cmd = ["gh", "api", "graphql", "--paginate", "-f", f"query={QUERY}",
-           "-f", f"q=repo:{repo} is:pr is:merged merged:>={since}"]
-    done = subprocess.run(cmd, capture_output=True, text=True)
+def gh(args):
+    done = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
     if done.returncode:
         sys.exit(done.stderr.strip() or "gh failed")
-    decoder, text, at, prs, total = json.JSONDecoder(), done.stdout.strip(), 0, [], 0
+    return done.stdout
+
+
+def fetch(repo, since):
+    """Every PR merged since `since`, so fixes merged after the range are seen."""
+    gh([f"repos/{repo}", "--silent"])  # search answers 0 PRs for a repo that does not exist
+    out = gh(["graphql", "--paginate", "-f", f"query={QUERY}", "-f", f"q=repo:{repo} is:pr is:merged merged:>={since}"])
+    decoder, text, at, prs, total = json.JSONDecoder(), out.strip(), 0, [], 0
     while at < len(text):
         page, at = decoder.raw_decode(text, at)
         at += len(text[at:]) - len(text[at:].lstrip())

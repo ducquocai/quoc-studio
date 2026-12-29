@@ -124,10 +124,17 @@ class Cli(unittest.TestCase):
 
         with gh(pages(2, [SAMPLE[0]], [SAMPLE[1]])) as run:
             self.assertEqual([p["number"] for p in report.fetch("example/repo", dt.date(2026, 3, 1))], [1, 2])
-            self.assertEqual(run.call_args[0][0][:3], ["gh", "api", "graphql"])
+            self.assertEqual([c[0][0][:3] for c in run.call_args_list],
+                             [["gh", "api", "repos/example/repo"], ["gh", "api", "graphql"]])
             self.assertNotIn("mutation", report.QUERY)
         with gh(pages(1001, [SAMPLE[0]])), self.assertRaises(SystemExit):
             report.fetch("example/repo", dt.date(2026, 3, 1))
+
+    def test_fetch_stops_on_a_repo_that_does_not_exist(self):
+        missing = mock.Mock(returncode=1, stdout="", stderr="gh: Not Found (HTTP 404)")
+        with mock.patch.object(report.subprocess, "run", return_value=missing), self.assertRaises(SystemExit) as stop:
+            report.fetch("example/typo", dt.date(2026, 3, 1))
+        self.assertIn("Not Found", str(stop.exception))
 
 
 if __name__ == "__main__":
