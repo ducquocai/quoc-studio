@@ -20,6 +20,7 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 
 - Write short declarative sentences, and run `../unslop/SKILL.md` on the reply (it bans the long dash and the colon as a connector).
 - Lead with what changes for the user.
+- **The user asks about a bug or issue**: the lead agent answers in three short, plain bullets, also after `deep-question`. What the user sees, with their numbers if any. The cause, marked proven, inferred or not known yet. What is being done now and its state. If it is unclear which issue is meant, name the likeliest first.
 - A term or file the user has not seen gets one concrete example or a short gloss in the same sentence. A risk always gets an example: what happens with and without the fix.
 - Compare two or more things on the same points in a table with cells of a few words, and explain below it. A decision stays a block (`owner-steps.md`), never a table.
 - **A message that hands the user work** (steps to run, text to paste, a choice, an approval or a question, even a one-line reply, a merge or gate exception): read `../write-for-human/owner-steps.md` in that turn, unless already in context, and use its shape. A question never ships as a bare yes or no. Every other reply stays short: the result first, then only what the user needs, with no headings, no recap, no table of sentences. A subagent's notification is not that reply: write it again the same way. Any other report, summary, or handoff the user will read or copy follows `../write-for-human/SKILL.md` before the first draft.
