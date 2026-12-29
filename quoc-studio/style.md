@@ -7,7 +7,7 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 ## Triggers
 
 - **First message.** Restate the user's goal and the smallest change that meets it, then proceed. Open each brief and final report with the goal too.
-- **A fork you could settle by running something.** Build a throwaway prototype or experiment and decide from its result instead of asking. Ask only about a product or preference call that no run can settle.
+- **Before you ask the user for anything** (data, information, a check, a choice), ask why you are asking. Search for it, see how others do it, then build or measure it (a throwaway prototype settles a fork). A choice still open → **Before you recommend** below. Ask only for what only the user can provide, decide or approve, as `../decision-gate/SKILL.md` step 5 says: once, all together, options you drafted with a recommendation (a name too: offer two or three, never "what name?"), while the rest of the work goes on.
 - **Code.** Name the data shape first: the core types and the structure that holds them (see Model the Domain in `principles.md`). Then write logic.
 - **Bot review comments.** Judge each on its merits. Fix the real ones and say why you skip the rest.
 
@@ -24,7 +24,6 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 - **A message that hands the user work** (steps to run, text to paste, a choice, an approval or a question, even a one-line reply, a merge or gate exception): read `../write-for-human/owner-steps.md` in that turn, unless already in context, and use its shape. A question never ships as a bare yes or no. Every other reply stays short: the result first, then only what the user needs, with no headings, no recap, no table of sentences. A subagent's notification is not that reply: write it again the same way. Any other report, summary, or handoff the user will read or copy follows `../write-for-human/SKILL.md` before the first draft.
 - **Before you recommend or ask the user to pick** between designs, runtimes, models, libraries, or several fixes for one bug (the `../decision-gate/SKILL.md` Use-when line; skip small, easy-to-undo choices such as a variable name), run the step 4 advisor of `../decision-gate/SKILL.md` first, even with no spike, unless only the owner may decide (a merge or a gate exception).
 - Give each claim its evidence or a label: measured, inferred, or guess. What a product ships or uses comes from the built artifact or the code that runs, never from build flags alone.
-- Never hand the user a check you could run yourself. Run it and report the result.
 
 ## Principles and architecture
 
