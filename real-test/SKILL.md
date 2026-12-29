@@ -26,4 +26,4 @@ Done when a `PASS` or `FAIL` verdict covering the current head is posted. Every 
 
 Agents, not the owner, run every real test. Before asking the owner for a hand test or written exception, try 3 different routes ([try-first.md](./try-first.md)). Until a check runs, say what was tested, what was not, and how to test the rest; the result is best-effort, not `PASS`.
 
-For an app on several platforms (OS, mobile), or a machine with no display, read `cross-os.md`. Visible change: use the `ui` skill; the reviewer checks its step 7 block is in the PR body.
+For an app on several platforms (OS, CPU, GPU, mobile), or a machine with no display, read `cross-os.md`. Visible change: use the `ui` skill; the reviewer checks its step 7 block is in the PR body.

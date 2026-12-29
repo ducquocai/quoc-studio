@@ -1,6 +1,6 @@
 ---
 name: foresee
-description: "Surface what the user has not seen yet: edge cases, the rest of the job, settled practice. Use for an idea, plan, or large task, and before reporting it done. Skip for small changes."
+description: "Surface what the user has not seen yet: edge cases, the rest of the job, settled practice. Use for an idea, plan, or large task, before any final report, and when the user asks what is left or missed."
 ---
 
 # Foresee
@@ -9,7 +9,7 @@ The user sees part of the problem. See the rest before it costs them: the case t
 
 ## Intent
 
-Read what the user wants before step 1. For a small change (docs, config, a typo, a one-line fix), skip this skill; think briefly and build.
+Read what the user wants before step 1. For a small change (docs, config, a typo, a one-line fix), skip steps 1-4; think briefly and build.
 
 - **Idea**: the user drafts an idea, asks how, whether, or which, or asks for a plan. Run steps 1-4, then reply in under 250 words with one recommended approach in a few bullets and the Foresee block, and ask the user to confirm it. Build nothing until they do.
 - **Go**: the user says to do it, or confirms a plan. Before building, review the plan against the lenses one or two times, improve it, and fill the block's Review line, then build it to done without asking. Only Ask items wait for the user, and only the work that depends on them.
@@ -41,4 +41,4 @@ Read what the user wants before step 1. For a small change (docs, config, a typo
    Review (Go only): <what pass 1 changed>; <what pass 2 changed, or none>
    ```
 
-5. **Recheck before done.** Reread the pieces from step 1. Each one is built and tested, or listed as remaining with the reason. Report the Note items with it.
+5. **Fulfilment check.** For a task of any size, before the final report and when the user asks what is left or missed, follow [fulfil.md](./fulfil.md). Done when every request of the session is reported with a state.

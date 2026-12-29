@@ -45,3 +45,9 @@ Entries by area. Format and rules: the `session-retro` skill.
 - 2026-12-28: before a product ships or downloads anything made by others, quote the terms that allow commercial use and redistribution, for the item and what it was made from, and meet every condition they set. Unread or unclear terms mean no until the owner decides. Licence and credit text goes in the installed notices file, not the UI, unless a term requires it on screen.
   Wrong: no rule covered this, so the owner had to ask for it.
   Owner: law, ui, quoc-studio. Check: `grep -q '^## Shipped material' law/rules.md && grep -q 'Shipped material' quoc-studio/SKILL.md && grep -q 'notices file' ui/rules.md`
+
+## hand-over tests
+
+- 2026-12-29: 3 failed rounds. Right: a test the owner must run is one committed script that prints PASS or FAIL, run here from the folder the step names, with and without the protection.
+  Wrong: more prose asking agents to try the steps first. They tried a different command, wrote "tried", and handed over a check of `../outside.txt` from the wrong folder that could never fail.
+  Also: a pointer to a rule is skipped; put the core of the rule in the file every agent reads. Owner: real-test, write-for-human. Check: `grep -q 'Hand over the tests' real-test/cross-os.md`
