@@ -46,6 +46,11 @@ Entries by area. Format and rules: the `session-retro` skill.
   Wrong: no rule covered this, so the owner had to ask for it.
   Owner: law, ui, quoc-studio. Check: `grep -q '^## Shipped material' law/rules.md && grep -q 'Shipped material' quoc-studio/SKILL.md && grep -q 'notices file' ui/rules.md`
 
+## cleanup
+
+- 2026-12-29: right: before a final report, clean or list every worktree and temp folder left by every merge of the session, under `Cleanup:`.
+  Wrong: cleaned only after the last merges and reported `Not done: none`; the owner had to ask. The rule sat only in the per-merge steps, and the end-of-session check never looked for leftovers. Owner: foresee, quoc-studio. Check: `grep -q '`Cleanup:` line' foresee/fulfil.md`
+
 ## hand-over tests
 
 - 2026-12-29: 3 failed rounds. Right: a test the owner must run is one committed script that prints PASS or FAIL, run here from the folder the step names, with and without the protection.
