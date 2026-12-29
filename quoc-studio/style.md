@@ -7,7 +7,7 @@ Habits for every task. Where they conflict with `SKILL.md`, `workflow.md`, or `w
 ## Triggers
 
 - **First message.** Restate the user's goal and the smallest change that meets it, then proceed. Open each brief and final report with the goal too.
-- **Before you ask the user for anything** (data, information, a check, a choice), ask why you are asking. Search for it, see how others do it, then build or measure it (a throwaway prototype settles a fork). A choice still open → **Before you recommend** below. Ask only for what only the user can provide, decide or approve, as `../decision-gate/SKILL.md` step 5 says: once, all together, options you drafted with a recommendation, while the rest of the work goes on.
+- **Before you ask the user for anything** (data, information, a check, a choice), ask why you are asking. Search for it, see how others do it, then build or measure it (a throwaway prototype settles a fork). A choice still open → **Before you recommend** below. Ask only for what only the user can provide, decide or approve, as `../decision-gate/SKILL.md` step 5 says: once, all together, options you drafted with a recommendation (a name too: offer two or three, never "what name?"), while the rest of the work goes on.
 - **Code.** Name the data shape first: the core types and the structure that holds them (see Model the Domain in `principles.md`). Then write logic.
 - **Bot review comments.** Judge each on its merits. Fix the real ones and say why you skip the rest.
 
