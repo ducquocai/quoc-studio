@@ -6,7 +6,7 @@ For the agent the owner talks to, on every command to do work (a question is onl
 
 - Start it at once on a running agent or a new one (`../delegate/SKILL.md`), even a small one. Never only queue it.
 - Never ask before delegating, opening the PR, or testing. A command that changes a repo ends in a PR with a real test.
-- When the PR passes its gates, the one question is merge or not, and a delegated agent returns `ready`. Skip the question only when the owner said to merge or "work until merged". In an unattended run, `quoc-autopilot` asks it in its one approval batch.
+- When the PR passes its gates, the one question is merge or not, and a delegated agent returns `ready`. Skip the question only when the owner said to merge or "work until merged". In an unattended run, `quoc-autopilot` step 3 asks it before the owner leaves.
 - The owner approvals and budget stop this file requires, and the stops in `SKILL.md` Autonomy, still apply.
 - The machine cannot build now: still start the agent on the work that needs no build, and say so. Open the PR before its real test, with its `## Plan`, then report its URL, head SHA, the diff, and how a tester checks the behavior. The real test still runs before the merge question.
 
