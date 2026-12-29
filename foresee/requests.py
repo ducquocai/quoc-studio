@@ -71,12 +71,15 @@ def main(args):
     arg = args[0] if args else os.environ.get("CLAUDE_CODE_SESSION_ID") or os.environ.get("CODEX_THREAD_ID")
     if not arg or arg in ("-h", "--help"):
         sys.exit(__doc__)
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to a code page
     seen, count = set(), 0
     with open(find(arg), encoding="utf-8") as f:
         for line in f:
             try:
                 record = json.loads(line)
             except ValueError:
+                continue
+            if not isinstance(record, dict):
                 continue
             text = INJECTED.sub("", typed(record)).strip()
             command = COMMAND.search(text) if text.startswith("<command-") else None
