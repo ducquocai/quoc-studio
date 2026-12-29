@@ -54,4 +54,4 @@ Run unattended once told to work. The user leaves, or work moves between harness
 
 ## Report
 
-State `ready`, `merged`, `best-effort`, or `blocked`. For `ready` or `merged`, include PR, head review, test result; for `merged`, unfinished installation. Reports have `Not done:`, from `foresee` step 5, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
+State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:`, from `foresee` step 5, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
