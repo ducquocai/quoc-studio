@@ -21,6 +21,7 @@ For a project with more than one **target**: a platform the code already builds 
    - One file for all targets, in a language each of them already runs, such as the project's own toolchain or Python. The owner then runs the same code that ran here.
    - It builds what it needs, makes its own inputs in a fresh temp folder, uses a free port, touches nothing outside that folder and the build output, and checks absolute paths. It prints one line per check, then `PASS`, or `FAIL <what>` with a non-zero exit.
    - A protection is checked on both sides: the allowed action works, and each blocked one fails.
+   - A blocked action must target something only that protection blocks. For each target, look up what the OS already denies such a process: a Windows AppContainer cannot reach `127.0.0.1` even when the network is allowed, so its network test uses an address off the machine. In the same run, first show that the action succeeds outside the protection; if it does not, that check prints `FAIL`, never `PASS`.
    - `--without` runs the same checks with the feature or protection taken away and must print `FAIL` for each check it guards. This switch lives in the script, which starts the unprotected action itself, never in the app.
    - Before the real test, run it here both ways on the committed head and write the result in Status: `tried on <target>: PASS, FAIL without it`. Where nothing here can run a part, such as Metal: `not tried: <part, reason>`.
 
