@@ -17,6 +17,9 @@ Entries by area. Format and rules: the `session-retro` skill.
   Owner: write-for-human. Check: `grep -q '^How it is now:' write-for-human/owner-steps.md && grep -q '^  Cons:' write-for-human/owner-steps.md`
 - 2026-12-28: right: a risk shows one example with and without the fix; what a product ships is read from the built artifact or running code.
   Wrong: asked about a "sandbox" in jargon, and read build flags as the shipped feature list. Owner: quoc-studio. Check: `grep -q 'A risk always gets an example' quoc-studio/style.md`
+- 2026-12-29: a question about a bug or issue gets three short bullets (what the user sees with their numbers; the cause, proven, inferred or not known yet; the work now and its state).
+  Wrong: no shape was set for this answer, so the owner had to ask for one. Unclear which issue: pick the likeliest and name it first.
+  Owner: quoc-studio. Check: `grep -q 'asks about a bug or issue' quoc-studio/style.md`
 
 ## docs
 
