@@ -11,7 +11,7 @@
 
 ## Scale to risk
 
-Small changes (docs, typos, one-line fixes and config, both without behavior change; never skills, AGENTS.md, gate rules) skip `foresee` and `production-gaps` and use ONE fresh verifier. Its `PASS` covers later docs or wording commits; each needs a `REVIEW`. Risky changes (data deletion, access, money, migrations, secrets, external input, concurrency, release) run `production-gaps` in full; other behavior changes keep the full process. Never scaled down: task branch, PR merge, no self-grading, a fresh verifier's real run, protected user state, stops before release, deleted data, or force-push.
+Small changes (docs, typos, one-line fixes and config, both without behavior change; never skills, AGENTS.md, gate rules) skip `foresee` steps 1-4 and `production-gaps` and use ONE fresh verifier. Its `PASS` covers later docs or wording commits; each needs a `REVIEW`. Risky changes (data deletion, access, money, migrations, secrets, external input, concurrency, release) run `production-gaps` in full; other behavior changes keep the full process. Never scaled down: task branch, PR merge, no self-grading, a fresh verifier's real run, protected user state, stops before release, deleted data, or force-push.
 
 ## Plan the steps
 

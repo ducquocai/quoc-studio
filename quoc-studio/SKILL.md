@@ -13,7 +13,7 @@ Skills: `../<name>/SKILL.md`.
 
 Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
 
-- Before planning or building beyond a small change (`workflow.md`), and before calling it done → **foresee**.
+- Before building beyond a small change (`workflow.md`), before any final report, or asked what remains → **foresee**.
 - Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
 - Waiting on a long command or delegated task → **long-task**.
@@ -54,4 +54,4 @@ Run unattended once told to work. The user leaves, or work moves between harness
 
 ## Report
 
-State `merged`, `best-effort`, or `blocked`. For `merged`, include PR, head review, test result, unfinished installation. Every final report has `Not done:` approved items left, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
+State `merged`, `best-effort`, or `blocked`. For `merged`, include PR, head review, test result, unfinished installation. Every report has `Not done:`, from `foresee` step 5, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
