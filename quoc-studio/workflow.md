@@ -51,7 +51,7 @@ PRs that depend on each other form a stack: one branch is based on another, or o
 - Each stack runs at most 2 agents at once (author and verifier, or two reviewers). Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Read a skill once. Put the lines a worker needs in its kickoff; do not send workers to re-read every skill.
 - A head change that only fixes review findings resumes the same reviewer. Rerun the test only if the fix changed what the test exercised.
-- Before starting, set a token budget for the stack. At the budget, stop and ask the owner.
+- Before starting, set a token budget for the stack. At the budget, tell the owner and keep going.
 - At the end, run `./token-report.py <session file or id>` and put its table in the final report, not the PR body.
 
 ## Gate order
