@@ -8,10 +8,10 @@ Nothing the user asked for may drop silently. Run it before every final report, 
    - `in progress`: what runs now and what comes next.
    - `not done`: why, and what it needs.
    - `replaced`: the later message that changed it.
-   - `dropped`: the user said to leave it, whether they asked for it or you raised it. Quote their words. Report it once as dropped, then never raise it again: no question, no finding, no reminder. Only the user reopens it. Stop work already running on it.
+   - `dropped`: the user said to leave it, whether they asked for it or you raised it. Quote their words. Report it once as dropped, then never raise it again: no question, no finding, no reminder. This never hides a gate, a review `blocker`, or an untested row. Only the user reopens it. Stop work already running on it.
 
    Also reread the pieces from step 1 of `SKILL.md`, if it ran, and give each the same state. Done when each has one.
-3. **Close the gaps.** Do every `not done` item you may do now, then update its state. Leave only what waits on the user or an outside limit. When the user only asked what is left, answer first, then do them: a request already made needs no second go-ahead. Done when each open item names what it waits on.
+3. **Close the gaps.** Do every `not done` item you may do now, then update its state. Leave only what waits on the user or an outside limit. When the user only asked what is left, answer first, then do them: a request already made needs no second go-ahead, except an idea or plan awaiting confirmation, or a stop under Autonomy in `../quoc-studio/SKILL.md`. Done when each open item names what it waits on.
 4. **Add what the user likely missed.** Check each row, leaving out what the user dropped. Done when each has a finding or `none`.
 
    | Look for | Where |

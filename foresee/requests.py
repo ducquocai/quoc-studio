@@ -13,7 +13,13 @@ import sys
 
 HOME = os.path.expanduser("~")
 INJECTED = re.compile(r"<system-reminder[^>]*>.*?</system-reminder[^>]*>", re.S)
-NOT_TYPED = ("<", "Caveat:", "[Request interrupted", "This session is being continued", "# AGENTS.md")
+# Only known tags: a user may start a message with "<", such as "<div> is broken" or pasted text.
+NOT_TYPED = (
+    "<local-command-", "<bash-", "<task-notification", "<codex_internal_context", "<subagent_notification",
+    "<environment_context", "<user_instructions", "<skill", "<turn_aborted", "<goal_context",
+    "Caveat:", "[Request interrupted", "This session is being continued", "# AGENTS.md instructions",
+)
+COMMAND = re.compile(r"<command-name>(.*?)</command-name>.*?(?:<command-args>(.*?)</command-args>|$)", re.S)
 
 
 def find(arg):
@@ -72,8 +78,10 @@ def main(args):
                 record = json.loads(line)
             except ValueError:
                 continue
-            command = re.search(r"<command-args>(.*?)</command-args>", typed(record), re.S)
-            text = command.group(1).strip() if command else INJECTED.sub("", typed(record)).strip()
+            text = INJECTED.sub("", typed(record)).strip()
+            command = COMMAND.search(text) if text.startswith("<command-") else None
+            if command:
+                text = f"{command.group(1)} {command.group(2) or ''}".strip()
             when = str(record.get("timestamp", ""))[:16]
             if not text or text.startswith(NOT_TYPED) or (when, text) in seen:
                 continue
