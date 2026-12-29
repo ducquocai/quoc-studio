@@ -26,6 +26,8 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 - 2026-12-15: before asking the user to pick between options, run `decision-gate` (research, then a read-only advisor on the review row) and ask only if it says to. I asked a design question straight away because foresee's Ask bucket said to ask whenever a change picks a direction, and `decision-gate` was only reachable through `more-skills.md`. Owner: foresee, decision-gate. Check: `git grep -n 'decision-gate/SKILL.md. steps 1-4' foresee/SKILL.md`
 - 2026-12-16 (extends the entry above): the fix lived only in foresee, but progress replies reach a decision through `owner-steps.md` rule 5, which named only decision-gate step 5 (the form). I asked the owner to pick the scope of review nits with no advisor. Right: rule 5 runs the advisor of decision-gate step 4 first. Owner: write-for-human. Check: `git grep -n 'decision-gate/SKILL.md. step 4' write-for-human/owner-steps.md`
+- 2026-12-28 (extends the entries above): before asking for anything, data and information included, ask why; search, build or measure it, then use an advisor.
+  Wrong: during research, asked the owner for sample files and term lists that could be found or built. Earlier fixes each covered one kind of ask. Owner: quoc-studio. Check: `grep -q 'ask why you are asking' quoc-studio/style.md`
 
 ## ui
 
