@@ -19,7 +19,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 - Waiting on a long command or delegated task → **long-task**.
 - Writing or reviewing docs, PR bodies, commit messages, or any message asking the user to act → **write-for-human**.
 - A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly → **optimize-performance**; **sense-check** first. Briefs say `Use the optimize-performance skill`.
-- Handing work to another agent → **delegate**.
+- Owner command to do work → `workflow.md` Owner commands, agents in parallel. Handing work to an agent → **delegate**.
 - A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
 - Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
@@ -34,8 +34,8 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 
 - Never reload unchanged skills in context, hook or not.
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
-- Keep one model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode; the parent never switches model mid-task.
-- Prefer one pipeline agent, resumed within the `delegate` limit. The author never grades.
+- Keep one model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode.
+- Prefer one pipeline agent, resumed within the `delegate` limit.
 
 ## Lenses
 
@@ -45,7 +45,7 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 
 ## Terms
 
-- **Release**: anything other people receive, such as production, a store, or a shared installer. Ask first.
+- **Release**: anything other people receive, such as production, a store, or a shared installer.
 - **Best-effort PR**: a PR without a `PASS` real test covering its head. Merge it only as `workflow.md` allows.
 
 ## Autonomy

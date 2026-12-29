@@ -2,6 +2,11 @@
 
 Entries by area. Format and rules: the `session-retro` skill.
 
+## delegating
+
+- 2026-12-30: agents for the owner's requests run in parallel; only the step that needs a busy build slot or phone waits.
+  Wrong: paused agents and ran them one at a time because the Mac has one build slot; the owner had to order everything restarted. Owner: quoc-studio. Check: `grep -q '^## Owner commands' quoc-studio/workflow.md`
+
 ## replies
 
 - 2026-12-14: give a term the user has not seen one concrete example. Saying skills get renamed to `plugin:skill` without one made the user ask again. A note kept in another repo did not stop it, so the rule now sits in `style.md`. Owner: quoc-studio. Check: `grep -q "concrete example" quoc-studio/style.md`

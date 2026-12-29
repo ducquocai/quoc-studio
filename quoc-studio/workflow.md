@@ -1,5 +1,14 @@
 # Quoc studio workflow
 
+## Owner commands
+
+For the agent the owner talks to, on every command to do work (a question is only answered):
+
+- Start it at once on an agent (`../delegate/SKILL.md`), never only queue it. Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
+- Agents for the owner's requests run in parallel, each in its own worktree, however many there are. Do not pause, stop, or run them one at a time on your own. An agent stops only when it reaches Done (below) or the owner says stop.
+- A step that needs the owner (merge approval, release, deleted data, force-push, token budget) waits for the owner; all other work goes on.
+- A busy resource (build slot, lock, the one phone) holds only the step that uses it. That agent waits its turn there; do not hold it or others back for it.
+
 ## Run to the end
 
 - **Done** is one of four states. `ready`: the PR is open with a posted review and a `PASS` covering its head, and lacks the owner's approval (Merge approval). `merged`: the PR merged with a posted review and a `PASS` covering its head, and After merge finished, with its Cleanup done and reported. `best-effort`: the PR is open and says why no `PASS` exists. `blocked`: progress needs a release, an irreversible action, a user-only merge, or an external constraint no authorized recovery resolves.
