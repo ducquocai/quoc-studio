@@ -20,7 +20,7 @@ Nothing the user asked for may drop silently. Run it before every final report, 
    | Work merged but not released or installed | commits after the last tag, the installed version |
    | Follow-ups | Caveats of this session's PRs, the Note items, TODOs left in changed files |
    | Decisions waiting on the user | your questions that have no answer yet |
-   | Leftovers | open PRs, unmerged branches, running jobs, worktrees and temp folders of this session's merges (`../quoc-studio/workflow.md` Cleanup) |
+   | Leftovers | open PRs, unmerged branches, running jobs |
 
 5. **Report it.** Every request gets a state; how many you show depends on who asked.
    - **The user asked what is left or missed, or asks for the list**: one line per request in the user's language, open items first: the request in a few of their words, its state, the evidence or reason.
