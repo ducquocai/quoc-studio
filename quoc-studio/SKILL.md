@@ -50,8 +50,8 @@ Starting an agent → its kickoff's first line is `Read <absolute path of this f
 
 ## Autonomy
 
-Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
+Any owner command to do work → `workflow.md` Owner commands, first. Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For only an idea or plan, follow Intent in `foresee`. Install missing tools, fix environments. Stop before a release, deleted data, or a force-push to a shared branch.
 
 ## Report
 
-State `merged`, `best-effort`, or `blocked`. For `merged`, include PR, head review, test result, unfinished installation. Every final report has `Not done:` approved items left, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
+State `ready`, `merged`, `best-effort`, or `blocked`. For `ready` or `merged`, include PR, head review, test result, unfinished installation. Every final report has `Not done:` approved items left, or `none`. End with `Caveats` (`Lưu ý` in Vietnamese): anything unmeasured or unoptimized.
