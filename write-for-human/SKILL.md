@@ -12,7 +12,7 @@ Other skills own these parts.
 | Part | Skill |
 |---|---|
 | AI tells, banned words, dashes | `../unslop/SKILL.md` |
-| UI strings and word choice in Vietnamese or English | `../ui/copy.md` |
+| UI strings and word choice in any language | `../ui/copy.md` |
 | Numbers in tables, report length | the "Markdown reports" rule in the global `AGENTS.md` |
 
 ## Steps

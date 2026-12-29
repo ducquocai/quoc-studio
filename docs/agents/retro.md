@@ -32,6 +32,9 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## ui
 
 - 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, build, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and the reviewer treats a missing block as a blocker. Owner: ui, quoc-studio. Check: `grep -q 'UI gate' quoc-studio/workflow.md`
+- 2026-12-29: a feature name is a word ordinary users already say; a word the user rejects goes on the rejected list.
+  Wrong: shipped "bản chép lời" for "transcript", a translated word users do not say; the copy check let the author judge their own wording.
+  Owner: ui. Check: `grep -q '^\*\*Term check' ui/copy.md`
 
 ## fixes
 
