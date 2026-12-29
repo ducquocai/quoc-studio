@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Design, change, review, and test user interfaces so they are consistent, calm, and free of flicker. Use for any plan, change, or review of something a user sees, in a desktop app, web, mobile, or TUI.
+description: "Use for any plan, change, or review of something a user sees in a desktop app, web, mobile, or TUI, and of any product text a person reads: websites, landing and legal pages, emails."
 ---
 
 # UI
