@@ -2,7 +2,7 @@
 
 Nothing the user asked for may drop silently. Run it before every final report, and when the user asks what is left or missed, for a task of any size.
 
-1. **List every request.** Go through all the user's messages of this session, not only the last task: requests added mid-task, small asides, and questions included. Memory loses them after a compaction, so print them: `python3 <this folder>/requests.py` (Claude Code and Codex; add the session id or file if it finds none). On another harness, use its transcript or the compaction summary, and say that the list may be incomplete. A subagent lists its kickoff items and later messages instead. Split a message that holds several requests. Done when every message is in the list or holds no request.
+1. **List every request.** Go through all the user's messages and answers to your questions in this session, not only the last task: requests added mid-task, small asides, and questions included. Memory loses them after a compaction, so print them: `python3 <this folder>/requests.py` (Claude Code and Codex; add the session id or file if it finds none). On another harness, use its transcript or the compaction summary, and say that the list may be incomplete. A subagent lists its kickoff items and later messages instead. Split a message that holds several requests. Done when every message is in the list or holds no request.
 2. **Give each one a state**, checked now, never from memory.
    - `done`: with evidence, such as the merged PR, the test verdict, or the answer given. A feature is `done` only when the user can reach it: find the menu, command, or call that leads to it. Not merged, not wired, or not installed where the user expected it is `not done`, and its evidence says what is missing.
    - `in progress`: what runs now and what comes next. Work that waits or is paused is `not done`.
@@ -22,4 +22,8 @@ Nothing the user asked for may drop silently. Run it before every final report, 
    | Decisions waiting on the user | your questions that have no answer yet |
    | Leftovers | open PRs, unmerged branches, running jobs |
 
-5. **Report it.** One line per request in the user's language: the request in a few of their words, its state, the evidence or reason. Open items come first. Then the step 4 findings. A final report for a single finished request needs only `Not done: none` and the findings. What the user must do or decide follows `../write-for-human/owner-steps.md`. Done when every request in the list is in the report, or was reported as dropped before.
+5. **Report it.** Every request gets a state; how many you show depends on who asked.
+   - **The user asked what is left or missed, or asks for the list**: one line per request in the user's language, open items first: the request in a few of their words, its state, the evidence or reason.
+   - **Final report**: under `Not done:`, one line per request that is not `done`, with why, or `none`; one line per request finished or dropped since your last report; then the count, such as `Checked 71 requests: 2 open, 3 finished now, 66 reported before`. The counts add up to the list.
+
+   Then the step 4 findings. What the user must do or decide follows `../write-for-human/owner-steps.md`. Done when no request is missing from both the lines and the count.

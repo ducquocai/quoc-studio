@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print every message the user typed in one agent session, oldest first, compactions included.
+"""Print every message the user typed or answered in one agent session, oldest first, compactions included.
 
 Usage: requests.py [session id or .jsonl file]
 Without an argument it uses CLAUDE_CODE_SESSION_ID or CODEX_THREAD_ID.
@@ -16,9 +16,10 @@ INJECTED = re.compile(r"<system-reminder[^>]*>.*?</system-reminder[^>]*>", re.S)
 # Only known tags: a user may start a message with "<", such as "<div> is broken" or pasted text.
 NOT_TYPED = (
     "<local-command-", "<bash-", "<task-notification", "<codex_internal_context", "<subagent_notification",
-    "<environment_context", "<user_instructions", "<skill", "<turn_aborted", "<goal_context",
-    "Caveat:", "[Request interrupted", "This session is being continued", "# AGENTS.md instructions",
+    "<environment_context", "<user_instructions", "<skill>\n<name", "<turn_aborted", "<goal_context",
+    "Caveat: The messages below were generated", "[Request interrupted", "This session is being continued", "# AGENTS.md instructions",
 )
+REFUSED = re.compile(r"^The user doesn't want to .*?the user said:\n(.*?)(?:\n\nNote: |$)", re.S)
 COMMAND = re.compile(r"<command-name>(.*?)</command-name>.*?(?:<command-args>(.*?)</command-args>|$)", re.S)
 
 
@@ -39,10 +40,31 @@ def find(arg):
 def text_of(content):
     if isinstance(content, str):
         return content
-    parts = [b for b in content or [] if isinstance(b, dict)]
+    parts = [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
     if any(b.get("type") == "tool_result" for b in parts):
         return ""
-    return "\n".join(b["text"] if "text" in b else f"[{b.get('type')}]" for b in parts)
+    return "\n".join(b["text"] if isinstance(b.get("text"), str) else f"[{b.get('type')}]" for b in parts)
+
+
+def answered(record):
+    """What the user chose in a question form, or typed when refusing a tool call (Claude Code)."""
+    result = record.get("toolUseResult")
+    if isinstance(result, dict) and isinstance(result.get("answers"), dict):
+        notes = result.get("annotations") if isinstance(result.get("annotations"), dict) else {}
+        lines = []
+        for question, answer in result["answers"].items():
+            note = notes.get(question)
+            note = note.get("notes") if isinstance(note, dict) else None
+            lines.append(f"[question] {question}\n[answer] {answer}" + (f"\n[note] {note}" if note else ""))
+        return "\n".join(lines)
+    content = (record.get("message") or {}).get("content")
+    for block in content if isinstance(content, list) else []:
+        if isinstance(block, dict) and block.get("type") == "tool_result" and block.get("is_error"):
+            body = block.get("content")
+            said = REFUSED.search(body if isinstance(body, str) else text_of(body))
+            if said:
+                return f"[refused a tool call] {said.group(1).strip()}"
+    return ""
 
 
 def typed(record):
@@ -59,6 +81,8 @@ def typed(record):
     elif kind == "user":
         if record.get("isMeta") or record.get("isCompactSummary") or record.get("isSidechain"):
             return ""
+        if answered(record):
+            return answered(record)
         origin, content = record.get("origin"), (record.get("message") or {}).get("content")
     else:
         return ""
@@ -73,7 +97,7 @@ def main(args):
         sys.exit(__doc__)
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to a code page
     seen, count = set(), 0
-    with open(find(arg), encoding="utf-8") as f:
+    with open(find(arg), encoding="utf-8", errors="replace") as f:
         for line in f:
             try:
                 record = json.loads(line)
