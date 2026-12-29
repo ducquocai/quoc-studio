@@ -9,7 +9,7 @@ A delegated agent knows only its brief. You see only its report. Both handoffs l
 
 ## When
 
-Delegate only independent work, a side task that should not block you, or a read across many files where you need the conclusion and not the file dumps. Do a lookup or a few tool calls yourself. Once you delegate a task, do not also run it yourself.
+Always delegate an owner command (`../quoc-studio/workflow.md` Owner commands). Otherwise, delegate only independent work, a side task that should not block you, or a read across many files where you need the conclusion and not the file dumps. Do a lookup or a few tool calls yourself. Once you delegate a task, do not also run it yourself.
 
 ## Brief
 
@@ -21,8 +21,6 @@ Delegate only independent work, a side task that should not block you, or a read
 6. Name the output you want: a branch, a commit, a report, or a verdict, and its length limit. List the paths to read, and never paste file contents into the brief.
 
 Done when the brief names the done state, the report rule, the long-task rule where a long run exists, and the output.
-
-If you cannot write a clear brief, you do not understand the task well enough to delegate it.
 
 ## Fresh agent without a subagent tool
 
