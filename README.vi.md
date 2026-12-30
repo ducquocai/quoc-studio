@@ -81,7 +81,7 @@ App demo nhỏ, Sonnet 5.5, giá niêm yết, mỗi việc chạy một lần. [
 
 | Muốn | Làm |
 |---|---|
-| Tự bật ở mọi prompt | `hooks/install.sh` từ bản clone, gỡ bằng `--remove` (không áp dụng cho bản plugin) |
+| Nhắc agent dùng khi làm việc với code | `hooks/install.sh` từ bản clone, gỡ bằng `--remove` (không áp dụng cho bản plugin) |
 | Cập nhật | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` hoặc `npx skills@latest update`. App: **Check for updates** |
 
 Dựa trên [pstack](https://github.com/backnotprop/pstack) (Lauren Tan), [mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock), [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (Tobi Lutke, David Cortés; ý tưởng từ [karpathy/autoresearch](https://github.com/karpathy/autoresearch)), [show-me](https://github.com/humanlayer/skills) (Dex Horthy). MIT. [Giấy phép](THIRD-PARTY-NOTICES.md).
