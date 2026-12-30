@@ -9,7 +9,7 @@ A delegated agent knows only its brief and you see only its report, so write for
 
 ## When
 
-Delegate only when it buys something: an independent check or advice, parallel items, a stronger model, a side task that should not block you, or a many-file read where you need only the conclusion. Otherwise do it yourself, a single-change owner command included. Never also run a delegated task yourself.
+Delegate only when it buys something: an independent check or advice, parallel items, a stronger or cheaper model row, a side task that should not block you, or a many-file read where you need only the conclusion. Otherwise do it yourself, a single-change owner command included. Never also run a delegated task yourself.
 
 ## Brief
 

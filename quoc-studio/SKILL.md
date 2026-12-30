@@ -33,7 +33,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 - Never reload unchanged skills in context, hook or not.
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
-- One model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode.
+- One model and effort per role per task, except escalation, hard or routine work, the `models.md` skill exception, or a new user mode.
 - Prefer one pipeline agent, resumed within the `delegate` limit.
 
 ## Terms

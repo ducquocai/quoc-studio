@@ -4,7 +4,7 @@
 
 For the agent the owner talks to, on every command to do work (a question is only answered):
 
-- Start it at once, never only queue it. Use a subagent only when it buys something: an independent view (real test, review, grade, advisor; above all for risky work), independent items in parallel, or the hard model (`models.md`). Otherwise do the work yourself: a single change, a lookup, a few commands, a follow-up on context you hold. The fresh agent's real run and review still apply.
+- Start it at once, never only queue it. Use a subagent only when it buys something: an independent view (real test, review, grade, advisor; above all for risky work), independent items in parallel, or another model row (hard work, routine pin and packaging work; `models.md`). Otherwise do the work yourself: a single change, a lookup, a few commands, a follow-up on context you hold. The fresh agent's real run and review still apply.
 - Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
 - The owner's requests run in parallel, each agent in its own worktree, however many. Do not pause, stop or serialize them. An agent stops only when done or the owner says stop.
 - A step needing the owner (merge approval, release, deleted data, force-push) waits; other work goes on. A busy resource (build slot, lock, the one phone) holds only the step that uses it.
@@ -16,11 +16,11 @@ For the agent the owner talks to, on every command to do work (a question is onl
 - Several items: each finished item gets its own PR, taken to `merged` or `ready` as soon as its gates pass. Never pile items into one PR or hold a finished one for others. An item needing an unmerged one stacks on it; only work needing the merge waits.
 - Caps: after 3 failed attempts under unchanged conditions, a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation once, tries one different route, then `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; failure after a third round is `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
 - Loop with the harness's own (`/goal`, `--autopilot`) with a turn or cost limit.
-- Before `merged`, `gh pr view <n> --json state,headRefOid,comments`: `MERGED`, and the last `REVIEW` and last `PASS` name the head or one covered (`real-test` step 6).
+- Before `merged`, `gh pr view <n> --json state,headRefOid,comments`: `MERGED`, the latest `REVIEW` and the latest verdict, which must be `PASS`, name the head or one covered (`real-test` step 6).
 
 ## Scale to risk
 
-- **Small**: docs, typos, one-line fixes and config, both without behavior change. Never skills, `AGENTS.md`, gate rules.
+- **Small**: docs, typos, one-line fixes and config, both without behavior change. Never skills, `AGENTS.md`, gate rules. A change that is also risky is risky.
 - **Risky**: data deletion, access, money, migrations, secrets, external input, concurrency, release. Run `production-gaps` in full.
 - Other behavior changes keep the full process.
 - Never scaled down: task branch, PR merge, no self-grading, a fresh agent's real run, a fresh review, protected user state, stops before release, deleted data or force-push.
@@ -37,7 +37,7 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 
 ## Batches and spend
 
-- Related changes ready together (a stack, or sibling PRs of one task) are a batch: one author, one tester (and one grader where one is needed), one reviewer, resumed within the `delegate` limit. Every PR head is run, directly or inside a tested head that contains it, the `PASS` names each, and each PR gets its own `REVIEW`. A small change needs no separate grader. Never hold a finished PR to fill a batch.
+- Related changes ready together (a stack, or sibling PRs of one task) are a batch: one author, one tester (and one grader where one is needed), one reviewer, resumed within the `delegate` limit. Every PR head is run, directly or inside a tested head that contains it, the `PASS` names each, and each PR gets its own `REVIEW`. A combined head covers a PR only if every PR in it merges; otherwise run that head alone first. A small change needs no separate grader. Never hold a finished PR to fill a batch.
 - PRs that depend on each other (one branches from or consumes another: pin, package, schema) form a stack: read [stacks.md](./stacks.md).
 - At most 2 agents at once per batch. Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Routine pin and packaging work runs on the cheaper row (`models.md`).
@@ -84,11 +84,11 @@ Read the files, logs and docs the task names first and put their paths in the ki
 - **Merge approval.** A low-risk PR for work the owner asked for is approved by that request: merge once it passes the merge gate, then After merge. **Ask the owner first**, when in doubt or when the PR:
   - is large, risky, or touches data, money, access or a release, including a merge that triggers one;
   - changes a skill, `AGENTS.md`, `CLAUDE.md` or a gate rule;
-  - has a `gap` line or any gate exception;
+  - has a `gap` line or a gate exception, already accepted or not;
   - is work the owner did not ask for, or said to hold or only to open.
 
   A general "work until merged" approves none of these. Stop that PR at `ready` and continue independent work; when none remains, ask once for all such PRs with links, options and a recommendation (`../write-for-human/owner-steps.md`). A subagent reports the links to its parent, which asks. Approval never replaces the gate.
-- **Merge** only with that approval, `REVIEW` and `PASS` on the current head (or covered, or the untestable case), every covered platform run by the `PASS` or listed (`real-test/cross-os.md`; a row is never a `PASS`), no Plan blocker, and for a rendered file the `ui` block plus before and after screenshots from `pr-assets` (clip for a transition). No visible effect: `n/a` with the reason, checked against the diff, where any rendered file counts as visible.
+- **Merge** only with that approval, the latest `REVIEW` and the latest verdict, which must be `PASS`, on the current head (or covered, or the untestable case), every covered platform run by the `PASS` or listed (`real-test/cross-os.md`; a row is never a `PASS`), no Plan blocker, and for a rendered file the `ui` block plus before and after screenshots from `pr-assets` (clip for a transition). No visible effect: `n/a` with the reason, checked against the diff, where any rendered file counts as visible.
 
 ## After merge
 

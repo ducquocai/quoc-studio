@@ -27,6 +27,8 @@ Line one, before any heading: what this PR does and for whom. Then these `##` he
 |---|---|---|---|
 
 Retro: <the line `session-retro` gives>
+Fix rounds: <n, after the first>
+targets: <multi-target projects only>
 
 ## Plan
 <`step: ran <link>` or `step: gap <what was missed>`, per `workflow.md`>
