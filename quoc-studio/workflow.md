@@ -63,7 +63,7 @@ A fix round is one fix commit after a failed check, failed test or blocker revie
 
 ## Brief
 
-Read the files, logs and docs the task names first and put their paths in the kickoff. A design, interface or naming goes to a `hard` agent (`models.md`); a non-hard agent's proposal follows the `escalate` triggers.
+Read the files, logs and docs the task names first and put their paths in the kickoff. A design choice among real options goes to a `hard` agent (`models.md`); a non-hard agent's proposal follows the `escalate` triggers.
 - A code-writing brief quotes the file-size rule from `CLAUDE.md` or `AGENTS.md` (split a source file over 800 lines) and lists the full check commands, generated files and licence lists included.
 - Acceptance bounds carry a sign: "no more than 1% slower", never "within 1%".
 - A check over many items names the inputs per item (short, ordinary, long) and the raw outcome to record.

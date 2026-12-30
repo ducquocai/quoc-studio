@@ -5,7 +5,7 @@ Ported from poteto-mode (pstack); reads as part of quoc-studio.
 You own the design and the change. Testing and review go to fresh agents.
 
 1. Trace the affected subsystem.
-2. Name the data shape and its structure (Model the Domain in `../principles.md`). A design, interface, or naming goes to a `hard` agent (`../models.md`).
+2. Name the data shape and its structure (Model the Domain in `../principles.md`). A design choice among real options goes to a `hard` agent (`../models.md`).
 3. Write the throughput checkpoint as four todo items. Keep an item that does not apply as `n/a: <reason>`.
    - **Blocking first steps.** Gates run before fan-out.
    - **Independent workstreams.** Disjoint files or layers run in parallel.

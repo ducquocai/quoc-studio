@@ -9,7 +9,7 @@ Read from [models.md](./models.md), whose rules apply here.
 | Author (`budget` work row) | `sonnet`, medium | `gemini-4-hydrogen`, medium | `terra`, medium | `swe-2.1`, medium | `grok-4.7`, medium | `muse-spark-1.3` |
 | Tester (`cheap` work) | `haiku`, xhigh | `gemini-4-hydrogen`, medium | `luna`, xhigh | `swe-2.1`, low | `grok-4.7`, low | `muse-ember-1.0` |
 | Grader (`cheap` grade) | `sonnet`, high | `gemini-4-hydrogen`, high | `sol`, high | `swe-2.1`, high | `grok-4.7`, high | `muse-spark-1.3` |
-| Reviewer (`cheap` review) | `opus`, medium | `gemini-4-neon`, medium | `sol`, medium | `swe-2.1`, high | `grok-4.7`, high | `muse-wonder-1.0` |
+| Reviewer, risky change (`cheap` review); else the grader row | `opus`, medium | `gemini-4-neon`, medium | `sol`, medium | `swe-2.1`, high | `grok-4.7`, high | `muse-wonder-1.0` |
 
 The `xai` and `meta` order is a default until the user sets it; skip a vendor with no launch method and say so. In Codex these rows configure child agents only; use `/model <model> --reasoning=<level>` for the current chat. Honor a full custom model ID.
 
