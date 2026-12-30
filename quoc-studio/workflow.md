@@ -4,9 +4,9 @@
 
 For the agent the owner talks to, on every command to do work (a question is only answered):
 
-- Start it at once unless three agents already run; then queue it and say so. Use a subagent only when it buys something: an independent view (real test, review, grade, advisor; above all for risky work), independent items in parallel, or another model row (hard work, routine pin and packaging work; `models.md`). Otherwise do the work yourself: a single change, a lookup, a few commands, a follow-up on context you hold. The fresh agent's real run and review still apply.
+- Start it at once unless three agents are already working; then queue it and say so. Use a subagent only when it buys something: an independent view (real test, review, grade, advisor; above all for risky work), independent items in parallel, or another model row (hard work, routine pin and packaging work; `models.md`). Otherwise do the work yourself: a single change, a lookup, a few commands, a follow-up on context you hold. The fresh agent's real run and review still apply.
 - Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
-- The owner's requests run in parallel, each agent in its own worktree, at most three agents at once (subagents of subagents count); queue the rest in order and start each as one finishes, unless the owner names another number. Do not pause or stop running ones. An agent stops only when done or the owner says stop.
+- The owner's requests run in parallel, each agent in its own worktree, at most three agents at once (subagents of subagents count; an agent only waiting for its own subagent does not); queue the rest in order and start each as one finishes, unless the owner names another number. Do not pause or stop running ones. An agent stops only when done or the owner says stop.
 - A step needing the owner (merge approval, release, deleted data, force-push) waits; other work goes on. A busy resource (build slot, lock, the one phone) holds only the step that uses it.
 
 ## Run to the end
