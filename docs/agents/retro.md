@@ -37,6 +37,10 @@ Entries by area. Format and rules: the `session-retro` skill.
 - 2026-12-28 (extends the entries above): before asking for anything, data and information included, ask why; search, build or measure it, then use an advisor; ask once, with options, while work goes on.
   Wrong: during research, asked the owner for sample files and term lists that could be found or built. Earlier fixes each covered one kind of ask. Owner: quoc-studio. Check: `grep -q 'ask why you are asking' quoc-studio/style.md`
 
+## goals
+
+- 2026-12-30: right: when the owner says to add a recommendation and carry on, ask which file it lands in by reading the recommendation: a working rule goes into the skills, a project fact into the project. I wrote two draft files for one project and left the skills unchanged. Owner: quoc-studio. Check: `grep -q 'goals.md' quoc-studio/SKILL.md`
+
 ## ui
 
 - 2026-12-16: for any change a user sees, run all 7 `ui` steps (inventory, frame, rules review, build, measure, whole-UI test, report) and put the step 7 block in the PR body. I only read `ui/SKILL.md`, screenshotted by hand, and the user asked whether I had used the skill; the page-layout spacing bug only showed up by luck. `workflow.md` now has a UI gate and the reviewer treats a missing block as a blocker. Owner: ui, quoc-studio. Check: `grep -q 'UI gate' quoc-studio/workflow.md`
