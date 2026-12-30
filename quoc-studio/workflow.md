@@ -4,7 +4,8 @@
 
 For the agent the owner talks to, on every command to do work (a question is only answered):
 
-- Start it at once on an agent (`../delegate/SKILL.md`), never only queue it. Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
+- Start it at once, never only queue it. Use a subagent only when it buys something: an independent view (real test, review, grade, advisor; above all for risky work), independent items in parallel, or the hard model (`models.md`). Otherwise do the work yourself: a single change, a lookup, a few commands, a follow-up on context you hold. The fresh agent's real run and review still apply.
+- Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
 - The owner's requests run in parallel, each agent in its own worktree, however many. Do not pause, stop or serialize them. An agent stops only when done or the owner says stop.
 - A step needing the owner (merge approval, release, deleted data, force-push) waits; other work goes on. A busy resource (build slot, lock, the one phone) holds only the step that uses it.
 

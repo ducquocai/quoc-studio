@@ -2,7 +2,7 @@ Ported from poteto-mode (pstack); reads as part of quoc-studio.
 
 # Feature
 
-You own the design. Plan, review, and verify; delegate implementation.
+You own the design and the change. Testing and review go to fresh agents.
 
 1. Trace the affected subsystem.
 2. Name the data shape and its structure (Model the Domain in `../principles.md`). A design, interface, or naming goes to a `hard` agent (`../models.md`).
@@ -11,7 +11,7 @@ You own the design. Plan, review, and verify; delegate implementation.
    - **Independent workstreams.** Disjoint files or layers run in parallel.
    - **Shared mutable state.** Split the target first (Separate Before Serializing Shared State). Serialize only for a real invariant.
    - **Smallest safe decomposition.** If one worker is best, say why.
-4. Delegate the code with the `delegate` skill: file paths, the named data shape, and success criteria. Required for review separation, even for small diffs. Port a shared-primitive fix to every consumer and verify each. Commit often.
+4. Write the code yourself. Delegate only independent parts that run in parallel (`delegate`: file paths, the named data shape, success criteria). Port a shared-primitive fix to every consumer and verify each. Commit often.
 5. Verify on the matching surface with `real-test`. "Inconclusive" or the wrong surface is not a pass. Flag it.
 6. Rebase into small, ordered commits, each built and checked before the next (Sequence Verifiable Units).
 7. If the design is contested, run `decision-gate` before shipping.

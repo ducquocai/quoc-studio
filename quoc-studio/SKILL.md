@@ -11,7 +11,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 `../<name>/SKILL.md`. Read one only when its line applies.
 
-- Starting an agent, or an owner command to do work → **delegate**. The kickoff starts `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, `models.md` choices. Owner commands run agents in parallel (`workflow.md`).
+- Starting an agent → **delegate**, only when it buys something (`workflow.md` Owner commands); otherwise do the work yourself. The kickoff starts `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, `models.md` choices.
 - Before planning or building beyond a small change, before final reports, asked what remains → **foresee**.
 - Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.

@@ -5,11 +5,11 @@ description: Hand work to a subagent or a fresh headless agent and get a finishe
 
 # Delegate
 
-A delegated agent knows only its brief. You see only its report. Both handoffs lose detail, so write the brief for a peer and check the result.
+A delegated agent knows only its brief and you see only its report, so write for a peer and check the result.
 
 ## When
 
-Delegate only independent work, a side task that should not block you, or a read across many files where you need the conclusion and not the file dumps. Do a lookup or a few tool calls yourself, except an owner command. Never also run a delegated task yourself.
+Delegate only when it buys something: an independent check or advice, parallel items, a stronger model, a side task that should not block you, or a many-file read where you need only the conclusion. Otherwise do it yourself, a single-change owner command included. Never also run a delegated task yourself.
 
 ## Brief
 
@@ -22,7 +22,7 @@ Delegate only independent work, a side task that should not block you, or a read
 
 Done when the brief names the done state, the report rule, the long-task rule where a long run exists, and the output.
 
-If you cannot write a clear brief, you do not understand the task well enough to delegate it.
+No clear brief means you do not understand the task well enough to delegate it.
 
 ## Fresh agent without a subagent tool
 
