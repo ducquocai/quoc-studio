@@ -53,6 +53,7 @@ PRs that depend on each other form a stack: one branch is based on another, or o
 - A head change that only fixes review findings resumes the same reviewer. Rerun the test only if the fix changed what the test exercised.
 - Before starting, set a token budget for the stack. At the budget, tell the owner and keep going.
 - At the end, run `./token-report.py <session file or id>` and put its table in the final report, not the PR body.
+- Asked how long PRs take, how many gate rounds they need, or what escaped to a later fix: run `./pr-report.py OWNER/REPO` (read-only; `--help` has the definitions and limits).
 
 ## Gate order
 
