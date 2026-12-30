@@ -65,6 +65,8 @@ Mỗi ô là **làm · review · chấm**, kèm reasoning effort.
 | `cheap` | Haiku xhigh · Opus medium · Sonnet high | Luna xhigh · Sol medium · Sol high | Gemini 4 Hydrogen medium · Neon medium · Hydrogen high |
 | `heavy` | Opus medium · Fable xhigh · Sonnet high | Sol medium · Astra xhigh · Terra high | Gemini 4 Neon medium · Carbon high · Hydrogen high |
 
+Model review trong bảng chỉ dùng cho thay đổi rủi ro, chọn thiết kế, và lỗi còn lại sau một lần sửa hỏng. Ở `budget` và `cheap`, các review khác dùng model chấm điểm.
+
 Đổi bằng `/setup-quoc-studio cheap` hoặc `heavy`. Google chưa chạy được, tạm bỏ qua. Hãng khác và `custom`: [models.md](quoc-studio/models.md).
 
 ## Chạy thật

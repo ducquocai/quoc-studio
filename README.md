@@ -69,6 +69,8 @@ Each cell is **build · review · grade**, with reasoning effort.
 | `cheap` | Haiku xhigh · Opus medium · Sonnet high | Luna xhigh · Sol medium · Sol high | Gemini 4 Hydrogen medium · Neon medium · Hydrogen high |
 | `heavy` | Opus medium · Fable xhigh · Sonnet high | Sol medium · Astra xhigh · Terra high | Gemini 4 Neon medium · Carbon high · Hydrogen high |
 
+The review model shown is for risky changes, design choices and a bug after one failed fix. In `budget` and `cheap`, every other review uses the grade model.
+
 Switch with `/setup-quoc-studio cheap` or `heavy`. Google is skipped until a launch path is verified. Other vendors and `custom`: [models.md](quoc-studio/models.md).
 
 ## Proof

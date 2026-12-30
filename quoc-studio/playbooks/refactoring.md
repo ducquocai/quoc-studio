@@ -6,7 +6,7 @@ You own the contract. The structure changes. The behavior does not. Split out an
 
 1. **Pin the behavior.** Write a characterization test, snapshot, or equivalence harness before any structure moves. Type check and lint are not a pin.
 2. **Name the missing structure** (Model the Domain in `../principles.md`). The reshape must delete branches or invalid states, not add indirection.
-3. **Name the target shape**: the module layout, types, and call graph you would build today. A shape across a function boundary goes to a `hard` agent (`../models.md`).
+3. **Name the target shape**: the module layout, types, and call graph you would build today. A design choice among real options goes to a `hard` agent (`../models.md`).
 4. **Subtract first.** Delete dead code, one-caller wrappers, and orphan references. Ship the smallest change that reaches the target (Laziness Protocol). Revert speculative cleanup.
 5. **Move in small steps**, each keeping the pin green. Migrate every caller and delete the old API in the same wave. No shims. Check every rename in strings and prose too. Delegate mechanical edits only when they are independent and can run in parallel.
 6. **Prove behavior is unchanged** on the real artifact with `real-test`. For larger reshapes, diff old and new outputs.

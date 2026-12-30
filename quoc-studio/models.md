@@ -13,7 +13,7 @@ Roles: **work** (author, tester, research), **review** (independent and security
 | heavy | `opus`, medium | `fable`, xhigh | `fable`, xhigh | `sonnet`, high | `fable`, max |
 | custom | the user names vendor, model and effort per role | same | same | same | never invented |
 
-**Opus rule** (`budget`, `cheap`; Opus or higher costs the most). The top review row only for: the merge-gate review or security review of a **risky** change (`workflow.md` Scale to risk), a design choice among real options, and a bug after one failed fix. Every other review and advisor, review of small changes included, uses the other-review row (any vendor: its grade row). Implementation, tests, research, pin, packaging and ship work run on the work row. Where a skill says "review row", this rule picks which. In every mode but `custom`, a job that mostly waits (builds, downloads, long tests, CI) runs on the `cheap` work row, never Opus. `heavy` and `custom` rows are the user's explicit choice. No gate is skipped.
+**Opus rule** (`budget`, `cheap`; Opus or higher costs the most). The top review row only for: the merge-gate review or security review of a **risky** change (`workflow.md` Scale to risk), a design choice among real options, and a bug after one failed fix. Every other review and advisor, review of small changes included, uses the other-review row (any vendor: its grade row). Implementation, tests, research, pin, packaging and ship work run on the work row. Where a skill says "review row", this rule picks which. In every mode but `custom`, a job that mostly waits (builds, downloads, long tests, CI) runs on the `cheap` work row, never Opus (testers, verifiers and graders keep their rows). A vendor whose grade row is above its top review row uses the top row for other reviews too. `heavy` and `custom` rows are the user's explicit choice. No gate is skipped.
 
 **Vendors** in order: `anthropic` (above), `google`, `openai`, `cognition`, `xai`, `meta`. Once per task pick the first that can launch every role and keep it; a later launch failure ends that role `blocked` (no mid-task switch unless the user picks). Arena's cross-judge alone uses a second vendor (`custom`: only a named one). Another vendor, a full model ID, Codex, Pstack roles or a launch problem: read [models-vendors.md](./models-vendors.md). If no grade pair resolves on any vendor, grading is blocked.
 
@@ -33,7 +33,7 @@ The parent marks a task `hard` at kickoff and names the hard pair: the vendor's 
 | A choice `decision-gate` covers | Tests, builds, waits, fixes with a known cause |
 | | Research, file reads, a delegated `production-gaps` plan |
 | A bug diagnosis after one failed fix (load `diagnosing-bugs` if installed) | |
-| Re-checking a non-hard agent's proposal before building on it (read-only, `escalate` steps; this is the advisor call, not a second check) | |
+| Re-checking a non-hard agent's design choice among real options before building on it (read-only, `escalate` steps; this is the advisor call, not a second check). Other re-checks use the other-review row | |
 
 Only the design, interface or naming trigger of `escalate` skips a hard agent.
 
