@@ -12,7 +12,7 @@ description: Plan and review code changes with production gap discovery, referen
 `../<name>/SKILL.md`. Read one only when its line applies.
 
 - Starting an agent → **delegate**, only when it buys something (`workflow.md` Owner commands); otherwise do the work yourself. The kickoff starts `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, `models.md` choices.
-- Repo has `docs/agents/goals.md`, or the task improves a measured result → `goals.md`.
+- Repo goals or principles, a repeated owner decision, or repeated work on one measure → `goals.md`.
 - Before planning or building beyond a small change, before final reports, asked what remains → **foresee**.
 - Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
@@ -21,7 +21,7 @@ description: Plan and review code changes with production gap discovery, referen
 - Speed, latency, memory or cost, a claimed gain, a slow step or anomaly → **sense-check**, then **optimize-performance** (briefs say so).
 - A trade-off question (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
-- Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
+- Before the product ships or downloads new code, models, data, voices or media → **law**, Shipped material.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
 - Before calling a change done, or opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before a real or hand test → **fix-loop**.
