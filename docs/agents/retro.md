@@ -4,7 +4,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 ## delegating
 
-- 2026-12-30: agents for the owner's requests run in parallel; only the step that needs a busy build slot or phone waits.
+- 2026-12-30: agents for the owner's requests run in parallel; only the step that needs a busy build slot or phone waits; at most three agents work at once (owner, later the same day).
   Wrong: paused agents and ran them one at a time because the Mac has one build slot; the owner had to order everything restarted. Owner: quoc-studio. Check: `grep -q '^## Owner commands' quoc-studio/workflow.md`
 
 ## replies

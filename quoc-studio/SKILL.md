@@ -9,49 +9,42 @@ description: Plan and review code changes with production gap discovery, referen
 
 ## Skills this one calls
 
-Skills: `../<name>/SKILL.md`.
+`../<name>/SKILL.md`. Read one only when its line applies.
 
-Starting an agent → its kickoff's first line is `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, and `models.md` choices.
-
-- Before planning or building beyond a small change (`workflow.md`), before final reports, asked what remains → **foresee**.
+- Starting an agent → **delegate**, only when it buys something (`workflow.md` Owner commands); otherwise do the work yourself. The kickoff starts `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, `models.md` choices.
+- Before planning or building beyond a small change, before final reports, asked what remains → **foresee**.
 - Agent mode: `$setup-quoc-studio [budget|cheap|heavy|custom]`; the parent model stays.
 - Before planning a large or risky change (data deletion, access, money, migrations, secrets, external input, concurrency, release) → **production-gaps**, run in full, never skipped or by hand.
-- Waiting on a long command or delegated task → **long-task**.
-- Writing or reviewing docs, PR bodies, commit messages, or any message asking the user to act → **write-for-human**.
-- A speed, latency, memory, or cost task, a claimed gain, or a slow step or anomaly → **optimize-performance**; **sense-check** first. Briefs say `Use the optimize-performance skill`.
-- Owner command to do work → `workflow.md` Owner commands, agents in parallel. Handing work to an agent → **delegate**.
-- A question that needs judgement across trade-offs (design, why, should we, compare, review, plan, root cause) → **deep-question**.
+- Waiting on a long command or agent → **long-task**.
+- Writing or reviewing docs, PR bodies, commit messages, or a message asking the user to act → **write-for-human**.
+- Speed, latency, memory or cost, a claimed gain, a slow step or anomaly → **sense-check**, then **optimize-performance** (briefs say so).
+- A trade-off question (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
 - Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
 - Before calling a change done, or opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
-- Before first edit, per new mechanism, before real or hand test → **fix-loop**.
+- Before first edit, per new mechanism, before a real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
 - Task start, a user correction, 3 or more failed rounds, or before a real test → **session-retro**.
-- Choosing a library, method, runtime, model, or design, order or timing bugs, flow diagrams, an unclear request, how or why code works, catch-up, recall, blast radius, a decision log, or docs-site design → read `more-skills.md`.
+- Security (auth, permissions, input, secrets, deps, CI) → **security-check**. UI text, user reports → `../ui/copy.md`, with its Check. New or changed skill → **quoc-skill-creator**.
+- Choosing a library, method, runtime, model or design; order or timing bugs; flow diagrams; an unclear request; how or why code works; catch-up, recall, blast radius, decision log, docs site → `more-skills.md`.
 
 ## Cache
 
 - Never reload unchanged skills in context, hook or not.
 - Kickoff: fixed text first, task last, no timestamps or SHAs.
-- Keep one model and effort per role per task, except escalation, hard work, the `models.md` skill exception, or a new user mode.
+- One model and effort per role per task, except escalation, hard or routine work, the `models.md` skill exception, or a new user mode.
 - Prefer one pipeline agent, resumed within the `delegate` limit.
-
-## Lenses
-
-- Security: auth, permissions, input, secrets, deps, CI → security-check.
-- UI text, reports: `ui/copy.md`.
-- New or changed skill: quoc-skill-creator.
 
 ## Terms
 
 - **Release**: anything other people receive, such as production, a store, or a shared installer.
-- **Best-effort PR**: a PR without a `PASS` real test covering its head. Merge it only as `workflow.md` allows.
+- **Best-effort PR**: no `PASS` real test covers its head. Merge it only as `workflow.md` allows.
 
 ## Autonomy
 
-Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For an idea or plan only, follow Intent in `foresee`. Install tools, fix environments. Stop before a release, deleted data, a force-push to a shared branch, or an unapproved merge. Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
+Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For an idea or plan only, follow Intent in `foresee`. Install tools, fix environments. **Stop before a release, deleted data, a force-push to a shared branch, or an unapproved merge.** Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
 
 ## Report
 
-State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After any merge this session, `Cleanup:` (`workflow.md`) lists every merge's worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
+State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After any merge this session, `Cleanup:` (`after-merge.md`) lists every merge's worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.

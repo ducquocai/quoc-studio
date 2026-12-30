@@ -1,6 +1,6 @@
 # Prompt hook
 
-The hook adds a short reminder to each prompt (not task notifications) so the agent uses `quoc-studio`, loaded once per context. It costs a few hundred tokens per prompt, including small questions. The user asking for it is the consent; install nothing otherwise.
+The hook adds a short reminder to each prompt (not task notifications) so the agent uses `quoc-studio` for changes to repo files, releases, data deletion, PR reviews and merges, loaded once per context. It costs a few hundred tokens per prompt, including small questions. The user asking for it is the consent; install nothing otherwise.
 
 ## Claude Code and Codex
 
@@ -21,8 +21,8 @@ Before each write below, show the user the change, copy the file to `<file>.quoc
 | Step | How | Pass when |
 |---|---|---|
 | Discover | Copy the core set from `core.txt` (skills link to each other as `../<name>/SKILL.md`) to where the harness loads skills. Start a fresh session and ask it to list its skills | `quoc-studio` is listed |
-| Load | In a fresh session, ask a trivial question with no mention of Quoc | The transcript shows `quoc-studio/SKILL.md` read before the answer |
-| Hook | If it has a prompt hook, add it in the format its docs give, with the one-line text `Load quoc-studio before every task.` The `inject.sh` output is Claude and Codex format, so do not reuse it | The Load row passes without any extra instruction |
+| Load | In a fresh session, ask for a one-line code change with no mention of Quoc | The transcript shows `quoc-studio/SKILL.md` read before the change |
+| Hook | If it has a prompt hook, add it in the format its docs give, with the one-line text `Load quoc-studio before a task that changes repo files, releases, deletes data, or reviews or merges a PR.` The `inject.sh` output is Claude and Codex format, so do not reuse it | The Load row passes without any extra instruction |
 | Fallback | With no hook, add that same line to its always-loaded instruction file | The Load row passes |
 
 Run each row in a fresh session and in a temp project, so the result does not depend on earlier chats. Report one line per row: pass, fail, or not supported, with the transcript line that proves it. Never report a pass from a session that already had the skill loaded.

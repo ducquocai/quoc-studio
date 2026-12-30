@@ -22,7 +22,7 @@ dir="${dir//\\/\\\\}"; dir="${dir//\"/\\\"}"
 once="only if it is not already in context (first prompt, or after compaction)"
 fix="If this prompt says, in any language, that your last output was wrong, too long, unclear, or missing something, fix it, then apply session-retro"
 case "$harness" in
-  claude) msg="Use the quoc-studio skill for every prompt, including questions, merge or open-PR requests, and non-code tasks. Load it with the Skill tool, and read $dir/quoc-studio/style.md, $once. $fix, loaded the same way." ;;
-  codex)  msg="Follow $dir/quoc-studio/SKILL.md for every prompt, including questions, merge or open-PR requests, and non-code tasks. Read it and $dir/quoc-studio/style.md $once. $fix from $dir/session-retro/SKILL.md, read the same way." ;;
+  claude) msg="For a task that changes files in a repo, releases, or deletes data, and for a PR review, merge or open-PR request, use the quoc-studio skill. Load it with the Skill tool, and read $dir/quoc-studio/style.md, $once. $fix, loaded the same way." ;;
+  codex)  msg="For a task that changes files in a repo, releases, or deletes data, and for a PR review, merge or open-PR request, follow $dir/quoc-studio/SKILL.md. Read it and $dir/quoc-studio/style.md $once. $fix from $dir/session-retro/SKILL.md, read the same way." ;;
 esac
 printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"%s"}}' "$msg"

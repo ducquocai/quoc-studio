@@ -1,80 +1,46 @@
 # Model modes
 
-Exception, applied first: for a skill change, the tester and grader always use `cheap`, whatever mode is set. Its reviewer uses `cheap` over a `budget` or `heavy` mode, unless the user names a mode for that skill task; `custom` review choices still apply. Otherwise resolve mode in this order: the latest valid user selection in this conversation, the inherited mode in the kickoff, then `budget` when Quoc studio is active. Do not ask when no mode is specified. Keep inherited `custom` role choices; ask only for missing ones, never for the tester and grader of a skill change. Put the mode and the resolved model and effort for every role in each kickoff, so agents continue without history.
+**Skill change** (applied first): tester and grader always use `cheap`, whatever mode is set; its reviewer uses `cheap` over `budget` or `heavy` unless the user names a mode for that task; `custom` review choices still apply. Outside `custom` the mode sets only the author (`budget` work row); the other three roles use `cheap`.
 
-Exception for `deep-question`: its worker and advisor use the `budget` work and review rows in `budget` and `cheap`, and the mode's own rows in `heavy` and `custom`. This is allowed above the work row in `cheap`.
+Otherwise the mode is: the latest valid user selection here, else the kickoff's, else `budget`. Do not ask. Keep inherited `custom` choices; ask only for missing roles (never a skill change's tester or grader). Each kickoff states the mode and every role's model and effort. A mode change applies to agents started later.
 
-For a skill change, outside `custom`, each role resolves as below for the chosen vendor. The mode only sets the author; the other three roles use the `cheap` rows.
+Roles: **work** (author, tester, research), **review** (independent and security reviewers, `escalate` advisor), **grade** (`real-test` grader).
 
-| Role in a skill change | anthropic | google | openai | cognition | xai | meta |
-|---|---|---|---|---|---|---|
-| Author (`budget` work row) | `sonnet`, medium | `gemini-4-hydrogen`, medium | `terra`, medium | `swe-2.1`, medium | `grok-4.7`, medium | `muse-spark-1.3` |
-| Tester (`cheap` work) | `haiku`, xhigh | `gemini-4-hydrogen`, medium | `luna`, xhigh | `swe-2.1`, low | `grok-4.7`, low | `muse-ember-1.0` |
-| Grader (`cheap` grade) | `sonnet`, high | `gemini-4-hydrogen`, high | `sol`, high | `swe-2.1`, high | `grok-4.7`, high | `muse-spark-1.3` |
-| Reviewer (`cheap` review) | `opus`, medium | `gemini-4-neon`, medium | `sol`, medium | `swe-2.1`, high | `grok-4.7`, high | `muse-wonder-1.0` |
+| Mode | work | review (top) | review (other) | grade | escalation (work, review) |
+|---|---|---|---|---|---|
+| budget | `sonnet`, medium | `opus`, medium | `sonnet`, high | `sonnet`, high | `fable`, medium |
+| cheap | `haiku`, xhigh | `opus`, medium | `sonnet`, high | `sonnet`, high | `fable`, medium |
+| heavy | `opus`, medium | `fable`, xhigh | `fable`, xhigh | `sonnet`, high | `fable`, max |
+| custom | the user names vendor, model and effort per role | same | same | same | never invented |
 
-A mode change mid-task applies to agents started afterward; running agents keep their model. In Codex this table configures child agents only; use `/model <model> --reasoning=<level>` to change the current chat.
+**Opus rule** (`budget`, `cheap`; Opus or higher costs the most). The top review row only for: the merge-gate review or security review of a **risky** change (`workflow.md` Scale to risk) or of a change to a skill, `AGENTS.md`, `CLAUDE.md` or a gate rule, a design choice among real options, and a bug after one failed fix. Every other review and advisor, review of small changes included, uses the other-review row (any vendor: its grade row). Implementation, tests, research, pin, packaging and ship work run on the work row. Where a skill says "review row", this rule picks which. In every mode but `custom`, a job that mostly waits (builds, downloads, long tests, CI) runs on the `cheap` work row, never Opus (testers, verifiers and graders keep their rows). A vendor whose grade row is above its top review row uses the top row for other reviews too. `heavy` and `custom` rows are the user's explicit choice. No gate is skipped.
 
-Three roles. **Work**: author, tester, research, other work. **Review**: independent reviewers, security reviewers, and the `escalate` advisor. **Grade**: the grader of `real-test`, who checks a report against criteria.
+**Vendors** in order: `anthropic` (above), `google`, `openai`, `cognition`, `xai`, `meta`. Once per task pick the first that can launch every role and keep it; a later launch failure ends that role `blocked` (no mid-task switch unless the user picks). Arena's cross-judge alone uses a second vendor (`custom`: only a named one). Another vendor, a full model ID, Codex, Pstack roles or a launch problem: read [models-vendors.md](./models-vendors.md). If no grade pair resolves on any vendor, grading is blocked.
 
-**Vendors**, in priority order: `anthropic`, `google`, `openai`, `cognition`, `xai`, `meta`. Choose the vendor once per task: the first in the order that can launch every role, and keep it for all roles and agents of the task; if it later fails to launch a role, end that role `blocked` and report it, with no mid-task switch unless the user selects a new vendor or mode. Arena's cross-judge is the one exception and uses a second vendor; in `custom`, only one the user named. Skip a vendor with no launch method and say so. The order for `xai` and `meta` is a default until the user sets it.
+**Routine pin and packaging work** (version or hash bumps, packaging with no behavior change) uses the `cheap` work row in every mode but `custom`. It skips no gate.
 
-| Mode | Role | anthropic | google | openai |
-|---|---|---|---|---|
-| budget | work | `sonnet`, medium | `gemini-4-hydrogen`, medium | `terra`, medium |
-| budget | review | `opus`, medium | `gemini-4-neon`, medium | `sol`, medium |
-| cheap | work | `haiku`, xhigh | `gemini-4-hydrogen`, medium | `luna`, xhigh |
-| cheap | review | `opus`, medium | `gemini-4-neon`, medium | `sol`, medium |
-| heavy | work | `opus`, medium | `gemini-4-neon`, medium | `sol`, medium |
-| heavy | review | `fable`, xhigh | `gemini-4-carbon`, high | `astra`, xhigh |
-| budget, heavy | grade | `sonnet`, high | `gemini-4-hydrogen`, high | `terra`, high |
-| cheap | grade | `sonnet`, high | `gemini-4-hydrogen`, high | `sol`, high |
-| custom | each | the user names vendor, model and effort per role | same | same |
+Claude Code `Agent` takes `model` and `effort`; verify the resolved model (`claude -p --model <full-id> --effort <level>` for a full ID). `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. Never use a stronger model than the work row (except Hard work, `deep-question`, escalation), nor, for a reviewer, a weaker tier than the review row that applies.
 
-| Mode | Role | cognition | xai | meta |
-|---|---|---|---|---|
-| budget | work | `swe-2.1`, medium | `grok-4.7`, medium | `muse-spark-1.3` |
-| budget, cheap | review | `swe-2.1`, high | `grok-4.7`, high | `muse-wonder-1.0` |
-| cheap | work | `swe-2.1`, low | `grok-4.7`, low | `muse-ember-1.0` |
-| heavy | work | `swe-2.1`, high | `grok-4.7`, high | `muse-wonder-1.0` |
-| heavy | review | `swe-2.1`, max | `grok-4.7`, xhigh | `muse-wonder-1.0` |
-| any | grade | `swe-2.1`, high | `grok-4.7`, high | `muse-spark-1.3` |
-
-`cognition` and `xai` have one model, so only effort changes; outside the merge gate, prefer another vendor for an independent review. `meta` sets no effort.
-
-If no grade pair resolves on any vendor, report grading blocked.
+`deep-question`: worker and advisor use the `budget` work row and the review row the Opus rule picks in `budget` and `cheap`, the mode's own in `heavy` and `custom`, even above the `cheap` work row.
 
 ## Hard work
 
-Judgment work runs on the **hard pair**, so the stronger model runs only where it pays. The parent marks a task `hard` at kickoff and puts the pair in it; a work agent never upgrades itself. Hard pair: the chosen vendor's budget review row (for example `opus` medium) in `budget` and `cheap`; in `heavy` the work row already is that pair; in `custom`, the user's review pair, never invented.
+The parent marks a task `hard` at kickoff and names the hard pair: the vendor's `budget` top review row (`opus` medium) in `budget` and `cheap`, the work row in `heavy`, the user's review pair in `custom`. A work agent never upgrades itself. Applies to skill changes too; grade is unchanged.
 
 | Hard work | Stays on the work row |
 |---|---|
-| A design, interface, or naming | Edits that follow an agreed design |
-| A choice among options that `decision-gate` covers | Tests, builds, and fixes with a known cause |
-| A `production-gaps` plan, when delegated | Research and file reads |
+| A design choice among real options (interface and naming included) | Edits that follow an agreed design |
+| A choice `decision-gate` covers | Tests, builds, waits, fixes with a known cause |
+| | Research, file reads, a delegated `production-gaps` plan |
 | A bug diagnosis after one failed fix (load `diagnosing-bugs` if installed) | |
-| Re-checking a non-hard agent's proposal before you build on it (read-only, following the `escalate` steps) | |
+| Re-checking a non-hard agent's design choice among real options before building on it (read-only, `escalate` steps; this is the advisor call, not a second check). Other re-checks use the other-review row | |
 
-This is an exception to the never-stronger rule below, and applies in a skill change too. Grading keeps its own row. Only the design, interface, or naming trigger of `escalate` skips a hard agent; its other triggers still apply. Re-checking a non-hard proposal on the hard pair is that trigger's advisor call, not a second check.
+Only the design, interface or naming trigger of `escalate` skips a hard agent.
 
 ## Escalation
 
-Applies to **work** and **review** only; **grade** stays fixed. After 3 unsuccessful attempts at the same task, run the next attempt on the pair below, by resuming the agent on it when the harness allows and the `delegate` resume limit permits, otherwise a new agent with the original brief, a short summary, and log paths. This is the model-level step of the 3-attempt cap in `workflow.md`. If it fails too, or the pair equals the failed stage's model and effort, try the one different route in `workflow.md` and report escalation unavailable. The merge-gate reviewer never escalates; if its resolved pair cannot launch, the merge is blocked. In `custom`, never invent an escalation model.
-
-| Mode | anthropic | google | openai |
-|---|---|---|---|
-| budget, cheap | `fable`, medium | `gemini-4-carbon`, medium | `astra`, medium |
-| heavy | `fable`, max | `gemini-4-carbon`, high | `astra`, max |
-
-For `cognition`, `xai`, and `meta` in any mode, and `google` in `heavy`, there is no stronger pair than the heavy review row; if the failed stage already used it, follow the rule above (one different route, then report escalation unavailable).
+Work and review only. After 3 failed attempts at one task, the next runs on the escalation pair, resuming when the harness and `delegate` limit allow, else a new agent with the brief, a short summary and log paths (the model step of the `workflow.md` 3-attempt cap). If it fails too, or the pair equals the failed one, take the one different route, then report escalation unavailable. The merge-gate reviewer never escalates; if its pair cannot launch, the merge is blocked.
 
 ## Custom
 
-Honor the user's exact model and effort per role, except the tester and grader of a skill change, which use `cheap`. Report unavailable choices instead of substituting. The merge-gate reviewer uses the user's exact review pair; if it cannot launch, do not merge. Honor a full custom model ID. If no launch method supports a custom choice, report that role blocked.
-
-## Pstack and launching
-
-Pstack roles: map `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `swarm workers` to **work**; `arena cross-judge pool` and `interrogate reviewers` to **review**; a real-test grader to **grade**. Under Quoc studio this mapping overrides the Pstack settings file; keep each panel's seat count. Arena's cross-judge needs a verified parent vendor and a different verified candidate vendor, the next one in the order that can launch; otherwise skip it and say why.
-
-Under Quoc studio these rows govern every started agent. A fresh Claude Code `Agent` takes `model` (alias) and `effort`; a same-family alias can inherit the parent's version, so verify the resolved model, or use a full ID via `claude -p --model <full-id> --effort <level>`. `CLAUDE_CODE_EFFORT_LEVEL` overrides effort; if it conflicts, launch a separate CLI with it unset. openai (Codex): `codex exec -m <model> -c model_reasoning_effort=<level>`, or `spawn_agent` with `fork_turns: "none"`; list slugs with `jq -r '.models[].slug' ~/.codex/models_cache.json`. google: Gemini 4 Neon runs in Antigravity, not Gemini CLI (per Google's docs); no launch command is verified here, so skip google until one resolves. cognition: Devin CLI or Desktop, no standalone API. xai and meta: the vendor's own CLI or API. Slugs and launch methods for `google`, `cognition`, `xai`, and `meta` are unverified web results (aistudio.google.com/docs/models, docs.windsurf.com/windsurf/models, docs.grok.com/developers/grok-4-7, promptfoo.dev/docs/providers/meta); verify each before the first launch. Never use a stronger model than the work row (except Hard work, `deep-question`, and the escalation step above), nor, for a reviewer, a weaker tier than the review row.
+Honor the user's exact model and effort per role (not a skill change's tester and grader). Report an unavailable or unlaunchable choice; never substitute. The merge-gate reviewer uses the exact review pair; if it cannot launch, do not merge.
