@@ -11,7 +11,7 @@ description: Prove a change works by running the artifact the user actually runs
 
 ## Steps
 
-1. Write the acceptance checks. When the request has none, use the stated outcome. A check must be able to fail: run it and see it fail on the baseline, or show its input. No assertions or items: never `PASS`.
+1. Write the acceptance checks. When the request has none, use the stated outcome. A check must be able to fail: run it and see it fail on the baseline, or show its input is not empty. No assertions or items: never `PASS`.
 2. A fresh agent that did not write the change runs the real test. For a small change (`workflow.md`), one fresh verifier runs the artifact and judges it against the checks, skipping step 4; its verdict follows step 5. A risky change (`workflow.md` Scale to risk) or a larger one always uses a tester plus a second fresh grader, never one verifier. Use `delegate`; the author never tests or grades. Without it, best-effort.
    A single verifier uses the grade role in `../quoc-studio/models.md`.
    The repo keeps special steps to drive its product (app, device, login) as a committed script or skill, without credentials.
