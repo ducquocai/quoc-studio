@@ -10,7 +10,7 @@ Two short files in the repo let an agent decide without asking and see early tha
 
 ## Write
 
-When the files are missing and work returns to one measure (accuracy, speed, size, cost), or the owner repeats a decision, offer drafts in the final report; a request to double or halve a measure drafts them at once. Draft from what the owner has said and what was measured. Never invent a pass line: mark yours `proposed`. Leave private remarks, names and data out; the repo may be public. The owner approves the files.
+When the files are missing and work returns to one measure (accuracy, speed, size, cost), or the owner repeats a decision, offer drafts in the final report; a request for a numeric target drafts them at once. Draft from what the owner has said and what was measured. Never invent a pass line: mark yours `proposed`. Leave private remarks, names and data out; the repo may be public. The owner approves the files.
 
 - **Goals**, half a page: what matters, in order; per measure its value today, pass line and who set it; what must not get worse; what is not a goal.
 - **Design principles**, at most 10 lines: one lasting decision each, and which wins when two clash.

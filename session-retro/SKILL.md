@@ -13,7 +13,7 @@ If the file exists, `grep '^## ' docs/agents/retro.md`, then print only the matc
 
 ## Record
 
-Run when one of these happens. Otherwise drop any entry whose check failed at lookup, commit that before the real test, report `Retro: none, <n> dropped` the way the last line says, and stop.
+Run on either: Otherwise drop any entry whose check failed at lookup, commit that before the real test, report `Retro: none, <n> dropped` the way the last line says, and stop.
 
 - **Correction.** The user says your output was wrong, too long, unclear, or missing something, or calls this skill. Fix the user's problem first, then record.
 - **Failed rounds.** One problem took 3 or more failed review or fix rounds.
@@ -23,7 +23,7 @@ Run when one of these happens. Otherwise drop any entry whose check failed at lo
 
 | Cause | Fix |
 |---|---|
-| A rule exists and was skipped | Sharpen its trigger or its pointer. Again: a failing check (3a) |
+| A rule exists and was skipped | Sharpen its trigger or its pointer. Skipped again: a failing script or hook (3a) |
 | A rule exists but is vague or wrong | Edit the rule |
 | No rule, and a skill owns the area | Add one line to that skill |
 | No skill owns the area | A new skill |

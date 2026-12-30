@@ -11,7 +11,7 @@ description: Prove a change works by running the artifact the user actually runs
 
 ## Steps
 
-1. Write the acceptance checks. When the request has none, use the stated outcome. A check must be able to fail: it fails on the baseline, or its input is shown not empty. An empty check never gives `PASS`.
+1. Write the acceptance checks. When the request has none, use the stated outcome. A check must be able to fail: run it and see it fail on the baseline, or show its input. No assertions or items: never `PASS`.
 2. A fresh agent that did not write the change runs the real test. For a small change (`workflow.md`), one fresh verifier runs the artifact and judges it against the checks, skipping step 4; its verdict follows step 5. A risky change (`workflow.md` Scale to risk) or a larger one always uses a tester plus a second fresh grader, never one verifier. Use `delegate`; the author never tests or grades. Without it, best-effort.
    A single verifier uses the grade role in `../quoc-studio/models.md`.
    The repo keeps special steps to drive its product (app, device, login) as a committed script or skill, without credentials.
@@ -21,10 +21,10 @@ description: Prove a change works by running the artifact the user actually runs
 5. The grader's verdict starts with `PASS <tested head SHA>` or `FAIL <tested head SHA>`, then the evidence: commands, output, logs, and a screenshot for UI changes. The SHA is the committed head built; uncommitted is `FAIL`. A UI change's `PASS` must say it opened the PR's screenshots, plus the clip for a transition (`ui/testing.md` Evidence), and they match; none is `FAIL`. Post it unedited.
 6. A verdict covers the SHA it names, plus later commits that only address review findings without changing behavior the test exercised (the new `REVIEW` says so), or only edit rows in `docs/agents/untested-platforms.md`. Any other commit needs a rerun, by giving the tester and grader the delta under the `delegate` resume limit and rerunning only the checks it touches.
 
-Done when a `PASS` or `FAIL` verdict covering the current head is posted. Every change, even one line, gets one.
+Done when a `PASS` or `FAIL` covering the current head is posted. Every change gets one.
 
 ## When no real test can run
 
-Agents run every real test. Before asking the owner for a hand test or written exception, try 3 different routes ([try-first.md](./try-first.md)). Until a check runs, say what was tested, what was not, and how to test the rest; the result is best-effort, not `PASS`.
+Agents run real tests. Before asking the owner for a hand test or written exception, try 3 different routes ([try-first.md](./try-first.md)). Until a check runs, say what was tested, what was not, and how to test the rest; the result is best-effort, not `PASS`.
 
 For an app on several platforms (OS, CPU, GPU, mobile), or a machine with no display, read `cross-os.md`. Visible change: use the `ui` skill; the reviewer checks its step 7 block is in the PR body.
