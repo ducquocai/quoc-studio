@@ -13,13 +13,14 @@ If the file exists, `grep '^## ' docs/agents/retro.md`, then print only the matc
 
 ## Record
 
-Run when one of these happens. Otherwise drop any entry whose check failed at lookup, commit that before the real test, report `Retro: none, <n> dropped` the way the last line says, and stop.
+Run on these. Else drop entries whose check failed at lookup, commit, report `Retro: none, <n> dropped` as the last line says, and stop.
 
 - **Correction.** The user says your output was wrong, too long, unclear, or missing something, or calls this skill. Fix the user's problem first, then record.
 - **Failed rounds.** One problem took 3 or more failed review or fix rounds.
+- **Repeated procedure.** You worked out by trial, or redid by hand, how to run, debug or deploy: follow `scripts.md`.
 
-1. **Capture** from your own context, never whole session logs. For a correction: what you did, what the user said, what they wanted. For failed rounds: each attempt, its result, why it failed. Done when cause and fix are one line each.
-2. **Find the owner.** Grep the skills folder for the area, then pick one row. Done when one row is named with its skill:
+1. **Capture** from your context, never session logs. For a correction: what you did, what the user said, what they wanted. For failed rounds: each attempt, its result, why it failed. Done: cause and fix, one line each.
+2. **Find the owner.** Grep the skills folder for the area, pick one row, name it with its skill:
 
 | Cause | Fix |
 |---|---|
@@ -30,7 +31,7 @@ Run when one of these happens. Otherwise drop any entry whose check failed at lo
 | A tool or environment cause | Structural fix (3a) |
 | One-off taste | No change. Ask the user |
 
-3. **Pick the cheapest durable fix**, first that applies. (a) Structural: a small change to code, script, or config in scope so it cannot recur. A change of behavior the user did not ask for goes through `escalate`. (b) A rule or skill from the table, shipped by `quoc-skill-creator`. Propose the patch to the user first when they corrected you. (c) An entry in `retro.md`. Done when one fix is chosen and, for a correction, the user has replied.
+3. **Pick the cheapest durable fix**, first that applies. (a) Structural: a small change to code, script, or config in scope so it cannot recur. A change of behavior the user did not ask for goes through `escalate`. (b) A rule or skill from the table, shipped by `quoc-skill-creator`. Propose the patch to the user first when they corrected you. (c) An entry in `retro.md`. Done: one fix chosen; for a correction, the user replied.
 4. **Write the entry** for every correction, whatever the fix, and for failed rounds when the fix is (c). The area is a lowercase tool or kind of task. Reuse a matching heading and extend a matching entry. An entry is at most 5 lines: date, the right way, the wrong way and why it fails (for a correction, what you did and what the user wanted), the owner skill, and a read-only check command. Keep at most 8 per area, deleting the oldest. Create the file with `# Retro` if it is missing.
 5. **Check recurrence.** If the owner skill has an entry dated before today and under 14 days old, the last fix did not work. Say so and open `../escalate/SKILL.md` with the question why the last fix failed. Done when escalate has answered.
 6. **Prune** every entry you opened: delete it when its check fails or its cause is fixed structurally. Done when none is stale.

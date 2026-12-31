@@ -21,12 +21,12 @@ description: Plan and review code changes with production gap discovery, referen
 - Speed, latency, memory or cost, a claimed gain, a slow step or anomaly → **sense-check**, then **optimize-performance** (briefs say so).
 - A trade-off question (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - A change to something that runs, before merge → **probe-issue**.
-- Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
+- Before shipping or downloading new code, models, data, voices, fonts or media → **law**, Shipped material.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
 - Before calling a change done, or opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before a real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
-- Task start, a user correction, 3 or more failed rounds, or before a real test → **session-retro**.
+- Task start, a user correction, 3 failed rounds, a real test, or run/debug/deploy steps worked out → **session-retro**.
 - Security (auth, permissions, input, secrets, deps, CI) → **security-check**. UI text, user reports → `../ui/copy.md`, with its Check. New or changed skill → **quoc-skill-creator**.
 - Choosing a library, method, runtime, model or design; order or timing bugs; flow diagrams; an unclear request; how or why code works; catch-up, recall, blast radius, decision log, docs site → `more-skills.md`.
 
