@@ -26,7 +26,7 @@ description: Plan and review code changes with production gap discovery, referen
 - Before calling a change done, or opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before a real or hand test → **fix-loop**.
 - A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
-- Task start, user correction, 3 failed rounds, real test, run/debug/deploy steps worked out → **session-retro**.
+- Task start, user correction, 3 failed rounds, before real test, run/debug/deploy steps worked out → **session-retro**.
 - Security (auth, permissions, input, secrets, deps, CI) → **security-check**. UI text, user reports → `../ui/copy.md`, with its Check. New or changed skill → **quoc-skill-creator**.
 - Choosing a library, method, runtime, model or design; order or timing bugs; flow diagrams; an unclear request; how or why code works; catch-up, recall, blast radius, decision log, docs site → `more-skills.md`.
 
