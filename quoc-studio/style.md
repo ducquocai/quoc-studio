@@ -18,6 +18,7 @@ No is an acceptable answer. Decline, push back, or say "this doesn't earn its pl
 
 ## Writing the reply
 
+- Every reply, chat included, reads as a native writer of the user's language would write it: follow `../ui/copy.md` "Every language" and that language's own section, if any.
 - Short declarative sentences. No long dash, no colon as a connector, no filler or praise openers. For documents and longer prose run `../unslop/SKILL.md`.
 - Lead with what changes for the user. Result first, then only what the user needs, with no headings or recap.
 - **The user asks about a bug or issue**: the lead agent answers in three plain bullets, also after `deep-question`: what the user sees, with their numbers; the cause, marked proven, inferred or not known yet; what is being done now. If unclear which issue, name the likeliest first.

@@ -12,12 +12,12 @@ Other skills own these parts.
 | Part | Skill |
 |---|---|
 | AI tells, banned words, dashes | `../unslop/SKILL.md` |
-| UI strings and word choice in any language | `../ui/copy.md` |
+| UI strings, word choice, and natural phrasing in any language | `../ui/copy.md` |
 | Numbers in tables, report length | the "Markdown reports" rule in the global `AGENTS.md` |
 
 ## Steps
 
-1. **Fix the reader.** Make a private note, never part of the reply: who reads it, what they do next (decide, act, forward, copy into a tool), where it lands, and the language. Chat replies use the user's language. Reports, markdown files, and other documents default to English unless the user asks for another language. For Vietnamese, follow `../ui/copy.md`. Done when it names an action.
+1. **Fix the reader.** Make a private note, never part of the reply: who reads it, what they do next (decide, act, forward, copy into a tool), where it lands, and the language. Chat replies use the user's language. Reports, markdown files, and other documents default to English unless the user asks for another language. In every language, chat included, follow `../ui/copy.md` "Every language" and that language's own section, if any. Done when it names an action.
 2. **Lead with the point.** State what changed for the reader, or the answer, in the first one or two sentences. Done when someone who stops after those sentences knows the result and the next action.
 3. **Cut to the size.** Pick the row in Kinds. Keep only what the reader needs to act. Leave out method and history until asked. Done when the text fits its row and every sentence changes a decision or an action.
 4. **Make it concrete.** Report paths and commands follow the report rule. Done when none of these remain:
