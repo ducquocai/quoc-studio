@@ -14,6 +14,7 @@ For the agent the owner talks to, on every command to do work (a question is onl
 - **Done** is one of: `ready` (PR open, posted review, `PASS` covering its head, lacks Merge approval); `merged` (merged with both, After merge and Cleanup done and reported); `best-effort` (PR open and says why no `PASS` exists); `blocked` (needs a release, irreversible action, user-only merge, or an external constraint no authorized recovery resolves).
 - Never end a turn before done, except when a `foresee` Idea awaits confirmation. A subagent report, green test or open PR is only an input.
 - Several items: each finished item gets its own PR, taken to `merged` or `ready` as soon as its gates pass. Never pile items into one PR or hold a finished one for others. An item needing an unmerged one stacks on it; only work needing the merge waits.
+- Task start: the owner works from several sessions and machines, so fast-forward the main worktree ([after-merge.md](./after-merge.md) step 1; on any refusal leave it) and branch from `origin/main`.
 - Caps: after 3 failed attempts under unchanged conditions, a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation once, tries one different route, then `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; failure after a third round is `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
 - Loop with the harness's own (`/goal`, `--autopilot`) with a turn or cost limit.
 - Before `merged`, `gh pr view <n> --json state,headRefOid,comments`: `MERGED`, the latest `REVIEW` and the latest verdict, which must be `PASS`, name the head or one covered (`real-test` step 6).
@@ -43,7 +44,7 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 - Routine pin and packaging work runs on the cheaper row (`models.md`).
 - Put the lines a worker needs in its kickoff, not orders to re-read every skill. Agents return short reports and file paths.
 - A head change that only fixes findings resumes the same reviewer; rerun the test only if the fix changed what it exercised.
-- Set a token budget first; at the budget, tell the owner and keep going. At the end, run `./token-report.py <session>` and put its table in the final report, not the PR.
+- Cost is USD, not tokens. Set a USD budget first; at the budget, tell the owner and keep going. At the end, run `./token-report.py <session>` and put its USD-by-model table in the final report, not the PR.
 - Asked how long PRs take, gate rounds or escaped fixes: `./pr-report.py OWNER/REPO`.
 
 ## Gate order
