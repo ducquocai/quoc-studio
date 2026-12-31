@@ -144,10 +144,10 @@ def label(path):
         return base[-36:][:8] + "..."
     try:
         with open(path[: -len(".jsonl")] + ".meta.json", encoding="utf-8") as fh:
-            desc = str(json.load(fh).get("description", ""))
+            desc = str(json.load(fh).get("description") or "")
     except (OSError, ValueError, AttributeError):
         desc = ""
-    return f"{base[:14]} {desc.replace('|', '/')}".rstrip()
+    return f"{base[:14]} {' '.join(desc.replace('|', '/').split())}".rstrip()
 
 
 def main(args):

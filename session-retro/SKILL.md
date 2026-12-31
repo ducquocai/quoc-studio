@@ -1,6 +1,6 @@
 ---
 name: session-retro
-description: "Use when the user, in any language, corrects you, calls it, or asks to cut session cost, after 3 failed review or fix rounds, at task start, before a real test, and after working out run or deploy steps."
+description: "Use when the user, in any language, corrects you, calls it, or asks about session cost, after 3 failed review or fix rounds, at task start, before a real test, and after working out run or deploy steps."
 ---
 
 # Session retro

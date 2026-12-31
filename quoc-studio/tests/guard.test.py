@@ -119,10 +119,10 @@ class Usd(unittest.TestCase):
             os.mkdir(os.path.join(d, "s", "subagents"))
             write(os.path.join(d, "s", "subagents", "agent-1.jsonl"), [assistant(mid="3", usage={"output_tokens": 5})])
             with open(os.path.join(d, "s", "subagents", "agent-1.meta.json"), "w") as f:
-                f.write('{"description": "Review a|b"}')
+                f.write('{"description": "Review a|b\\nc"}')
             out = subprocess.run([sys.executable, os.path.join(ROOT, "quoc-studio/token-report.py"), log],
                                  capture_output=True, text=True, check=True).stdout
-        self.assertIn("| agent-1 Review a/b |", out)
+        self.assertIn("| agent-1 Review a/b c |", out)
         self.assertIn("| claude-opus-5-6 | 13.00 | 0.20 | 4.00 | 20.00 | 37.20 |", out)
         self.assertIn("Not priced, left out of USD: mystery", out)
 
