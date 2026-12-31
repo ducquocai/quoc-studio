@@ -81,9 +81,8 @@ Read the files, logs and docs the task names first and put their paths in the ki
 - **Review gate**: a non-author reviewer (resumed counts) on the `models.md` review model posts `REVIEW <head SHA> <model>`. Fix every blocker; nits go under Caveats. No matching review blocks the merge; only the user can approve an exception, in writing on the PR.
 - **Test gate**: a `PASS` real test covering the head is required and no one can waive it, not the user and not a request to merge. Only when the test cannot run at all (`real-test/cross-os.md` tier 3) and the 3 routes in [try-first.md](../real-test/try-first.md) failed may the user approve in writing on the PR, which then says what was not tested. Never for a runnable real test.
 - A request to merge starts the gate and is that PR's approval; merge once the head has `PASS` and `REVIEW`. A request to open a PR still needs `real-test` first. If the gate cannot pass, report `best-effort` or `blocked`; never merge to satisfy a request.
-- **Merge approval.** A low-risk PR for work the owner asked for is approved by that request: merge once it passes the merge gate, then After merge. **Ask the owner first**, when in doubt or when the PR:
+- **Merge approval.** A low-risk PR for work the owner asked for is approved by that request: merge once it passes the merge gate, then After merge. This includes changes to skills, `AGENTS.md`, `CLAUDE.md` and gate rules, and a rule fix after the owner's correction. **Ask the owner first**, when in doubt or when the PR:
   - is large, risky, or touches data, money, access or a release, including a merge that triggers one;
-  - changes a skill, `AGENTS.md`, `CLAUDE.md` or a gate rule;
   - has a `gap` line or a gate exception, already accepted or not;
   - is work the owner did not ask for, or said to hold or only to open.
 
