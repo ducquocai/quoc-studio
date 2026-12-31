@@ -4,7 +4,9 @@
 PreToolUse Agent: a call with no model is denied (it inherits the lead's). Opus, Fable or a fork
   needs a brief line "Top row: <reason>" (quoc-studio/models.md, Opus rule).
 PreToolUse SendMessage: resuming a finished subagent past the delegate resume limit is denied.
-Stop: a repo merged with `gh pr merge` in this session must have the merge on its local default branch.
+Stop: after `gh pr merge` in this session, the local default branch of that repo must hold a commit at least
+  as new as the merge. Local only, no network. Each merge is reported once; scan progress is kept in
+  <session>/guard-stop.json so a turn reads only new transcript lines.
 
 QUOC_GUARD=off turns it off. Any error inside the guard lets the call through.
 """
@@ -14,16 +16,15 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime
 
 TOP_ROW = re.compile(r"^Top row: (risky review|rule review|design choice|failed fix|hard|escalation|heavy|custom)\b", re.M)
 MAX_CONTEXT = 200_000
 
 
-def records(path, needle=""):
+def records(path):
     with open(path, encoding="utf-8") as f:
         for line in f:
-            if needle not in line:  # skip the JSON parse of lines that cannot matter
-                continue
             try:
                 yield json.loads(line)
             except ValueError:
@@ -42,7 +43,7 @@ def check_agent(data):
     model = str(args.get("model") or "")
     fork = args.get("subagent_type") == "fork"
     if not model and not fork:
-        return "Pass model and effort explicitly (quoc-studio/models.md): an omitted model inherits yours."
+        return "Pass model explicitly (and effort, quoc-studio/models.md): an omitted model inherits yours."
     if (fork or re.search("opus|fable|mythos", model)) and not TOP_ROW.search(args.get("prompt", "")):
         return (
             "Opus rule (quoc-studio/models.md): routine work, finishing, rebase, PR text and waits run on the work row. "
@@ -74,7 +75,7 @@ def check_send(data):
             context = size or context
             finished = m.get("stop_reason") == "end_turn"
         elif r.get("type") == "user":
-            if finished and (r.get("origin") or {}).get("kind") == "coordinator":
+            if finished and (r.get("origin") or {}).get("kind") in ("coordinator", "peer"):
                 resumes += 1
             finished = False
     if not finished:  # still running: a course correction, not a resume
@@ -108,31 +109,44 @@ def origin_slug(folder):
     return slug(git(folder, "remote", "get-url", "origin")) or slug(git(folder, "config", "remote.origin.url"))
 
 
-def merges(transcript):
-    """Repo slugs named by `gh pr merge` commands, and every folder the session worked in."""
-    slugs, folders, here = set(), set(), []
-    files = [transcript] + glob.glob(glob.escape(subagent_dir(transcript)) + "/**/*.jsonl", recursive=True)
-    for path in files:
-        for r in records(path, '"Bash"'):
-            if r.get("type") != "assistant":
+def scan(path, state):
+    """Add the folders and `gh pr merge` calls found in the lines not read before."""
+    offset = state["offsets"].get(path, 0)
+    calls = {}  # tool use id -> (slugs, cwd, time) of a merge command
+    with open(path, "rb") as f:
+        f.seek(offset)
+        for line in f:
+            if not line.endswith(b"\n"):  # still being written: read it next time
+                break
+            offset += len(line)
+            if b'"Bash"' not in line and not (calls and b'"tool_result"' in line):
                 continue
-            for c in r.get("message", {}).get("content", []):
-                if not isinstance(c, dict) or c.get("name") != "Bash":
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            content = r.get("message", {}).get("content")
+            for c in content if isinstance(content, list) else []:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("type") == "tool_result" and c.get("is_error"):
+                    calls.pop(c.get("tool_use_id"), None)  # the command failed: nothing was merged
+                if c.get("name") != "Bash":
                     continue
                 cmd = c.get("input", {}).get("command", "")
-                folders.add(r.get("cwd") or "")
-                folders.update(re.findall(r"(?:\bcd|\bgit -C)\s+[\"']?(/[^\s\"';&|)]+|~/[^\s\"';&|)]+)", cmd))
-                if not re.search(r"^[^#\n]*\bgh pr merge\b", cmd, re.M):
-                    continue
-                named = re.findall(r"(?:(?:-R|--repo)[ =]|\bR=|github\.com/)[\"']?([\w.-]+/[\w.-]+)", cmd)
-                slugs.update(n.lower() for n in named)
-                if not named:
-                    here.append(r.get("cwd") or "")
-    for folder in here:
-        found = origin_slug(folder)
-        if found:
-            slugs.add(found)
-    return slugs, {os.path.expanduser(f) for f in folders if f}
+                cwd = r.get("cwd") or ""
+                state["folders"][cwd] = 1
+                for found in re.findall(r"(?:\bcd|\bgit -C)\s+[\"']?(/[^\s\"';&|)]+|~/[^\s\"';&|)]+)", cmd):
+                    state["folders"][found] = 1
+                if re.search(r"^[^#\n]*\bgh pr merge\b", cmd, re.M):
+                    named = re.findall(r"(?:(?:-R|--repo)[ =]|\bR=|github\.com/)[\"']?([\w.-]+/[\w.-]+)", cmd)
+                    when = datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00")).timestamp()
+                    calls[c.get("id")] = (named, cwd, when)
+    state["offsets"][path] = offset
+    for named, cwd, when in calls.values():
+        here = [] if named else [origin_slug(cwd)]
+        for name in [n.lower() for n in named] + [h for h in here if h]:
+            state["merges"][name] = max(when, state["merges"].get(name, 0))
 
 
 def checkout(folder):
@@ -144,38 +158,50 @@ def checkout(folder):
     return None
 
 
-def behind(folder):
-    """A finding when the default branch of this checkout lacks what origin has."""
-    head = git(folder, "ls-remote", "--symref", "origin", "HEAD")
-    m = re.search(r"ref: refs/heads/(\S+)\s+HEAD\n(\w+)", head or "")
-    if not m:
-        return None
-    branch, sha = m.groups()
-    if git(folder, "merge-base", "--is-ancestor", sha, f"refs/heads/{branch}") is not None:
-        return None
-    where = None
+def behind(folder, merged_at):
+    """A finding when the default branch of this checkout is older than the merge."""
+    head = git(folder, "symbolic-ref", "refs/remotes/origin/HEAD") or ""
+    names = [head.rsplit("/", 1)[-1]] if head else ["main", "master"]
     for block in (git(folder, "worktree", "list", "--porcelain") or "").split("\n\n"):
-        if f"branch refs/heads/{branch}" in block.splitlines():
-            where = block.splitlines()[0].split(" ", 1)[1]
-    if not where:  # not checked out (a detached submodule or pinned clone): no main worktree to update
-        return None
-    return f"{where}: local {branch} lacks origin {sha[:9]}"
+        lines = block.splitlines()
+        for branch in names:
+            if f"branch refs/heads/{branch}" not in lines:
+                continue
+            tip = git(folder, "log", "-1", "--format=%ct", f"refs/heads/{branch}")
+            # A GitHub merge commit is dated at the merge; 120 s covers clock skew.
+            if tip and int(tip) < merged_at - 120:
+                return f"{lines[0].split(' ', 1)[1]}: local {branch} has nothing as new as the merge"
+    return None  # not checked out (a detached submodule or pinned clone), or current
 
 
 def check_stop(data):
     if data.get("stop_hook_active"):
         return None
     transcript = data["transcript_path"]
-    files = [transcript] + glob.glob(glob.escape(subagent_dir(transcript)) + "/**/*.jsonl", recursive=True)
-    if not any("gh pr merge" in open(p, encoding="utf-8").read() for p in files):
-        return None
-    slugs, folders = merges(transcript)
-    repos = {}
-    for folder in sorted({c for c in map(checkout, folders) if c}):
-        common = git(folder, "rev-parse", "--path-format=absolute", "--git-common-dir")
-        if common and origin_slug(folder) in slugs:
-            repos.setdefault(common, folder)
-    found = [f for f in map(behind, repos.values()) if f]
+    store = os.path.join(transcript[: -len(".jsonl")], "guard-stop.json")
+    state = {"offsets": {}, "folders": {}, "merges": {}, "done": {}}
+    if os.path.exists(store):
+        with open(store, encoding="utf-8") as f:
+            state = json.load(f)
+    for path in [transcript] + glob.glob(glob.escape(subagent_dir(transcript)) + "/**/*.jsonl", recursive=True):
+        scan(path, state)
+    pending = {n: t for n, t in state["merges"].items() if t > state["done"].get(n, 0)}
+    found = []
+    if pending:
+        seen = set()
+        folders = map(os.path.expanduser, filter(None, state["folders"]))
+        for folder in sorted({c for c in map(checkout, folders) if c}):
+            name = origin_slug(folder)
+            common = name in pending and git(folder, "rev-parse", "--path-format=absolute", "--git-common-dir")
+            if not common or common in seen:
+                continue
+            seen.add(common)
+            found.append(behind(folder, pending[name]))
+        state["done"].update(pending)
+    os.makedirs(os.path.dirname(store), exist_ok=True)
+    with open(store, "w", encoding="utf-8") as f:
+        json.dump(state, f)
+    found = [f for f in found if f]
     if not found:
         return None
     return (

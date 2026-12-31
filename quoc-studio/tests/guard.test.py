@@ -5,7 +5,9 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -16,10 +18,11 @@ def write(path, records):
         f.writelines(json.dumps(r) + "\n" for r in records)
 
 
-def assistant(stop="end_turn", tokens=1000, content=(), cwd="", mid=None, model="claude-opus-5-6", usage=None):
+def assistant(stop="end_turn", tokens=1000, content=(), cwd="", mid=None, model="claude-opus-5-6", usage=None, when=None):
     u = usage or {"cache_read_input_tokens": tokens}
     m = {"stop_reason": stop, "usage": u, "content": list(content), "model": model, "id": mid}
-    return {"type": "assistant", "cwd": cwd, "message": m}
+    stamp = datetime.fromtimestamp(when or time.time(), timezone.utc).isoformat()
+    return {"type": "assistant", "cwd": cwd, "timestamp": stamp, "message": m}
 
 
 RESUME = {"type": "user", "origin": {"kind": "coordinator"}, "message": {"content": "go on"}}
@@ -68,29 +71,35 @@ class Guard(unittest.TestCase):
         # A running agent takes a course correction at any size.
         self.assertIsNone(self.send([assistant("tool_use", 250_000)]))
 
-    def test_merge_without_pull_blocks_stop(self):
-        def g(*args, cwd=self.tmp.name):
-            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=cwd, check=True, capture_output=True)
+    def test_merge_without_pull_blocks_stop_once(self):
+        old = dict(os.environ, GIT_COMMITTER_DATE="2020-01-01T00:00:00Z")
 
-        remote, local, other = (os.path.join(self.tmp.name, n) for n in ("remote.git", "local", "other"))
-        g("init", "-q", "--bare", "-b", "trunk", remote)
-        for clone in (other, local):
-            g("clone", "-q", remote, clone)
-            if clone == other:
-                g("commit", "-q", "--allow-empty", "-m", "1", cwd=other)
-                g("push", "-q", "origin", "HEAD:trunk", cwd=other)
-        # The origin URL names a GitHub repo and git rewrites it to the local bare one.
-        g("remote", "set-url", "origin", "https://github.com/o/r.git", cwd=local)
-        g("config", f"url.{remote}.insteadOf", "https://github.com/o/r.git", cwd=local)
-        cmd = {"type": "tool_use", "name": "Bash", "input": {"command": f"cd {local} && gh pr merge 1 -R o/r"}}
-        write(self.log, [assistant(content=[cmd], cwd=self.tmp.name)])
+        def g(*args, cwd=self.tmp.name, env=None):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=cwd, env=env,
+                           check=True, capture_output=True)
+
+        local = os.path.join(self.tmp.name, "local")
+        g("init", "-q", "-b", "trunk", local)
+        g("commit", "-q", "--allow-empty", "-m", "1", cwd=local, env=old)
+        g("remote", "add", "origin", "https://github.com/o/r.git", cwd=local)
+        g("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/trunk", cwd=local)
+
+        def merge(tool_id, failed=False, when=None):
+            cmd = {"type": "tool_use", "name": "Bash", "id": tool_id,
+                   "input": {"command": f"cd {local} && gh pr merge 1 -R o/r"}}
+            result = {"type": "tool_result", "tool_use_id": tool_id, "is_error": failed}
+            with open(self.log, "a") as f:
+                f.write(json.dumps(assistant(content=[cmd], cwd=self.tmp.name, when=when)) + "\n")
+                f.write(json.dumps({"type": "user", "message": {"content": [result]}}) + "\n")
+
         data = {"hook_event_name": "Stop", "transcript_path": self.log}
+        merge("failed", failed=True)
         self.assertIsNone(run(data))
-        g("commit", "-q", "--allow-empty", "-m", "2", cwd=other)
-        g("push", "-q", "origin", "HEAD:trunk", cwd=other)
+        merge("ok")
         self.assertIn(local, run(data)["reason"])
-        self.assertIsNone(run(dict(data, stop_hook_active=True)))
-        g("pull", "-q", "--ff-only", cwd=local)
+        self.assertIsNone(run(data))  # reported once
+        g("commit", "-q", "--allow-empty", "-m", "2", cwd=local)  # as a pull would
+        merge("again")
         self.assertIsNone(run(data))
 
 

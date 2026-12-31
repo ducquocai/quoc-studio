@@ -8,7 +8,7 @@ A bare session id is looked up under ~/.claude/projects and ~/.codex/sessions.
 Reads Codex rollouts (token_usage_record) and Claude Code transcripts (message.usage).
 Prints one row per file and model: calls, cached input, new input, output, USD,
 then USD per model split by cause (cache write, cache read, uncached input, output).
-USD is API list price from PRICES below, not a bill. A model with no price shows "?" and is left out of USD totals.
+USD is API list price from PRICES below, not a bill. A model with no price shows "?" and is left out of USD totals. Fast mode is priced at the standard rate.
 Claude records are deduplicated by message id. A Claude subagent file counts as its own row.
 """
 import glob
