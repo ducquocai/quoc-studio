@@ -7,7 +7,7 @@ Make the main worktree identical to upstream `main` (except re-applied pins). Do
 3. Save the changes with `git stash push -u -m <unique-tag>` (never the bare form, `--autostash`, or `rebase.autoStash`: the stash stack is shared). Merge, then `git stash apply <sha>`, finding the sha with `git stash list --format='%gd %H %gs'`. On success, drop the entry by re-finding its tag.
 4. If the apply conflicts, upstream wins: `git reset --hard origin/main`, keep the stash entry, and report its tag and the stash `<sha>`, and any untracked files left behind (report them, do not delete). If a version pin file (such as a lock file) was in the `git diff --stat`, name the tool versions the reset downgrades and restore those pins with `git checkout <sha> -- <file>`.
 
-Report the local `main` SHA in the final report.
+Report the local `main` SHA in the final report. In Claude Code, `../hooks/guard.py` blocks the end of a turn while a repo merged this session is behind.
 
 Then confirm the installed skill or config path holds the change.
 

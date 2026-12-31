@@ -88,6 +88,7 @@ One run each on a small demo app, Sonnet 5.5, list prices. [Prompts and answers]
 | Want | Do |
 |---|---|
 | Remind the agent to use it on code tasks | `hooks/install.sh` from a clone, undo with `--remove` (not for plugin installs) |
+| Stop costly slips in Claude Code (late agent resumes, unexplained Opus agents, a merged `main` left behind) | Add `python3 <clone>/hooks/guard.py` as a `PreToolUse` hook (matcher `Agent\|SendMessage`) and a `Stop` hook |
 | Update | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` or `npx skills@latest update`. App: **Check for updates** |
 
 Built on [pstack](https://github.com/backnotprop/pstack) (Lauren Tan), [mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock), [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (Tobi Lutke, David Cortés; inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch)), [show-me](https://github.com/humanlayer/skills) (Dex Horthy). MIT. [Licenses](THIRD-PARTY-NOTICES.md).

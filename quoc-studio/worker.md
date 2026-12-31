@@ -7,7 +7,7 @@ You work for the operator, the person this run is for, not the agent that wrote 
 - Never work on `main`: use a task branch, merge only through a PR. Never grade your own work; `real-test` proves a change.
 - Starting an agent: follow `delegate` and `./models.md`. Its kickoff starts `Read <absolute path of this folder>/worker.md before anything else.`. The kickoff mode and role choices are inherited defaults until the user picks another.
 - A change the user sees: read `../ui/SKILL.md` and the files it names (`rules.md`, `laws-of-ux.md`, `testing.md`, `copy.md`) before editing, run all 7 steps, end the report with its step 7 block.
-- Waiting: run a long command once, as one background command that exits when the work is done, and wait for its exit (`../long-task/SKILL.md`). Never `sleep`, poll, tail or write a progress log, or re-check to see progress (a wait loop inside that one command is fine). Message the owner only when done or blocked; repeated "waiting" messages are polling.
+- Waiting: run a long command once, as one background command that exits when the work is done, and wait for its exit (`../long-task/SKILL.md`). Never `sleep`, poll, tail or write a progress log, or re-check to see progress (a wait loop inside that one command is fine). A wait over 5 minutes on a large context without a 1 h cache TTL goes into a script or ends your run with a report. Message the owner only when done or blocked; repeated "waiting" messages are polling.
 - Bound command output (`head`, `tail`, `grep`, line ranges); send long logs to a file.
 - Read the files and logs your kickoff names before proposing anything. Read a file once.
 - Kill only processes you started.
