@@ -5,7 +5,7 @@ description: Use when the user asks which skills get used, which ones users corr
 
 # Quoc self-improve
 
-Find where skills fail from what users corrected, and fix the cause once. Output: a table of skills, corrections, themes, and proposed fixes, then the fixes the user confirms. Done when each theme has a fix or a reason to leave it.
+Find where skills fail from what users corrected, and fix the cause once. Output: a table of skills, corrections, themes, and proposed fixes, then the fixes. Done when each theme has a fix or a reason to leave it.
 
 Never read transcripts into context. Reading sessions costs tens of thousands of tokens each. `skill_usage.py` reads them outside the model and prints about 2,000 tokens.
 
@@ -14,7 +14,7 @@ Never read transcripts into context. Reading sessions costs tens of thousands of
 1. **Run it.** `python3 -I <this folder>/skill_usage.py --days 7 --corrections`. Use `--days 30` to confirm an unused skill, and `--json` for another tool. Done when the table is printed. A repeat run reads only new files, so it takes about a second.
 2. **Pick candidates.** A candidate is a skill with 2 or more corrections that share a theme, or a skill unused over 30 days. A theme that repeats is evidence that a rule is missing or skipped. Done when the candidate list is written.
 3. **Look across skills.** One theme under 2 or more skills (for example `path` under unslop, technical-writing, and recall) means a shared rule is missing. Fix it once in the framework that owns the work, such as `../write-for-human/SKILL.md`, or in a check, not in each skill. Done when every shared theme names one owner.
-4. **Classify and propose.** For each candidate use the owner table in `../session-retro/SKILL.md`: rule skipped, rule vague, no rule, no skill, tool cause, or one-off taste. Done when each row has a proposed patch. Send the table to the user and wait. Edit nothing before they confirm.
+4. **Classify and propose.** For each candidate use the owner table in `../session-retro/SKILL.md`: rule skipped, rule vague, no rule, no skill, tool cause, or one-off taste. Done when each row has a proposed patch. If the user asked to improve skills, go on to step 5. For a usage or audit question, send the table and wait.
 5. **Ship.** Edit through `../quoc-skill-creator/SKILL.md`. Done when its gate passes.
 6. **Verify later.** Re-run after 7 days. A theme that persists means the fix failed, so ask `../escalate/SKILL.md` why. Done when the theme count fell or escalate has answered.
 
