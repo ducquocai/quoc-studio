@@ -86,13 +86,16 @@ class Guard(unittest.TestCase):
 
         def merge(tool_id, failed=False, when=None):
             cmd = {"type": "tool_use", "name": "Bash", "id": tool_id,
-                   "input": {"command": f"cd {local} && gh pr merge 1 -R o/r"}}
+                   "input": {"command": f"cd {local} && gh pr merge 1 -R o/r.git"}}
             result = {"type": "tool_result", "tool_use_id": tool_id, "is_error": failed}
             with open(self.log, "a") as f:
                 f.write(json.dumps(assistant(content=[cmd], cwd=self.tmp.name, when=when)) + "\n")
                 f.write(json.dumps({"type": "user", "message": {"content": [result]}}) + "\n")
 
         data = {"hook_event_name": "Stop", "transcript_path": self.log}
+        with open(self.log, "a") as f:  # a copy of an old call, with no timestamp
+            f.write(json.dumps({"type": "api-request-blob", "message": {"content": [
+                {"type": "tool_use", "name": "Bash", "id": "b", "input": {"command": "gh pr merge 1"}}]}}) + "\n")
         merge("failed", failed=True)
         self.assertIsNone(run(data))
         merge("ok")

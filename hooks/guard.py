@@ -125,6 +125,8 @@ def scan(path, state):
                 r = json.loads(line)
             except ValueError:
                 continue
+            if r.get("type") not in ("assistant", "user"):  # other records repeat old calls
+                continue
             content = r.get("message", {}).get("content")
             for c in content if isinstance(content, list) else []:
                 if not isinstance(c, dict):
@@ -138,14 +140,15 @@ def scan(path, state):
                 state["folders"][cwd] = 1
                 for found in re.findall(r"(?:\bcd|\bgit -C)\s+[\"']?(/[^\s\"';&|)]+|~/[^\s\"';&|)]+)", cmd):
                     state["folders"][found] = 1
-                if re.search(r"^[^#\n]*\bgh pr merge\b", cmd, re.M):
+                # --auto only queues the merge.
+                if re.search(r"^[^#\n]*\bgh pr merge\b(?![^\n;&|]*--auto\b)", cmd, re.M) and r.get("timestamp"):
                     named = re.findall(r"(?:(?:-R|--repo)[ =]|\bR=|github\.com/)[\"']?([\w.-]+/[\w.-]+)", cmd)
                     when = datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00")).timestamp()
                     calls[c.get("id")] = (named, cwd, when)
     state["offsets"][path] = offset
     for named, cwd, when in calls.values():
         here = [] if named else [origin_slug(cwd)]
-        for name in [n.lower() for n in named] + [h for h in here if h]:
+        for name in [n.lower().removesuffix(".git").rstrip(".") for n in named] + [h for h in here if h]:
             state["merges"][name] = max(when, state["merges"].get(name, 0))
 
 
