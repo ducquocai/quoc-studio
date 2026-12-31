@@ -140,7 +140,14 @@ def codex_children(path):
 
 def label(path):
     base = os.path.basename(path).replace(".jsonl", "")
-    return base[-36:][:8] + "..." if base.startswith("rollout") else base[:14]
+    if base.startswith("rollout"):
+        return base[-36:][:8] + "..."
+    try:
+        with open(path[: -len(".jsonl")] + ".meta.json", encoding="utf-8") as fh:
+            desc = str(json.load(fh).get("description", ""))
+    except (OSError, ValueError, AttributeError):
+        desc = ""
+    return f"{base[:14]} {desc.replace('|', '/')}".rstrip()
 
 
 def main(args):

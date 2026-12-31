@@ -1,6 +1,6 @@
 ---
 name: session-retro
-description: "Use when the user, in any language, corrects you or calls it, after 3 failed review or fix rounds, at task start to look up fixes, before a real test, and after working out run or deploy steps."
+description: "Use when the user, in any language, corrects you, calls it, or asks to cut session cost, after 3 failed review or fix rounds, at task start, before a real test, and after working out run or deploy steps."
 ---
 
 # Session retro
@@ -10,6 +10,8 @@ Make a mistake or hard-won fix free for fresh sessions. Notes live in the repo's
 ## Look up (start of a task)
 
 If the file exists, `grep '^## ' docs/agents/retro.md`, then print only the matching section with `awk -v a='<area>' '/^## /{p=($0=="## "a)} p' docs/agents/retro.md`. No match means read nothing more. Look up again on the first environment error and after every context compaction. Run an entry's check only if it is read-only, and when it fails, drop the entry during Record.
+
+Asked what a session cost or how to spend less: follow `cost.md`, then stop.
 
 ## Record
 
