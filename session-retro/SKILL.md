@@ -5,7 +5,7 @@ description: Use when the user, in any language, corrects you (wrong, too long, 
 
 # Session retro
 
-Turn a mistake or a hard-won fix into something the next fresh session gets for free. Notes live in the repo's `docs/agents/retro.md`, committed with the PR.
+Turn a mistake or hard-won fix into something fresh sessions get free. Notes live in the repo's `docs/agents/retro.md`, committed with the PR.
 
 ## Look up (start of a task)
 
@@ -13,17 +13,17 @@ If the file exists, `grep '^## ' docs/agents/retro.md`, then print only the matc
 
 ## Record
 
-Run when one of these happens. Otherwise drop any entry whose check failed at lookup, commit that deletion before the real test, report `Retro: none, <n> dropped` the way the last line says, and stop.
+Run when one of these happens. Otherwise drop any entry whose check failed at lookup, commit that before the real test, report `Retro: none, <n> dropped` the way the last line says, and stop.
 
 - **Correction.** The user says your output was wrong, too long, unclear, or missing something, or calls this skill. Fix the user's problem first, then record.
 - **Failed rounds.** One problem took 3 or more failed review or fix rounds.
 
-1. **Capture** from your own context, never whole session logs. For a correction: what you did, what the user said, what they wanted. For failed rounds: each attempt, its result, why it failed. Done when the cause and the working way are one line each.
+1. **Capture** from your own context, never whole session logs. For a correction: what you did, what the user said, what they wanted. For failed rounds: each attempt, its result, why it failed. Done when cause and fix are one line each.
 2. **Find the owner.** Grep the skills folder for the area, then pick one row. Done when one row is named with its skill:
 
 | Cause | Fix |
 |---|---|
-| A rule exists and was skipped | Sharpen its trigger or its pointer |
+| A rule exists and was skipped | Sharpen its trigger or its pointer. Skipped again: a failing script or hook (3a) |
 | A rule exists but is vague or wrong | Edit the rule |
 | No rule, and a skill owns the area | Add one line to that skill |
 | No skill owns the area | A new skill |
