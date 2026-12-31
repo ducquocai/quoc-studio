@@ -1,9 +1,13 @@
 # Copy
 
-Use for UI text or a report in any language; Vietnamese adds its own section. It builds on the global "plain technical language" rule in `AGENTS.md` and does not repeat it. It covers word choice and tone only; length and structure follow `AGENTS.md` and, when quoc-studio is active, `../quoc-studio/worker.md`.
+Use for UI text, a report, or a chat reply in any language; Vietnamese adds its own section. It builds on the global "plain technical language" rule in `AGENTS.md` and does not repeat it. It covers word choice and tone only; length and structure follow `AGENTS.md` and, when quoc-studio is active, `../quoc-studio/worker.md`.
 
 ## Every language
 
+- Compose in the reader's language from the facts, as a native writer would say it to this reader. A sentence that reads as translated, in word order or idiom, gets rewritten.
+- Pick that language's natural form of address and politeness level, and keep it.
+- Name a button, field, page, or document exactly as the reader's screen or paper shows it, even when it is in another language than the reply.
+- Keep the terms people in that field say in English; say the rest in their own everyday words. A law or process term uses the official name, with a short gloss the first time.
 - Prefer simple, everyday words. Use a harder word only when it is really needed or it is the exact technical term. This is a preference, not a banned-word list.
 - Write plain but not dumbed down. Keep the voice with concrete examples, varied sentence rhythm, and precision. Do not flatten the text into curt or robotic lines.
 - Never replace a precise term with a long paraphrase.
