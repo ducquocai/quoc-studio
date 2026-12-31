@@ -4,9 +4,9 @@ Use for UI text, a report, or a chat reply in any language; Vietnamese adds its 
 
 ## Every language
 
-- Compose in the reader's language from the facts, as a native writer would say it to this reader. Before sending, reread each sentence as that native reader: rewrite any phrase nobody would say aloud, in verb choice, word order, or idiom. Carry over every fact and add none.
+- Compose in the reader's language from the facts, as a native writer would say it to this reader. Before sending, reread each sentence as that native reader: rewrite any phrase nobody would say aloud, in verb choice, word order, or idiom. Rewriting changes no fact and adds none.
 - Pick that language's natural form of address and politeness level, and keep it.
-- Name a button, field, page, or document exactly as the reader's screen or paper shows it, even when it is in another language than the reply.
+- Name a button, field, page, or document exactly as the reader's screen or paper shows it, even when it is in another language than the reply. A name in another language gets a short gloss in the reply's language the first time.
 - Keep a term in English when people in that field say it that way (UI names follow the feature-name rule below); say the rest in their own everyday words. A law or process term uses the official name, with a short gloss the first time.
 - Prefer simple, everyday words. Use a harder word only when it is really needed or it is the exact technical term. This is a preference, not a banned-word list.
 - Write plain but not dumbed down. Keep the voice with concrete examples, varied sentence rhythm, and precision. Do not flatten the text into curt or robotic lines.
