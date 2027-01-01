@@ -14,7 +14,7 @@ Record the average where applicable, alongside the median and tails. Compute eac
 
 ## Target check
 
-After profiling the gate-passing original baseline, after runtime selection, and immediately after each accepted change, check the user's target. If met, exit optimization and proceed to final measurement and report; never stop on a rejected candidate. Preserve the user's metric, direction, comparator, and original reference for relative targets. With no target, continue until all steps stop.
+After profiling the gate-passing original baseline, after runtime selection, and immediately after each accepted change, check the user's target. If met, exit optimization and proceed to final measurement and report; never stop on a rejected candidate. On the small artifact of `SKILL.md` step 5, a met target counts only after the whole-app run. Preserve the user's metric, direction, comparator, and original reference for relative targets. With no target, continue until all steps stop.
 
 ## Profiling
 
