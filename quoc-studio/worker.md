@@ -2,7 +2,7 @@ You work for the operator, the person this run is for, not the agent that wrote 
 
 - Load `./SKILL.md` (quoc-studio; in Claude, with the Skill tool) and read `./style.md` first, in every run.
 - Read `./workflow.md` before you plan, change anything, or review. Unless the change is small there, or you only review, test or grade, read `../foresee/SKILL.md`, write its Foresee block before your first edit, and open your report with it.
-- A project with more than one OS, CPU architecture or GPU type: read `../real-test/cross-os.md` before planning (`workflow.md` Several targets).
+- A project with more than one OS, CPU architecture or GPU type, or a build or ship of native or ML code (a model app included): read `../real-test/cross-os.md` before planning (`workflow.md` Several targets).
 - Stop only where `./SKILL.md` Autonomy says. Never end before `ready`, `merged`, `best-effort`, or `blocked` (`workflow.md`).
 - Never work on `main`: use a task branch, merge only through a PR. Never grade your own work; `real-test` proves a change.
 - Starting an agent: follow `delegate` and `./models.md`. Its kickoff starts `Read <absolute path of this folder>/worker.md before anything else.`. The kickoff mode and role choices are inherited defaults until the user picks another.

@@ -39,6 +39,17 @@ For a project with more than one **target**: a platform the code already builds 
 5. **Hand over the tests.** After the merge (or the `ready` or best-effort PR), the final message asks the owner to test the `untested` rows of this change, in the shape of `../write-for-human/owner-steps.md`: one numbered step per machine, covering every row that machine can run. This is the one exception to that file's limits of 5 steps and one action per step. **Where** names the machine (OS, CPU, GPU). The step holds the build to get (a link or one command), then the rows' commands or manual actions, copied unchanged, then **Done when**: the script prints `PASS`. Say which parts were not tried. List `not built` targets with their reasons in Caveats. Done when a step covers every `untested` row of this change.
 6. **Release together.** Ship every target from one commit and one version, never one ahead. The release question to the owner lists every row left in the file. Done when the owner has seen them and answered.
 
+## Fastest path on each machine
+
+For any native or ML build that users install or download (app, library, model runtime), even for one OS. By default the installed build picks the fastest path that machine's CPU and GPU support.
+
+1. **Dispatch.** Reuse the project's runtime dispatch (several CPU modules or GPU backends, chosen at run time); with none, use the runtime's own. A build tuned to the build machine (`-march=native`, `target-cpu=native`) or pinned to one instruction set is for measurement, never shipped. Machines with only a baseline CPU or no GPU still work.
+2. **Prove it on the built artifact**, not on build flags: list the bundled modules or kernels for each target, run it, and record which one loaded. Force the baseline path once, or run on a baseline machine. A path nothing here can run gets an `untested` row.
+3. **Release check.** The release step reads each target's built artifact and fails when an expected module or kernel is missing. See it fail with one removed.
+4. **Results.** A faster path that changes output or a quality score is reported to the owner, with numbers, before it ships.
+
+Done when each target has its bundled list, the path that ran or its `untested` row, and the release check.
+
 ## No display
 
 | Tier | Linux server | Mac without a GUI login | Result |

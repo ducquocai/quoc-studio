@@ -77,3 +77,8 @@ Entries by area. Format and rules: the `session-retro` skill.
 ## performance
 
 - 2027-01-01: in a speed loop, iterate on the smallest thing that shows the change (kernel bit check, small program, one module) and record its build time first; its results are provisional until one whole-app build at the end passes the comparison. Looping on whole-app builds turns the work into hours. Owner: `optimize-performance` step 5. Check: `grep -q 'smallest thing that shows the change' optimize-performance/SKILL.md`.
+
+## shipping
+
+- 2027-01-01: right: a native or ML build users install picks the fastest path each machine supports through the project's runtime dispatch, proven on the built artifact with a release check.
+  Wrong: agents shipped without the dispatch the project already had; the rule sat only in speed and project notes, which a build or release task did not load. Owner: quoc-studio, real-test. Check: `grep -q 'Fastest path on each machine' real-test/cross-os.md`
