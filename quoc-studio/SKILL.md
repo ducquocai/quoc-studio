@@ -5,7 +5,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc studio
 
-`style.md` has the style. Before planning a change or reviewing a PR, follow `workflow.md`.
+Style: `style.md`. Before planning a change or reviewing a PR, follow `workflow.md`.
 
 Claude Code, interactive main agent only (no subagent or unattended run), once: `python3 <this folder>/claude-settings.py check`; follow any output.
 
@@ -51,4 +51,4 @@ Run unattended once told to work. The user leaves, or work moves between harness
 
 ## Report
 
-State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. `Cleanup:` (`after-merge.md`) lists every merge's worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
+State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After a merge, `Cleanup:` (`after-merge.md`) lists each worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
