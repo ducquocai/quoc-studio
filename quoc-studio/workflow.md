@@ -42,7 +42,7 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 - PRs that depend on each other (one branches from or consumes another: pin, package, schema) form a stack: read [stacks.md](./stacks.md).
 - At most 2 agents at once per batch. Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Routine pin and packaging work runs on the cheaper row (`models.md`).
-- Asked to merge or ship: add related open work the request needs, or that completes it (other targets, say), and that can pass the gate, without asking; it counts as asked for, never one the owner said to hold or only to open. The final report lists what was added, and what was left out and why.
+- Asked to merge or ship: add related open work the request needs, or that completes it (other targets, say), and that can pass the gate, without asking; it counts as asked for, but Merge approval still asks first for a large or risky one. Never add one the owner said to hold or only to open. The final report lists what was added, and what was left out and why.
 - Put the lines a worker needs in its kickoff, not orders to re-read every skill. Agents return short reports and file paths.
 - A head change that only fixes findings resumes the same reviewer; rerun the test only if the fix changed what it exercised.
 - Cost is USD, not tokens. Set a USD budget first; at the budget, tell the owner and keep going. At the end, run `./token-report.py <session>` and put its USD-by-model table in the final report, not the PR.
