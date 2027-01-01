@@ -24,7 +24,7 @@ Claude Code, interactive main agent only (no subagent or unattended run), once: 
 - Trade-off question (design, why, should we, compare, review, plan, root cause) → **deep-question**.
 - Change to something that runs, before merge → **probe-issue**.
 - Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
-- Build or ship of native or ML code → `../real-test/cross-os.md`.
+- Inference engine work, or native/ML builds → first `../real-test/cross-os.md`, Fastest path.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
 - Before calling a change done, opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before a real or hand test → **fix-loop**.

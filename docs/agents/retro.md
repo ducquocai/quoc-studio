@@ -80,5 +80,5 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 ## shipping
 
-- 2027-01-01: right: a native or ML build users install picks the fastest path each machine supports through the project's runtime dispatch, proven on the built artifact with a release check.
+- 2027-01-01: right: engine work starts with a serving plan (server or edge, targets, dispatch); an edge build picks the fastest path each machine supports through the project's runtime dispatch, proven on the built artifact with a release check.
   Wrong: agents shipped without the dispatch the project already had; the rule sat only in speed and project notes, which a build or release task did not load. Owner: quoc-studio, real-test. Check: `grep -q 'Fastest path on each machine' real-test/cross-os.md`
