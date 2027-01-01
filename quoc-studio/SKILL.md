@@ -51,4 +51,4 @@ Run unattended once told to work. The user leaves, or work moves between harness
 
 ## Report
 
-State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After a merge, `Cleanup:` (`after-merge.md`) lists each worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
+State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After a merge, `Cleanup:` (`after-merge.md`) lists every merge's worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
