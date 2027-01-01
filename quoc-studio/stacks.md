@@ -1,6 +1,6 @@
 # Stacks
 
-PRs that depend on each other form a stack. Prefer a stack to separate PRs when they do; independent PRs are not stacked, so one failure never blocks the rest.
+PRs that depend on each other form a stack. Prefer a stack to separate PRs when they do; independent PRs are not stacked, so one failure never blocks the rest. Waiting for one device or manual test: first the Combined PR rule in [workflow.md](./workflow.md) Batches and spend.
 
 - One Plan for the stack, in the top PR; each lower PR links to it. The top PR also holds the Foresee block. Each lower PR keeps its own `## Verification` numbers, or `n/a: no baseline` with the spec or limit it meets.
 - One real test, on the top head built with every PR below. Its `PASS` names each head it covers and counts for each. A head the build did not contain is not covered.

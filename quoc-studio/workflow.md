@@ -4,16 +4,16 @@
 
 For the agent the owner talks to, on every command to do work (a question is only answered):
 
-- Start it at once unless three agents are already working; then queue it and say so. Use a subagent only when it buys something: an independent view (real test, review, grade, advisor; above all for risky work), independent items in parallel, or another model row (hard work, routine pin and packaging work; `models.md`). Otherwise do the work yourself: a single change, a lookup, a few commands, a follow-up on context you hold. The fresh agent's real run and review still apply.
-- Never ask before delegating, opening the PR, or testing. A repo change ends in a PR with a real test.
-- The owner's requests run in parallel, each agent in its own worktree, at most three agents at once (subagents of subagents count; an agent only waiting for its own subagent does not); queue the rest in order and start each as one finishes, unless the owner names another number. Do not pause or stop running ones. An agent stops only when done or the owner says stop.
+- Start it at once unless an agent limit below is reached; then queue it and say so. Use a subagent only when it buys something: an independent view (real test, review, grade, advisor; above all for risky work), independent items in parallel, or another model row (hard work, routine pin and packaging work; `models.md`). Otherwise do the work yourself: a single change, a lookup, a few commands, a follow-up on context you hold. The fresh agent's real run and review still apply.
+- Never ask before delegating, opening the PR, or testing (except the combined PR in Batches and spend). A repo change ends in a PR with a real test.
+- The owner's requests run in parallel, each agent in its own worktree, at most three agents at once (subagents of subagents count; an agent only waiting for its own subagent does not); queue the rest in order and start each as one finishes, unless the owner names another number. Before starting an agent that builds, check free disk on the drive it builds on (`df -h <path>`): under 10 GB, only one building agent at a time; agents that build nothing still start, within the same limit. Do not pause or stop running ones. An agent stops only when done or the owner says stop.
 - A step needing the owner (merge approval, release, deleted data, force-push) waits; other work goes on. A busy resource (build slot, lock, the one phone) holds only the step that uses it.
 
 ## Run to the end
 
 - **Done** is one of: `ready` (PR open, posted review, `PASS` covering its head, lacks Merge approval); `merged` (merged with both, After merge and Cleanup done and reported); `best-effort` (PR open and says why no `PASS` exists); `blocked` (needs a release, irreversible action, user-only merge, or an external constraint no authorized recovery resolves).
 - Never end a turn before done, except when a `foresee` Idea awaits confirmation. A subagent report, green test or open PR is only an input.
-- Several items: each finished item gets its own PR, taken to `merged` or `ready` as soon as its gates pass. Never pile items into one PR or hold a finished one for others. An item needing an unmerged one stacks on it; only work needing the merge waits.
+- Several items: each finished item gets its own PR, taken to `merged` or `ready` as soon as its gates pass. Never pile items into one PR (except the combined PR in Batches and spend) or hold a finished one for others. An item needing an unmerged one stacks on it; only work needing the merge waits.
 - Task start: the owner works from several sessions and machines, so fast-forward the main worktree ([after-merge.md](./after-merge.md) step 1; on any refusal leave it) and branch from `origin/main`.
 - Caps: after 3 failed attempts under unchanged conditions, a work or review agent (not the merge-gate reviewer) takes the `models.md` escalation once, tries one different route, then `blocked`. After 2 fix rounds the `escalate` advisor runs before the next tester or reviewer; failure after a third round is `blocked`, with evidence and a recommendation. Never claim an unproven `PASS`.
 - Loop with the harness's own (`/goal`, `--autopilot`) with a turn or cost limit.
@@ -39,6 +39,7 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 ## Batches and spend
 
 - Related changes ready together (a stack, or sibling PRs of one task) are a batch: one author, one tester (and one grader where one is needed), one reviewer, resumed within the `delegate` limit. Every PR head is run, directly or inside a tested head that contains it, the `PASS` names each, and each PR gets its own `REVIEW`. A combined head covers a PR only if every PR in it merges; otherwise run that head alone first. A small change needs no separate grader. Never hold a finished PR to fill a batch.
+- **Combined PR**: as soon as two or more stacked or conflicting PRs will wait for the same device or manual real test, before gating the first, propose to the owner one combined PR that replaces them (one review, one test; close the old PRs once it merges). Until they answer, hold only that test and those reviews. Owner away (`quoc-autopilot`): do not ask or hold; gate them as they are and name the option in the final report.
 - PRs that depend on each other (one branches from or consumes another: pin, package, schema) form a stack: read [stacks.md](./stacks.md).
 - At most 2 agents at once per batch. Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Routine pin and packaging work runs on the cheaper row (`models.md`).
@@ -49,7 +50,7 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 
 ## Gate order
 
-Cheapest first.
+Cheapest first. **The owner is waiting to try it on their device**: build, compile-check and install first, and say what is not tested yet; long simulator or full test rounds run after. Every gate still holds before merge.
 
 1. **Probe**: a claimed outcome gets the cheapest real-target experiment that could disprove it; if it does, `blocked` with numbers.
 2. **Local checks**: build, lint, tests.
