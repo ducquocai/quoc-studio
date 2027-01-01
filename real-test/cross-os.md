@@ -39,6 +39,18 @@ For a project with more than one **target**: a platform the code already builds 
 5. **Hand over the tests.** After the merge (or the `ready` or best-effort PR), the final message asks the owner to test the `untested` rows of this change, in the shape of `../write-for-human/owner-steps.md`: one numbered step per machine, covering every row that machine can run. This is the one exception to that file's limits of 5 steps and one action per step. **Where** names the machine (OS, CPU, GPU). The step holds the build to get (a link or one command), then the rows' commands or manual actions, copied unchanged, then **Done when**: the script prints `PASS`. Say which parts were not tried. List `not built` targets with their reasons in Caveats. Done when a step covers every `untested` row of this change.
 6. **Release together.** Ship every target from one commit and one version, never one ahead. The release question to the owner lists every row left in the file. Done when the owner has seen them and answered.
 
+## Fastest path on each machine
+
+For work that creates or changes a model inference engine, and for any native or ML build that users install, download or call (app, library, runtime), even for one OS.
+
+1. **Serving plan, before any other step.** Write into the plan where it is served, a server or edge devices (users' own machines), then each target's OS, CPU architecture, CPU extensions and GPU, with its dispatch and fallback. If the repo and request do not say, ask the owner; do not assume.
+2. **Dispatch.** Edge, the usual case: by default the installed build picks the fastest path each machine's CPU and GPU support. Reuse the project's runtime dispatch (several CPU modules or GPU backends, chosen at run time); with none, use the runtime's own. Machines with only a baseline CPU or no GPU still work. A build tuned to the build machine (`-march=native`, `target-cpu=native`) or pinned to one instruction set where a target has faster ones is for measurement, never shipped to edge. A server with one known hardware set may be built for that set.
+3. **Prove it on the built artifact**, not on build flags: list the bundled modules or kernels for each target, run it, and record which one loaded. On edge, force the baseline path once, or run on a baseline machine. A path nothing here can run gets an `untested` row.
+4. **Release check.** The release step reads each target's built artifact and fails when an expected module or kernel is missing. See it fail with one removed.
+5. **Results.** Compare each runnable path's output with the baseline's. A change in output or a quality score is reported to the owner, with numbers, before it ships.
+
+Done when the plan has the serving table, and each target has its bundled list, the path that ran or its `untested` row, and the release check. Work that ships nothing yet stops after step 1 plus the dispatch design.
+
 ## No display
 
 | Tier | Linux server | Mac without a GUI login | Result |

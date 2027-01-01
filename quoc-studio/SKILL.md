@@ -5,13 +5,13 @@ description: Plan and review code changes with production gap discovery, referen
 
 # Quoc studio
 
-`style.md` has the style. Before planning a change or reviewing a PR, follow `workflow.md`.
+Style: `style.md`. Before planning a change or reviewing a PR, follow `workflow.md`.
 
 Claude Code, interactive main agent only (no subagent or unattended run), once: `python3 <this folder>/claude-settings.py check`; follow any output.
 
 ## Skills this one calls
 
-`../<name>/SKILL.md`. Read one only when its line applies.
+`../<name>/SKILL.md`. Read only when its line applies.
 
 - Starting an agent → **delegate**, only when it buys something (`workflow.md` Owner commands); otherwise do the work yourself. The kickoff starts `Read <absolute path of this folder>/worker.md before anything else.`, then goal, done state, task, `models.md` choices.
 - Repo goals or principles, a numeric target, or repeated decisions or measure work → `goals.md`.
@@ -21,13 +21,14 @@ Claude Code, interactive main agent only (no subagent or unattended run), once: 
 - Waiting on a long command or agent → **long-task**.
 - Writing or reviewing docs, PR bodies, commit messages, or a message asking the user to act → **write-for-human**.
 - Speed, latency, memory or cost, a claimed gain, a slow step or anomaly → **sense-check**, then **optimize-performance** (briefs say so).
-- A trade-off question (design, why, should we, compare, review, plan, root cause) → **deep-question**.
-- A change to something that runs, before merge → **probe-issue**.
+- Trade-off question (design, why, should we, compare, review, plan, root cause) → **deep-question**.
+- Change to something that runs, before merge → **probe-issue**.
 - Before the product ships or downloads new code, models, data, voices, fonts or media → **law**, Shipped material.
+- Inference engine work, or native/ML builds → first `../real-test/cross-os.md`, Fastest path.
 - Visible change → **ui**, all 7 steps; a flash → **ui-anti-flicker**.
-- Before calling a change done, or opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
+- Before calling a change done, opening or merging a PR → **real-test**. On "merge" or "open a PR", run the `workflow.md` gate first.
 - Before first edit, per new mechanism, before a real or hand test → **fix-loop**.
-- A fix compensating for a known cause, a change to frozen behavior, a second mechanism for one item, or a second bug in your new code → **escalate**.
+- Fix compensating for a known cause, change to frozen behavior, second mechanism for one item, or second bug in your new code → **escalate**.
 - Task start, user correction, 3 failed rounds, before real test, run/debug/deploy steps worked out → **session-retro**.
 - Security (auth, permissions, input, secrets, deps, CI) → **security-check**. UI text, user reports → `../ui/copy.md`, with its Check. New or changed skill → **quoc-skill-creator**.
 - Choosing a library, method, runtime, model or design; order or timing bugs; flow diagrams; an unclear request; how or why code works; catch-up, recall, blast radius, decision log, docs site → `more-skills.md`.
@@ -50,4 +51,4 @@ Run unattended once told to work. The user leaves, or work moves between harness
 
 ## Report
 
-State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After any merge this session, `Cleanup:` (`after-merge.md`) lists every merge's worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.
+State `ready`, `merged`, `best-effort`, `blocked`. For `ready`/`merged`: PR, head review, test result, unfinished installation. Reports have `Not done:` (`foresee` step 5) or `none`. After a merge, `Cleanup:` (`after-merge.md`) lists every merge's worktrees and temp folders: removed, or kept and why. End with `Caveats` (Vietnamese `Lưu ý`): anything unmeasured or unoptimized.

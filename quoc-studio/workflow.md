@@ -34,7 +34,7 @@ Not for small changes. The author reads the diff and picks the steps (the skills
 
 The reviewer judges the Plan against the diff: a step the diff needs and the Plan lacks (money logic with no `production-gaps`) is a `blocker`; one run without need is a `nit`.
 
-**Several targets.** A project with several OSes, CPU architectures or GPU types, or desktop and mobile: read [cross-os.md](../real-test/cross-os.md), All platforms together, before planning, and follow it to the final message. Each feature gets working code for every target in this PR, platform parts such as a sandbox included; "not supported there yet" is unfinished work. The PR body always carries `targets: <each OS, CPU, GPU>: run, untested, or not built <reason>`.
+**Several targets.** A project with several OSes, CPU architectures or GPU types, or desktop and mobile: read [cross-os.md](../real-test/cross-os.md), All platforms together, before planning, and follow it to the final message. Inference engine work and native or ML builds, on any number of targets, also follow its Fastest path on each machine, serving plan first. Each feature gets working code for every target in this PR, platform parts such as a sandbox included; "not supported there yet" is unfinished work. The PR body always carries `targets: <each OS, CPU, GPU>: run, untested, or not built <reason>`.
 
 ## Batches and spend
 
