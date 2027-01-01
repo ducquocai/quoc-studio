@@ -64,6 +64,10 @@ Cheapest first. **The owner is waiting to try it on their device**: build, compi
 
 A fix round is one fix commit after a failed check, failed test or blocker review; a nit-only fix is not one. Fix every blocker of a review in that one commit, check each delta, and rerun only the touched checks, in one tester and grader pass (`real-test` step 6). Count rounds (an uncounted cap never fires) and, after the first, write `Fix rounds: <n>` in the PR body for handoffs. When a second fix fails the same gate, the premise both shared is the cause (`escalate` step 2): write it and one observation that would disprove it ([principles.md](./principles.md), Attack the Premise), run it, and give the advisor the result before round three (resume it, or start a new one with the brief plus result; separate from the `escalate` disagreement resume).
 
+## Shipped names
+
+Small changes included: when code adds or renames anything a user can see or find in the shipped product (file, executable, library, folder, process or service name, UI text), name it by the feature (`speech-to-text`), never by the model, engine, implementation or CPU extension (a vendor model name, `avx2`). Where the project has a build or release check, make it fail on a breach. Published package ids and third-party file names may stay: list them for the owner. A name a licence term requires stays where the term requires it (`../law/rules.md`, Shipped material).
+
 ## Brief
 
 Read the files, logs and docs the task names first and put their paths in the kickoff. A design choice among real options goes to a `hard` agent (`models.md`); a non-hard agent's proposal follows the `escalate` triggers.
