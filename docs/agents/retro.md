@@ -68,3 +68,6 @@ Entries by area. Format and rules: the `session-retro` skill.
 - 2026-12-29: 3 failed rounds. Right: a test the owner must run is one committed script that prints PASS or FAIL, run here from the folder the step names, with and without the protection.
   Wrong: more prose asking agents to try the steps first. They tried a different command, wrote "tried", and handed over a check of `../outside.txt` from the wrong folder that could never fail.
   Also: a pointer to a rule is skipped; put the core of the rule in the file every agent reads. Owner: real-test, write-for-human. Check: `grep -q 'Hand over the tests' real-test/cross-os.md`
+
+## performance
+- 2027-01-01: in a speed loop, iterate on the smallest thing that shows the change (kernel bit check, small program, one module) and record its build time first; build and run the whole app once at the end. Looping on whole-app builds turns the work into hours. Owner: `optimize-performance` step 5. Check: `grep -q 'smallest thing that shows the change' optimize-performance/SKILL.md`.
