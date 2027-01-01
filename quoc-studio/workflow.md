@@ -36,6 +36,8 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 
 **Several targets.** A project with several OSes, CPU architectures or GPU types, or desktop and mobile: read [cross-os.md](../real-test/cross-os.md), All platforms together, before planning, and follow it to the final message. Inference engine work and native or ML builds, on any number of targets, also follow its Fastest path on each machine, serving plan first. Each feature gets working code for every target in this PR, platform parts such as a sandbox included; "not supported there yet" is unfinished work. The PR body always carries `targets: <each OS, CPU, GPU>: run, untested, or not built <reason>`.
 
+**Shipped names.** When code adds or renames anything a user can see or find in the shipped product (file, executable, library, folder, process or service name, UI text), name it by the feature (`speech-to-text`), never by the model, engine, implementation or CPU extension (a vendor model name, `avx2`). Where the project has a build or release check, make it fail on a breach. Published package ids and third-party file names may stay: list them for the owner. Licence notices keep the names the licence requires.
+
 ## Batches and spend
 
 - Related changes ready together (a stack, or sibling PRs of one task) are a batch: one author, one tester (and one grader where one is needed), one reviewer, resumed within the `delegate` limit. Every PR head is run, directly or inside a tested head that contains it, the `PASS` names each, and each PR gets its own `REVIEW`. A combined head covers a PR only if every PR in it merges; otherwise run that head alone first. A small change needs no separate grader. Never hold a finished PR to fill a batch.
