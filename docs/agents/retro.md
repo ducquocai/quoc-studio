@@ -6,6 +6,9 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 - 2026-12-30: agents for the owner's requests run in parallel; only the step that needs a busy build slot or phone waits; at most three agents work at once (owner, later the same day).
   Wrong: paused agents and ran them one at a time because the Mac has one build slot; the owner had to order everything restarted. Owner: quoc-studio. Check: `grep -q '^## Owner commands' quoc-studio/workflow.md`
+- 2027-01-01 (extends the entry above): right: install on the waiting owner's device before long test rounds; propose one combined PR when several wait for the same device test; under 10 GB free, one building agent at a time.
+  Wrong: ran simulator rounds before the install (over 6 hours), gated 8 PRs one by one until the owner asked, and ran three builds with under 5 GB free, so builds stopped.
+  Owner: quoc-studio. Check: `grep -q 'waiting to try it on their device' quoc-studio/workflow.md && grep -q 'Combined PR' quoc-studio/workflow.md && grep -q 'under 10 GB' quoc-studio/workflow.md`
 
 ## replies
 
