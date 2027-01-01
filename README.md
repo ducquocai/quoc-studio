@@ -89,6 +89,7 @@ One run each on a small demo app, Sonnet 5.5, list prices. [Prompts and answers]
 |---|---|
 | Remind the agent to use it on code tasks | `hooks/install.sh` from a clone, undo with `--remove` (not for plugin installs) |
 | Stop costly slips in Claude Code (late agent resumes, unexplained Opus agents, a merged `main` left behind) | Add `python3 <clone>/hooks/guard.py` as a `PreToolUse` hook (matcher `Agent\|SendMessage`) and a `Stop` hook |
+| Keep the subagent cache longer in Claude Code | Say yes when quoc-studio asks, or run `/setup-quoc-studio`: 1-hour subagent cache and at most 4 subagents at once. The 1-hour cache costs more to write, so it saves money only when agents pause over 5 minutes (not measured). Undo by removing `subagentPromptCacheTtl` and `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` from `settings.json` |
 | Update | `claude plugin marketplace update quoc-studio && claude plugin update quoc-studio@quoc-studio` or `npx skills@latest update`. App: **Check for updates** |
 
 Built on [pstack](https://github.com/backnotprop/pstack) (Lauren Tan), [mattpocock/skills](https://github.com/mattpocock/skills) (Matt Pocock), [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch) (Tobi Lutke, David Cortés; inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch)), [show-me](https://github.com/humanlayer/skills) (Dex Horthy). MIT. [Licenses](THIRD-PARTY-NOTICES.md).

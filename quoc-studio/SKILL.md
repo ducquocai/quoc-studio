@@ -7,6 +7,8 @@ description: Plan and review code changes with production gap discovery, referen
 
 `style.md` has the style. Before planning a change or reviewing a PR, follow `workflow.md`.
 
+Claude Code, interactive main agent only (no subagent or unattended run), once: `python3 <this folder>/claude-settings.py check`; follow any output.
+
 ## Skills this one calls
 
 `../<name>/SKILL.md`. Read one only when its line applies.
@@ -44,7 +46,7 @@ description: Plan and review code changes with production gap discovery, referen
 
 ## Autonomy
 
-Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For an idea or plan only, follow Intent in `foresee`. Install tools, fix environments. **Stop before a release, deleted data, a force-push to a shared branch, or an unapproved merge.** Exhaust authorized recovery before reporting blocked, except where `workflow.md` caps fix rounds or a probe disproves the goal.
+Run unattended once told to work. The user leaves, or work moves between harnesses → **quoc-autopilot**. For an idea or plan only, follow Intent in `foresee`. Install tools, fix environments. **Stop before a release, deleted data, a force-push to a shared branch, or an unapproved merge.**
 
 ## Report
 
