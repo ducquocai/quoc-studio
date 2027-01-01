@@ -39,7 +39,7 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 ## Batches and spend
 
 - Related changes ready together (a stack, or sibling PRs of one task) are a batch: one author, one tester (and one grader where one is needed), one reviewer, resumed within the `delegate` limit. Every PR head is run, directly or inside a tested head that contains it, the `PASS` names each, and each PR gets its own `REVIEW`. A combined head covers a PR only if every PR in it merges; otherwise run that head alone first. A small change needs no separate grader. Never hold a finished PR to fill a batch.
-- **Combined PR**: as soon as two or more stacked or conflicting PRs will wait for the same device or manual real test, before gating the first, propose one combined PR to the owner (one review, one test). Until they answer, hold only that test and those reviews. Owner away (`quoc-autopilot`): do not ask or hold; gate them as they are and name the option in the final report.
+- **Combined PR**: as soon as two or more stacked or conflicting PRs will wait for the same device or manual real test, before gating the first, propose to the owner one combined PR that replaces them (one review, one test; close the old PRs once it merges). Until they answer, hold only that test and those reviews. Owner away (`quoc-autopilot`): do not ask or hold; gate them as they are and name the option in the final report.
 - PRs that depend on each other (one branches from or consumes another: pin, package, schema) form a stack: read [stacks.md](./stacks.md).
 - At most 2 agents at once per batch. Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Routine pin and packaging work runs on the cheaper row (`models.md`).
