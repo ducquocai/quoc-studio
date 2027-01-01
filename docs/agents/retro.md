@@ -36,6 +36,8 @@ Entries by area. Format and rules: the `session-retro` skill.
 - 2026-12-16 (extends the entry above): the fix lived only in foresee, but progress replies reach a decision through `owner-steps.md` rule 5, which named only decision-gate step 5 (the form). I asked the owner to pick the scope of review nits with no advisor. Right: rule 5 runs the advisor of decision-gate step 4 first. Owner: write-for-human. Check: `git grep -n 'decision-gate/SKILL.md. step 4' write-for-human/owner-steps.md`
 - 2026-12-28 (extends the entries above): before asking for anything, data and information included, ask why; search, build or measure it, then use an advisor; ask once, with options, while work goes on.
   Wrong: during research, asked the owner for sample files and term lists that could be found or built. Earlier fixes each covered one kind of ask. Owner: quoc-studio. Check: `grep -q 'ask why you are asking' quoc-studio/style.md`
+- 2027-01-01: right: related open work a requested merge needs or that completes it joins the batch without asking, and an approval given in chat is enough; the report lists what was added and left out.
+  Wrong: asked whether to add a related PR to a merge batch; the owner said to bundle it without asking, and refused to post a required PR comment. Owner: quoc-studio. Check: `grep -q 'Chat is enough' quoc-studio/workflow.md`
 
 ## goals
 

@@ -42,6 +42,7 @@ The reviewer judges the Plan against the diff: a step the diff needs and the Pla
 - PRs that depend on each other (one branches from or consumes another: pin, package, schema) form a stack: read [stacks.md](./stacks.md).
 - At most 2 agents at once per batch. Fan-outs a skill defines (`design-vocab.md`, `review-axes.md`) are exceptions, started once.
 - Routine pin and packaging work runs on the cheaper row (`models.md`).
+- Asked to merge or ship: add related open work the request needs, or that completes it (other targets, say), and that can pass the gate, without asking; it counts as asked for, never one the owner said to hold or only to open. The final report lists what was added, and what was left out and why.
 - Put the lines a worker needs in its kickoff, not orders to re-read every skill. Agents return short reports and file paths.
 - A head change that only fixes findings resumes the same reviewer; rerun the test only if the fix changed what it exercised.
 - Cost is USD, not tokens. Set a USD budget first; at the budget, tell the owner and keep going. At the end, run `./token-report.py <session>` and put its USD-by-model table in the final report, not the PR.
@@ -77,10 +78,10 @@ Read the files, logs and docs the task names first and put their paths in the ki
 
 ## Verify and ship
 
-- A step that applied and was not run is a `gap` (the real test is never one); a PR with a `gap` merges only after the owner accepts it in writing on the PR. The grader and reviewer open each link in `## Plan` and `## Verification`; a made-up link is a blocker.
+- A step that applied and was not run is a `gap` (the real test is never one); a PR with a `gap` merges only after the owner accepts it. The grader and reviewer open each link in `## Plan` and `## Verification`; a made-up link is a blocker.
 - No CI. Open the PR after `real-test`, post the grader's verdict unedited as a comment, and copy its result tables under `## Verification`. The PR carries the `Retro:` line, before and after screenshots of visible changes (`ui/testing.md` Evidence) and a `flow-diagram` diagram for flow changes.
-- **Review gate**: a non-author reviewer (resumed counts) on the `models.md` review model posts `REVIEW <head SHA> <model>`. Fix every blocker; nits go under Caveats. No matching review blocks the merge; only the user can approve an exception, in writing on the PR.
-- **Test gate**: a `PASS` real test covering the head is required and no one can waive it, not the user and not a request to merge. Only when the test cannot run at all (`real-test/cross-os.md` tier 3) and the 3 routes in [try-first.md](../real-test/try-first.md) failed may the user approve in writing on the PR, which then says what was not tested. Never for a runnable real test.
+- **Review gate**: a non-author reviewer (resumed counts) on the `models.md` review model posts `REVIEW <head SHA> <model>`. Fix every blocker; nits go under Caveats. No matching review blocks the merge; only the user can approve an exception.
+- **Test gate**: a `PASS` real test covering the head is required and no one can waive it, not the user and not a request to merge. Only when the test cannot run at all (`real-test/cross-os.md` tier 3) and the 3 routes in [try-first.md](../real-test/try-first.md) failed may the user approve; the PR then says what was not tested. Never for a runnable real test.
 - A request to merge starts the gate and is that PR's approval; merge once the head has `PASS` and `REVIEW`. A request to open a PR still needs `real-test` first. If the gate cannot pass, report `best-effort` or `blocked`; never merge to satisfy a request.
 - **Merge approval.** A low-risk PR for work the owner asked for is approved by that request: merge once it passes the merge gate, then After merge. This includes changes to skills, `AGENTS.md`, `CLAUDE.md` and gate rules, and a rule fix after the owner's correction; a gate loosened beyond the request is risky. **Ask the owner first**, when in doubt or when the PR:
   - is large, risky, or touches data, money, access or a release, including a merge that triggers one;
@@ -88,6 +89,7 @@ Read the files, logs and docs the task names first and put their paths in the ki
   - is work the owner did not ask for, or said to hold or only to open.
 
   A general "work until merged" approves none of these. Stop that PR at `ready` and continue independent work; when none remains, ask once for all such PRs with links, options and a recommendation (`../write-for-human/owner-steps.md`). A subagent reports the links to its parent, which asks. Approval never replaces the gate.
+- **Chat is enough.** Never ask the owner to post an approval, exception or `gap` acceptance on the PR. Record what they gave in chat there as relayed from chat, never as their own words.
 - **Merge** only with that approval, the latest `REVIEW` and the latest verdict, which must be `PASS`, on the current head (or covered, or the untestable case), every covered platform run by the `PASS` or listed (`real-test/cross-os.md`; a row is never a `PASS`), no Plan blocker, and for a rendered file the `ui` block plus before and after screenshots from `pr-assets` (clip for a transition). No visible effect: `n/a` with the reason, checked against the diff, where any rendered file counts as visible.
 
 ## After merge

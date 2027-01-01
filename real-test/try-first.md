@@ -5,9 +5,9 @@ Agents, not the owner, run every real test (a fresh tester as `SKILL.md` step 2 
 ## Steps
 
 1. **Try 3 ways.** Before asking the owner, try at least 3 genuinely different routes from the table below, each a different mechanism (input path, UI surface, build switch, OS API, fixture), never the same route retried. A test-only switch or build is off by default and never ships in a release; a fixture is throwaway; real user state follows `SKILL.md` step 3. Done when one route runs the check, or the attempts table holds 3 failed rows.
-2. **Ask once.** Send the owner one message shaped by `../write-for-human/owner-steps.md`, with every such check of the task in it: what each check proves, its attempts table, then either a hand test (numbered actions, each with its expected result) or a request for a written exception on the PR. Done when the message is sent.
+2. **Ask once.** Send the owner one message shaped by `../write-for-human/owner-steps.md`, with every such check of the task in it: what each check proves, its attempts table, then either a hand test (numbered actions, each with its expected result) or a request for an exception. Done when the message is sent.
 3. **Never wait while a route remains.** While the request is out, keep trying any safe automated route left untried, and keep doing work that does not depend on the answer; a route that runs the check replaces the request. A permission the owner gave for an action (such as clicking the MavosLing tray icon) holds for the rest of the task; use it without asking again. Done when the owner answered or a route ran the check.
-4. **Use the answer.** The owner's hand-test results go to the grader as evidence; the author never grades. A written exception is valid only when the check cannot run at all, as Verify and ship in `../quoc-studio/workflow.md` says. The real test is never waived, and the PR says what was not tested.
+4. **Use the answer.** The owner's hand-test results go to the grader as evidence; the author never grades. An exception is valid only when the check cannot run at all, as Verify and ship in `../quoc-studio/workflow.md` says. The real test is never waived, and the PR says what was not tested.
 
 Output: the attempts table, one row per try.
 
