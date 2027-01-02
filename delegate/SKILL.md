@@ -13,7 +13,7 @@ Delegate only when it buys something: an independent check or advice, parallel i
 
 ## Brief
 
-1. Start with `Read <absolute path>/worker.md before anything else.` when the skill you run under has a `worker.md`, for example `quoc-studio`. Otherwise start with `Read <absolute path of the skill or doc the agent must follow>`.
+1. Start with `Read <absolute path>/worker.md before anything else.` when the skill you run under has a `worker.md`, for example `quoc-studio`. Otherwise start with `Read <absolute path of the skill or doc the agent must follow>`. Opus, Fable or a fork: add the `Top row:` line (`../quoc-studio/models.md`).
 2. State the goal and the **done state** that ends the agent's work. Give the whole path to done, not one step of it. List every approved plan item it owns. For a plan or build brief that is not small (`../quoc-studio/workflow.md` Scale to risk), require the Foresee block from `../foresee/SKILL.md` as the report's first section; review, test and grade briefs are exempt.
 3. Say what you ruled out, which files and docs to read, and the scope limit. Do not hand over your hypothesis as fact.
 4. Tell the agent to message you only at its done state or when blocked, never for progress, because each message wakes you and costs a turn.
@@ -22,17 +22,15 @@ Delegate only when it buys something: an independent check or advice, parallel i
 
 Done when the brief names the done state, the report rule, the long-task rule where a long run exists, and the output.
 
-No clear brief means you do not understand the task well enough to delegate it.
-
 ## Fresh agent without a subagent tool
 
 Run a headless CLI in the worktree: `codex exec`, `claude -p`, `copilot -p`, or `opencode run`. Pass the brief on stdin or as the prompt.
 
 ## Check the result
 
-- A report is an input to your next step, not the reply to the user. Read the diff and run the check yourself before you accept it.
+- A report is only an input. Read the diff and run the check yourself before you accept it.
 - A plan or build report that the brief required to open with the Foresee block, and lacks it, goes back to the agent, within the resume limit below.
 - Never let an agent grade its own work. Use a fresh agent that did not write the change.
-- **Resume limit.** Prefer a fresh narrow agent that gets the previous agent's report file over resuming. Resume the same agent at most twice, and never once its context is large (about 200k tokens). Exception: `../deep-question/SKILL.md` keeps one worker and one advisor per topic and resumes each at most 4 times while context is under 150k tokens and the cache lifetime has not passed. Hand results over through report files, not messages. `../hooks/guard.py` enforces this.
+- **Resume limit.** Prefer a fresh narrow agent that gets the previous agent's report file over resuming. Resume the same agent at most twice, and never once its context is large (about 200k tokens). Exception: `../deep-question/SKILL.md` keeps one worker and one advisor per topic and resumes each at most 4 times while context is under 150k tokens and the cache lifetime has not passed. Hand results over through report files, not messages. Check both before you send (your resume count, its last notice's tokens). `../hooks/guard.py` enforces this.
 - A subagent that stops, crashes, or leaves uncommitted work: commit its work as WIP, then give a fresh agent the original brief, the branch, and its report path, or finish it yourself.
 - A re-check (reviewer, tester, grader, advisor) takes the delta, the original brief, and the earlier report path; resume only within the limit above. Fresh means not the author, not new on every round.
