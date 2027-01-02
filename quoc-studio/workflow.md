@@ -30,7 +30,7 @@ For the agent the owner talks to, on every command to do work (a question is onl
 
 ## Smallest part first
 
-Any work, for the fastest feedback: change and check the smallest part that shows the change (a function or kernel, a module, a small model, a few inputs), then run the whole build and full suite once, at the end; if that fails, bisect. Where the full build is slow, keep one committed quick-check command: about 10 fixed inputs (on a small model, where the work has one), saved reference outputs and timings, minutes not hours. Create it if missing; run it before any full build. Before the first edit: `../fix-loop/SKILL.md`. Speed loops: `../optimize-performance/SKILL.md`.
+Any work, for the fastest feedback: change and check the smallest part that shows the change (a function or kernel, a module, a small model, a few inputs), then run the whole build and the full test suite (the repo's own tests, not extra real-test cases) once, at the end; if that fails, bisect. Where the full build is slow, keep one committed quick-check command: about 10 fixed inputs (on a small model, where the work has one), saved reference outputs and timings, minutes not hours. Create it if missing; run it before any full build. Before the first edit: `../fix-loop/SKILL.md`. Speed loops: `../optimize-performance/SKILL.md`.
 
 ## Plan the steps
 
