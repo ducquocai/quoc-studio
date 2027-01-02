@@ -28,6 +28,10 @@ For the agent the owner talks to, on every command to do work (a question is onl
 
 **Small path**: branch, edit, local checks, `session-retro`, ONE fresh verifier's real run (no separate grader), PR, review, Merge approval. No `foresee` steps 1-4, `production-gaps`, or `## Plan` (a multi-target project still writes `targets:`). Its PR body is one line on what and for whom, `## Verification` with the `Retro:` line, and `## Caveats`; skip `pr-body.md`. Its `PASS` covers later docs or wording commits; each needs a `REVIEW`. Visible change and code `Before:`/`After:` rules still apply.
 
+## Smallest part first
+
+Any work, for the fastest feedback: change and check the smallest part that shows the change (a function or kernel, a module, a small model, a few inputs), then run the whole build and the full test suite (the repo's own tests, not extra real-test cases) once, at the end; if that fails, bisect. Where the full build is slow, keep one committed quick-check command: about 10 fixed inputs (on a small model, where the work has one), saved reference outputs and timings, minutes not hours. Create it if missing; run it before any full build. Before the first edit: `../fix-loop/SKILL.md`. Speed loops: `../optimize-performance/SKILL.md`.
+
 ## Plan the steps
 
 Not for small changes. The author reads the diff and picks the steps (the skills in `SKILL.md`, the checks under Gate order); no script picks them. PR body `## Plan`, one line per step run, `<step>: ran <link to its output>`, or missed, `<step>: gap <what was missed>`. Steps that do not apply are not listed. Never skipped: local checks, a fresh agent's real run, a review. Run a step's skill before you write its link; never link a skill you only read.
