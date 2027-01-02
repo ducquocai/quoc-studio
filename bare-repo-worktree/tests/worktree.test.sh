@@ -9,9 +9,9 @@ git config --global protocol.file.allow always
 git config --global init.defaultBranch main
 # A fake gh prints $FAKE_GH ("STATE headRefOid") and fails when it is empty; a git wrapper fails "worktree add" on demand.
 mkdir "$tmp/bin"; real_git="$(command -v git)"
-printf '#!/bin/sh\n[ -n "$FAKE_GH" ] || exit 1\nprintf "%%s\\n" "$FAKE_GH"\n' > "$tmp/bin/gh"
+printf '#!/bin/sh\n[ -n "$FAKE_GH" ] || exit 1\ncase " $* " in *" -R $FAKE_GH_REPO "*) ;; *) [ -z "$FAKE_GH_REPO" ] || exit 1 ;; esac\nprintf "%%s\\n" "$FAKE_GH"\n' > "$tmp/bin/gh"
 printf '#!/bin/sh\nif [ "$1 $2" = "worktree add" ] && [ -n "$FAIL_WT_ADD" ]; then echo injected >&2; exit 1; fi\nexec "%s" "$@"\n' "$real_git" > "$tmp/bin/git"
-chmod +x "$tmp/bin/gh" "$tmp/bin/git"; export PATH="$tmp/bin:$PATH" FAKE_GH= FAIL_WT_ADD=
+chmod +x "$tmp/bin/gh" "$tmp/bin/git"; export PATH="$tmp/bin:$PATH" FAKE_GH= FAKE_GH_REPO= FAIL_WT_ADD=
 fail() { echo "FAIL: $*" >&2; exit 1; }
 wt() { bash "$script" "$@"; }
 # Hash every file under $1 except git metadata, with paths relative to $1.
@@ -93,6 +93,12 @@ wt add feat/n main >/dev/null; git -C "$tmp/proj/feat-n" commit -q --allow-empty
 git -C "$tmp/proj/feat-n" commit -q --allow-empty -m n2; c2="$(git rev-parse feat/n)"
 FAKE_GH="MERGED $c1" wt remove feat/n | grep -q '^kept branch: feat/n' || fail "commit after merge: branch not kept"
 [ "$(git rev-parse feat/n)" = "$c2" ] || fail "commit after merge was deleted"
+
+# gh cannot read an SSH host alias that ssh does not resolve, so remove names the repo.
+url="$(git config remote.origin.url)"; git config remote.origin.url git@github-work:o/r.git
+wt add feat/s main >/dev/null; git -C "$tmp/proj/feat-s" commit -q --allow-empty -m s; c1="$(git rev-parse feat/s)"
+FAKE_GH="MERGED $c1" FAKE_GH_REPO=github.com/o/r wt remove feat/s | grep -q '^deleted branch: feat/s' || fail "SSH alias: merged PR not found"
+git config remote.origin.url "$url"
 
 # repair restores a lost pointer file.
 rm "$tmp/proj/.git"; (cd "$tmp/proj" && wt repair >/dev/null)
