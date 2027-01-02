@@ -221,7 +221,7 @@ link_shared() {
 }
 
 cmd_remove() {
-  local branch="${1:-}" force=0 path dirty def merged=0 safe=0 pr tip r subs
+  local branch="${1:-}" force=0 path dirty def merged=0 safe=0 pr slug tip r subs
   [ "${2:-}" = --force ] && force=1
   [ -n "$branch" ] || die "usage: worktree.sh remove <branch> [--force]"
   need_bare
@@ -241,6 +241,11 @@ $dirty"
   # merged: the PR merged or the tip is in origin/<default>. safe: the tip also exists remotely, so -D loses nothing.
   tip="$(git -C "$ctl" rev-parse "refs/heads/$branch")"
   pr="$(cd "$path" && gh pr view "$branch" --json state,headRefOid -q '.state+" "+.headRefOid' 2>/dev/null || true)"
+  if [ -z "$pr" ]; then
+    # gh cannot read an SSH host alias (git@github-work:owner/repo) that ssh does not resolve: name the repo.
+    slug="$(git -C "$ctl" config remote.origin.url | sed -nE 's#^(ssh://)?([^@/]+@)?github-[^:/.]+[:/]([^/]+/[^/]+)$#\3#p' || true)"
+    [ -z "$slug" ] || pr="$(gh pr view "$branch" -R "github.com/${slug%.git}" --json state,headRefOid -q '.state+" "+.headRefOid' 2>/dev/null || true)"
+  fi
   [ "${pr%% *}" = MERGED ] && merged=1
   [ "$pr" = "MERGED $tip" ] && safe=1
   for r in "refs/remotes/origin/$branch" ${def:+"refs/remotes/origin/$def"}; do
@@ -248,7 +253,7 @@ $dirty"
       safe=1; [ "$r" != "refs/remotes/origin/$def" ] || merged=1
     fi
   done
-  [ "$merged" = 1 ] || [ "$force" = 1 ] || die "$branch is not merged (no merged PR, not in origin/$def); pass --force to remove its folder and keep the branch"
+  [ "$merged" = 1 ] || [ "$force" = 1 ] || die "$branch is not merged (no merged PR found by gh pr view, not in origin/$def); pass --force to remove its folder and keep the branch"
   if [ -n "$subs" ]; then
     run git -C "$path" submodule deinit -q --all
     run git -C "$ctl" worktree remove --force "$path"
