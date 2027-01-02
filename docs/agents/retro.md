@@ -82,3 +82,7 @@ Entries by area. Format and rules: the `session-retro` skill.
 
 - 2027-01-01: right: engine work starts with a serving plan (server or edge, targets, dispatch); an edge build picks the fastest path each machine supports through the project's runtime dispatch, proven on the built artifact with a release check.
   Wrong: agents shipped without the dispatch the project already had; the rule sat only in speed and project notes, which a build or release task did not load. Owner: quoc-studio, real-test. Check: `grep -q 'Fastest path on each machine' real-test/cross-os.md`
+
+## blocked-commands
+
+- 2027-01-01: right: write each shell command and agent brief so no check refuses it (`worker.md` shell lines, `delegate` Brief and resume limit). Wrong: removals on a bare variable, a globbed `cd` before a `cat`, unmatched zsh globs and top-row briefs without the `Top row:` line stopped agents mid-task. Owner: quoc-studio (`worker.md`). Check: `grep -q 'S:?' quoc-studio/worker.md`
